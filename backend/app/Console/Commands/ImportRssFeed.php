@@ -8,6 +8,7 @@ use App\Models\Country;
 use App\Models\NewsSource;
 use App\Models\User;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use SimplePie\SimplePie;
 
@@ -137,6 +138,7 @@ class ImportRssFeed extends Command
                 'slug' => $slug,
                 'content' => $content,
                 'excerpt' => Str::limit($description, 500),
+                'featured_image' => $this->importFeaturedImage($item),
                 'category_id' => $category->id,
                 'user_id' => $author->id,
                 'source_url' => $link,
@@ -162,6 +164,100 @@ class ImportRssFeed extends Command
         }
 
         return self::SUCCESS;
+    }
+
+    private function importFeaturedImage($item): ?string
+    {
+        foreach ($this->candidateImageUrls($item) as $url) {
+            $path = $this->downloadImage($url);
+
+            if ($path) {
+                return $path;
+            }
+        }
+
+        return null;
+    }
+
+    private function candidateImageUrls($item): array
+    {
+        $urls = [];
+
+        $enclosure = $item->get_enclosure(0);
+        if ($enclosure) {
+            $urls[] = $enclosure->get_link();
+        }
+
+        foreach (['thumbnail', 'content'] as $tag) {
+            foreach ($item->get_item_tags('media', $tag) ?? [] as $media) {
+                $url = $media['attribs']['']['url'] ?? null;
+                if ($url) {
+                    $urls[] = $url;
+                }
+            }
+        }
+
+        foreach ($item->get_item_tags('', 'image') ?? [] as $image) {
+            $url = $image['attribs']['']['url'] ?? $image['data'] ?? null;
+            if ($url && filter_var($url, FILTER_VALIDATE_URL)) {
+                $urls[] = $url;
+            }
+        }
+
+        $raw = (string) $item->get_content();
+        if (preg_match('/<img[^>]+src=["\']([^"\']+)["\']/i', $raw, $m)) {
+            $urls[] = html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        }
+
+        return array_values(array_unique(array_filter($urls, function ($url) {
+            if (! is_string($url) || ! filter_var($url, FILTER_VALIDATE_URL)) {
+                return false;
+            }
+
+            return in_array(parse_url($url, PHP_URL_SCHEME), ['http', 'https'], true);
+        })));
+    }
+
+    private function downloadImage(string $url): ?string
+    {
+        try {
+            $context = stream_context_create(['http' => [
+                'timeout' => 10,
+                'user_agent' => 'LePatrioteBot/1.0 (+https://lepatriote.local)',
+                'ignore_errors' => true,
+            ]]);
+
+            $data = @file_get_contents($url, false, $context);
+
+            if ($data === false || strlen($data) < 100 || strlen($data) > 8 * 1024 * 1024) {
+                return null;
+            }
+
+            $info = @getimagesizefromstring($data);
+            if (! $info) {
+                return null;
+            }
+
+            $extension = match ($info[2]) {
+                IMAGETYPE_JPEG => 'jpg',
+                IMAGETYPE_PNG => 'png',
+                IMAGETYPE_GIF => 'gif',
+                IMAGETYPE_WEBP => 'webp',
+                IMAGETYPE_AVIF => 'avif',
+                default => null,
+            };
+
+            if (! $extension) {
+                return null;
+            }
+
+            $filename = 'uploads/rss/'.Str::random(20).'.'.$extension;
+            Storage::disk('public')->put($filename, $data);
+
+            return $filename;
+        } catch (\Throwable) {
+            return null;
+        }
     }
 
     private function resolveCategory($item, ?Category $fallbackCategory): ?Category

@@ -84,6 +84,7 @@ class ImportRssFeed extends Command
 
         $feed = new SimplePie;
         $feed->set_feed_url($url);
+        $feed->set_useragent('Mozilla/5.0 (compatible; LePatrioteBot/1.0; +https://lepatriote.local)');
         $feed->enable_cache(false);
         $feed->init();
 

@@ -8,11 +8,11 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::command('rss:import https://www.togofirst.com/feed')
+Schedule::command('rss:import https://www.togofirst.com/fr/rss-fr')
     ->hourly()
     ->withoutOverlapping();
 
-Schedule::command('rss:import https://www.republicoftogo.com/feed')
+Schedule::command('rss:import https://www.togoactualite.com/feed')
     ->hourly()
     ->withoutOverlapping();
 

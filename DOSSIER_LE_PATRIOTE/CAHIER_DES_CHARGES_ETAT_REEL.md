@@ -182,3 +182,73 @@ Toutes les technologies utilisées sont **open source et gratuites** :
 
 > ⚠️ Les prix sont indicatifs (ordre de grandeur du marché français/européen fin 2026).
 > Le site actuel tourne **en local = 0 €** jusqu'au déploiement.
+
+---
+
+## 8. ESTIMATION DES TÂCHES — FACTURATION DÉVELOPPEMENT
+
+### 8.1 Hypothèses de facturation
+
+| Paramètre | Valeur |
+|---|---|
+| Équipe | **2 développeurs** |
+| Taux journalier | 35 000 FCFA / jour / développeur (soit ~70 000 FCFA/jour l'équipe) |
+| Durée journalière | 7 heures effectives |
+| Devise | **FCFA (XOF)** — 1 € ≈ 655 FCFA |
+| Périmètre | 1 « jour-homme » = 1 jour de travail d'**un** développeur |
+
+> Fourchette de référence marché Togo/Ouest-afrique : freelance junior
+> ~20 000 – 30 000 FCFA/jour, confirmé/senior ~40 000 – 80 000 FCFA/jour.
+> Le taux de 35 000 FCFA/jour se situe en milieu de gamme.
+
+### 8.2 Tâches déjà réalisées
+
+| # | Tâche | Jours-homme (2 devs) | Coût estimé |
+|---|---|---|---|
+| 1 | Mise en place du projet (Laravel + React/Inertia + Tailwind + Vite) | 3 j | 210 000 FCFA |
+| 2 | Site public (accueil, article, catégories, recherche visuelle) | 8 j | 560 000 FCFA |
+| 3 | Back-office admin : articles + catégories (CRUD, éditeur, publication) | 8 j | 560 000 FCFA |
+| 4 | Authentification + rôles (admin / editor / author) | 3 j | 210 000 FCFA |
+| 5 | Modules admin : publicités, breaking news, paramètres, aperçu | 5 j | 350 000 FCFA |
+| 6 | **Pipeline RSS** : sources, commande d'import, planification, déduplication | 6 j | 420 000 FCFA |
+| 7 | **Import des images à la une** depuis les flux RSS | 2 j | 140 000 FCFA |
+| 8 | Commentaires, likes, newsletter (inscription) | 4 j | 280 000 FCFA |
+| 9 | Tests, corrections et ajustements | 4 j | 280 000 FCFA |
+| | **TOTAL DÉJÀ RÉALISÉ** | **43 j** | **≈ 3 000 000 FCFA** |
+
+### 8.3 Tâches restantes à réaliser
+
+| # | Tâche | Priorité | Jours-homme (2 devs) | Coût estimé |
+|---|---|---|---|---|
+| 1 | Corriger les flux RSS cassés (togofirst, republicoftogo) | Haute | 1 j | 70 000 FCFA |
+| 2 | Page « Brouillons à valider » + publication rapide | Haute | 2 j | 140 000 FCFA |
+| 3 | Filtres par mots-clés inclus/exclus sur les sources | Moyenne | 3 j | 210 000 FCFA |
+| 4 | Envoi réel des newsletters (Brevo/Mailgun + templates) | Haute | 3 j | 210 000 FCFA |
+| 5 | Pages légales : À propos, Contact, Mentions légales | Moyenne | 2 j | 140 000 FCFA |
+| 6 | SEO : meta automatiques, sitemap, Open Graph | Moyenne | 2 j | 140 000 FCFA |
+| 7 | Tests responsive mobile complets + corrections | Haute | 3 j | 210 000 FCFA |
+| 8 | Déploiement production (hébergement, BDD, HTTPS, cron) | Haute | 3 j | 210 000 FCFA |
+| 9 | Sauvegardes automatiques + monitoring | Moyenne | 1 j | 70 000 FCFA |
+| 10 | Durcissement sécurité (rate limiting, validation uploads) | Haute | 2 j | 140 000 FCFA |
+| | **TOTAL RESTANT (estimation)** | | **22 j** | **≈ 1 540 000 FCFA** |
+
+### 8.4 Récapitulatif budgétaire
+
+| Poste | Montant |
+|---|---|
+| Développement déjà réalisé | ≈ 3 000 000 FCFA |
+| Développement restant estimé | ≈ 1 540 000 FCFA |
+| Hébergement annuel (scénario recommandé) | ≈ 130 000 – 210 000 FCFA/an |
+| **Projet complet (dev + 1ʳᵉ année d'exploitation)** | **≈ 4 700 000 – 4 800 000 FCFA** |
+
+### 8.5 Conditions de facturation suggérées
+
+- **Acompte** : 30 – 50 % à la signature / au démarrage de chaque lot
+- **Échéancier** : facturation par lot de tâches (ex. « Lot RSS », « Lot Mise en production »)
+- **Maintenance** : forfait mensuel recommandé de **50 000 – 100 000 FCFA/mois**
+  (petites corrections, mises à jour, surveillance) pour 2 développeurs
+- **Hébergement** : refacturé au client ou payé directement par le client (recommandé)
+
+> ⚠️ Montants indicatifs à ajuster selon le contrat réel avec la cliente
+> (Francoise97). Ne pas oublier : TVA éventuelle, retenue à la source,
+> et modalités de paiement locales (mobile money, virement, etc.).

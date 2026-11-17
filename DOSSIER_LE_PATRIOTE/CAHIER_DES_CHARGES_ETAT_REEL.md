@@ -130,3 +130,55 @@ php artisan rss:import --source=ID_SOURCE
 php artisan migrate
 php artisan db:seed
 ```
+
+---
+
+## 7. COÛTS — PRIX NORMAUX DU MARCHÉ
+
+### 7.1 Technologies du projet (licences)
+
+Toutes les technologies utilisées sont **open source et gratuites** :
+
+| Technologie | Licence | Coût |
+|---|---|---|
+| PHP 8.5 | Licence PHP (open source) | Gratuit |
+| Laravel 13 | MIT | Gratuit |
+| React 19 + Inertia.js | MIT | Gratuit |
+| Tailwind CSS | MIT | Gratuit |
+| Vite, Alpine.js | MIT | Gratuit |
+| SimplePie (RSS) | BSD | Gratuit |
+| SQLite / MariaDB | Domaine public / GPL | Gratuit |
+| Composer, npm | Open source | Gratuit |
+| **Sous-total licences** | | **0 €** |
+
+### 7.2 Services d'hébergement (obligatoires en production)
+
+| Service | Fourchette de prix normale | Exemple concret |
+|---|---|---|
+| **Hébergement web mutualisé** (PHP + MySQL) | 3 – 10 €/mois | o2switch ~6 €/mois, Hostinger ~3 €/mois, LWS ~5 €/mois |
+| **VPS** (si besoin de plus de contrôle) | 5 – 20 €/mois | Hetzner CX22 ~4 €/mois, OVH VPS Starter ~5 €/mois, DigitalOcean ~6 €/mois |
+| **Nom de domaine** (.com / .fr / .tg) | 8 – 20 €/an | .com ~12 €/an, .fr ~8 €/an, .tg ~30 €/an |
+| **Certificat SSL** | 0 € (Let's Encrypt) | Inclus chez la plupart des hébergeurs |
+| **Base de données** | Incluse | MariaDB/MySQL incluse dans l'hébergement |
+| **Sauvegardes automatiques** | 0 – 5 €/mois | Souvent inclus ; sinon backup externe ~2 €/mois |
+
+### 7.3 Services recommandés (optionnels)
+
+| Service | Prix normal | Usage pour Le Patriote |
+|---|---|---|
+| **CDN / Protection DDoS** (Cloudflare) | Gratuit (ou 20 $/mois Pro) | Accélération + sécurité, recommandé |
+| **Emails professionnels** (OVH / Google Workspace / Microsoft 365) | 1,5 – 7 €/utilisateur/mois | Adresse `contact@lep...` au lieu de Gmail |
+| **Service email transactionnel** (Brevo / Mailgun / Resend) | Gratuit jusqu'à ~300 emails/jour, puis ~15 – 30 €/mois | Envoi des newsletters et notifications |
+| **Monitoring uptime** (UptimeRobot / Better Stack) | Gratuit | Alerte si le site tombe |
+| **Recherche / Logs** | 0 € | Laravel Pail + logs fichiers suffisent au début |
+
+### 7.4 Budget mensuel estimé
+
+| Scénario | Coût mensuel | Coût annuel |
+|---|---|---|
+| **Minimal** (mutualisé + domaine + SSL gratuit) | ~6 – 10 € | ~80 – 130 € |
+| **Recommandé** (+ CDN + email pro + sauvegardes) | ~15 – 25 € | ~200 – 320 € |
+| **VPS + services pro** | ~25 – 45 € | ~320 – 560 € |
+
+> ⚠️ Les prix sont indicatifs (ordre de grandeur du marché français/européen fin 2026).
+> Le site actuel tourne **en local = 0 €** jusqu'au déploiement.

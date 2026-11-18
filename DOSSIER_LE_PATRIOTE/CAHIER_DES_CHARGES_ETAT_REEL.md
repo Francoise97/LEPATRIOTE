@@ -46,17 +46,20 @@
 ### 2.3 Pipeline d'import RSS (agrégateur)
 1. **Enregistrement** : l'admin ajoute une source (URL du flux, catégorie par défaut, pays) dans `/admin/sources`
 2. **Validation** : la source doit être `is_active` **et** `is_trusted` pour être importée
-3. **Import** : `php artisan rss:import` (SimplePie) — planifié **toutes les heures**
+3. **Import** : `php artisan rss:import` (SimplePie) — **automatique toutes les heures** pour toutes les sources `actives + vérifiées` de la base (plus d'URL en dur)
 4. **Résultat** : articles créés en **brouillon** (`status = draft`), jamais publiés automatiquement
 5. **Classement** : catégories du flux mappées vers les rubriques du site (alias FR/EN : `sports`→`sport`, `politics`→`politique`, etc.)
 6. **Déduplication** : par slug — un article déjà présent est ignoré
 7. **Images** : image à la une téléchargée et stockée localement (vignette media, enclosure, ou premier `<img>`)
 8. **Relecture** : l'éditeur modifie puis passe le statut à `published` dans `/admin/articles`
 
-Sources planifiées dans `routes/console.php` :
-- `https://www.lemonde.fr/rss/une.xml` ✅ fonctionnel
-- `https://www.togofirst.com/feed` ⚠️ timeout
-- `https://www.republicoftogo.com/feed` ⚠️ URL morte (404)
+Sources enregistrées (`news_sources`, via `NewsSourceSeeder`) et importées automatiquement :
+- `Le Monde` → `lemonde.fr/rss/une.xml` ✅ fonctionnel (catégorie : international)
+- `Togo First` → `togofirst.com/fr/rss-fr` ✅ fonctionnel (catégorie : société)
+- `Togo Actualité` → `togoactualite.com/feed` ✅ fonctionnel (catégorie : société)
+
+> Pour ajouter une source : `/admin/sources` → cocher **active** + **vérifiée** →
+> elle sera importée automatiquement à la prochaine exécution horaire.
 
 ### 2.4 Rôles utilisateurs
 | Rôle | Accès |
@@ -85,14 +88,14 @@ Champs notables sur `articles` : `status` (draft/published), `source_id`,
 ## 4. CE QUI RESTE À FAIRE
 
 ### Sécurité / Production
-- [ ] `APP_ENV=production` + `APP_DEBUG=false` au déploiement
+- [ ] `APP_ENV=production` +                                                                                                `APP_DEBUG=false` au déploiement
 - [ ] HTTPS obligatoire
 - [ ] Mot de passe admin robuste (actuellement `password` en local)
 - [ ] Sauvegardes automatiques de la BDD
 - [ ] Compte cron/scheduler en production (`schedule:run`)
 
 ### Fonctionnel
-- [ ] Corriger les URLs des flux togofirst / republicoftogo
+- [x] Corriger les URLs des flux RSS (togofirst → `/fr/rss-fr`, republicoftogo → togoactualite.com)
 - [ ] Filtres par mots-clés sur les sources (actuellement : catégories seules)
 - [ ] Page "Brouillons à valider" dédiée avec publication rapide
 - [ ] Vérifier l'envoi réel des newsletters (actuellement `MAIL_MAILER=log`)

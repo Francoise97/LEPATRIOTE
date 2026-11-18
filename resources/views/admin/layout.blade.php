@@ -110,6 +110,9 @@
                     <a href="{{ route('admin.settings.edit') }}" @class(['active' => request()->routeIs('admin.settings.*')])>
                         <span aria-hidden="true">⚙</span> Apparence
                     </a>
+                    <a href="{{ route('admin.users.index') }}" @class(['active' => request()->routeIs('admin.users.*')])>
+                        <span aria-hidden="true">👥</span> Utilisateurs
+                    </a>
                 @endif
             </nav>
             <div class="sidebar-bottom">

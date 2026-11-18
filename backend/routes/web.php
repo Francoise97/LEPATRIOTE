@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\NewsSourceController;
 use App\Http\Controllers\Admin\SitePreviewController;
 use App\Http\Controllers\Admin\SiteSettingsController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ArticleLikeController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NewsletterController;
@@ -54,6 +55,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::put('/{category}', [CategoryController::class, 'update'])->name('update');
         Route::delete('/{category}', [CategoryController::class, 'destroy'])->name('destroy');
     });
+
+    Route::resource('users', UserController::class)->except(['show']);
 });
 
 require __DIR__.'/auth.php';

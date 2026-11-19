@@ -6,24 +6,44 @@
     <meta name="description" content="Le Patriote : l'actualité politique, économique, sociale et culturelle en Côte d'Ivoire et dans le monde.">
     <title>Le Patriote - L'actualité, au cœur de l'essentiel</title>
     <style>
+        @include('public.partials.chrome-styles')
         :root {
             color-scheme: light;
-            --navy: #1a1a1e;
-            --navy-dark: #111114;
-            --red: #e85d04;
-            --ink: #191919;
-            --muted: #6a6a70;
-            --paper: #f1efe9;
-            --line: #e5e2da;
+            --green: #0a7a3f;
+            --green-dark: #075c30;
+            --green-soft: #eaf4ee;
+            --green-deep: #0f2a1c;
+            --red: #c8202f;
+            --red-dark: #a21826;
+            --ink: #16201a;
+            --text: #2f3a33;
+            --muted: #6b756f;
+            --line: #e4e8e5;
+            --bg: #fff;
+            --alt: #f6f8f6;
+            --paper: #fff;
             --white: #fff;
+            --canvas: #f6f8f6;
+            --navy: var(--ink);
+            --navy-deep: var(--green-deep);
+            --navy-soft: var(--green-dark);
+            --gold: var(--green);
+            --gold-soft: #3cb878;
+            --serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+            --sans: 'Source Sans 3', Arial, sans-serif;
+            --radius: 14px;
+            --shadow-sm: 0 1px 2px rgba(16,32,24,.05), 0 10px 30px rgba(16,32,24,.07);
+            --shadow-md: var(--shadow-sm);
+            --shadow-lg: var(--shadow-sm);
+            --ease: cubic-bezier(.22,.61,.36,1);
         }
 
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Manrope', Inter, Arial, Helvetica, sans-serif; }
+        body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
         a { color: inherit; }
         .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
-        .topbar { background: var(--navy-dark); color: #e2ded4; font-size: 12px; }
+        .topbar { background: var(--navy-dark); color: #dfe4df; font-size: 12px; }
         .topbar-inner { min-height: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
         .topbar a { color: #fff; text-decoration: none; }
         .topbar form { display: inline; }
@@ -32,13 +52,13 @@
         .masthead-inner { min-height: 112px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
         .brand { display: inline-flex; align-items: center; text-decoration: none; }
         .brand img { display: block; width: auto; max-width: 290px; max-height: 82px; object-fit: contain; }
-        .brand-name { color: var(--navy); font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: clamp(29px, 4vw, 42px); font-weight: 700; letter-spacing: -.06em; }
-        .masthead-note { color: var(--muted); font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 17px; font-style: italic; }
-        .category-nav { position: sticky; top: 0; z-index: 5; background: var(--navy); box-shadow: 0 3px 12px #11111420; }
+        .brand-name { color: var(--navy); font-family: var(--serif); font-size: clamp(29px, 4vw, 42px); font-weight: 700; letter-spacing: -.06em; }
+        .masthead-note { color: var(--muted); font-family: var(--serif); font-size: 17px; font-style: italic; }
+        .category-nav { position: sticky; top: 0; z-index: 5; background: var(--green); box-shadow: 0 3px 12px #0f2a1c20; }
         .category-nav-inner { display: flex; align-items: center; min-height: 48px; gap: 26px; overflow-x: auto; scrollbar-width: thin; }
         .category-nav a { flex: 0 0 auto; color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
-        .category-nav a:hover, .category-nav a:focus-visible { color: #ffb066; }
-        .category-nav .home-link { color: #ffb066; }
+        .category-nav a:hover, .category-nav a:focus-visible { color: #3cb878; }
+        .category-nav .home-link { color: #3cb878; }
         .breaking { background: var(--red); color: #fff; }
         .breaking-inner { display: flex; align-items: center; gap: 18px; min-height: 44px; overflow: hidden; }
         .breaking-label { flex: 0 0 auto; font-size: 11px; font-weight: 800; letter-spacing: .1em; }
@@ -48,55 +68,55 @@
         .breaking-links a:hover { text-decoration: underline; }
         main { padding: 30px 0 52px; }
         .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 18px; border-bottom: 1px solid var(--line); }
-        .section-heading h2 { margin: 0; padding: 0 0 11px; border-bottom: 3px solid var(--red); color: var(--navy); font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 24px; }
+        .section-heading h2 { margin: 0; padding: 0 0 11px; border-bottom: 3px solid var(--red); color: var(--navy); font-family: var(--serif); font-size: 24px; }
         .section-heading a { color: var(--red); font-size: 13px; font-weight: 700; text-decoration: none; }
         .lead-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, .85fr); gap: 24px; }
-        .lead-story { position: relative; min-height: 430px; overflow: hidden; display: flex; align-items: flex-end; background: linear-gradient(135deg, #232328, #111114); color: #fff; }
+        .lead-story { position: relative; min-height: 430px; overflow: hidden; display: flex; align-items: flex-end; background: linear-gradient(135deg, #1d2b24, #0f2a1c); color: #fff; }
         .lead-story::after { position: absolute; inset: 20% 0 0; background: linear-gradient(transparent, #07182de8); content: ''; }
         .lead-story > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
         .lead-copy { position: relative; z-index: 1; width: 100%; padding: 34px; }
         .eyebrow { display: inline-block; margin-bottom: 13px; padding: 6px 9px; background: var(--red); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
-        .lead-copy h1 { max-width: 740px; margin: 0 0 13px; font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: clamp(29px, 4vw, 46px); line-height: 1.08; }
+        .lead-copy h1 { max-width: 740px; margin: 0 0 13px; font-family: var(--serif); font-size: clamp(29px, 4vw, 46px); line-height: 1.08; }
         .lead-copy h1 a { color: #fff; text-decoration: none; }
         .lead-copy h1 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-        .lead-copy p { max-width: 680px; margin: 0 0 17px; color: #eae7df; font-size: 15px; line-height: 1.6; }
+        .lead-copy p { max-width: 680px; margin: 0 0 17px; color: #e4e8e5; font-size: 15px; line-height: 1.6; }
         .story-meta { color: var(--muted); font-size: 12px; }
-        .lead-copy .story-meta { color: #e5e2da; }
+        .lead-copy .story-meta { color: #e4e8e5; }
         .side-column { display: flex; flex-direction: column; gap: 22px; }
-        .popular-panel { padding: 20px; background: var(--white); border-top: 3px solid var(--navy); }
-        .popular-panel h2 { margin: 0 0 8px; color: var(--navy); font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 21px; }
+        .popular-panel { padding: 20px; background: var(--white); border-top: 3px solid var(--green); }
+        .popular-panel h2 { margin: 0 0 8px; color: var(--navy); font-family: var(--serif); font-size: 21px; }
         .popular-item { display: grid; grid-template-columns: 35px 1fr; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--line); }
         .popular-item:last-child { padding-bottom: 0; border-bottom: 0; }
-        .popular-number { color: #ccc8be; font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 27px; font-weight: 700; line-height: 1; }
-        .popular-item a { color: var(--ink); font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 15px; font-weight: 700; line-height: 1.35; text-decoration: none; }
+        .popular-number { color: #ccc8be; font-family: var(--serif); font-size: 27px; font-weight: 700; line-height: 1; }
+        .popular-item a { color: var(--ink); font-family: var(--serif); font-size: 15px; font-weight: 700; line-height: 1.35; text-decoration: none; }
         .popular-item a:hover { color: var(--red); }
         .popular-item .story-meta { margin-top: 7px; }
         .category-strip { display: flex; flex-wrap: wrap; gap: 9px; margin: 28px 0 36px; }
-        .category-chip { padding: 9px 14px; border: 1px solid #d8d5cc; border-radius: 2px; background: var(--white); color: var(--navy); font-size: 12px; font-weight: 700; text-decoration: none; }
+        .category-chip { padding: 9px 14px; border: 1px solid #d5ddd8; border-radius: 2px; background: var(--white); color: var(--navy); font-size: 12px; font-weight: 700; text-decoration: none; }
         .category-chip:hover { border-color: var(--red); color: var(--red); }
         .latest-section { margin-top: 8px; }
         .article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
         .article-card { overflow: hidden; background: var(--white); }
-        .article-image { display: block; height: 195px; overflow: hidden; background: linear-gradient(135deg, #e6e3da, #b8bcb2); }
+        .article-image { display: block; height: 195px; overflow: hidden; background: linear-gradient(135deg, #e4e8e5, #b9c1bc); }
         .article-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
         .article-card:hover .article-image img { transform: scale(1.035); }
         .article-copy { padding: 17px 18px 19px; }
         .article-category { color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .09em; text-decoration: none; text-transform: uppercase; }
-        .article-copy h3 { margin: 9px 0; color: var(--navy); font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 20px; line-height: 1.25; }
+        .article-copy h3 { margin: 9px 0; color: var(--navy); font-family: var(--serif); font-size: 20px; line-height: 1.25; }
         .article-copy h3 a { text-decoration: none; }
         .article-copy h3 a:hover { color: var(--red); }
-        .article-copy p { margin: 0 0 14px; color: #66666d; font-size: 14px; line-height: 1.55; }
+        .article-copy p { margin: 0 0 14px; color: #6b756f; font-size: 14px; line-height: 1.55; }
         .empty-state { padding: 28px; background: var(--white); color: var(--muted); }
-        .newsletter { display: grid; grid-template-columns: 1fr minmax(300px, .9fr); align-items: center; gap: 30px; margin-top: 42px; padding: 30px 34px; background: var(--navy); color: #fff; }
-        .newsletter h2 { margin: 0 0 8px; font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 25px; }
-        .newsletter p { margin: 0; color: #d9d5cd; font-size: 14px; line-height: 1.5; }
+        .newsletter { display: grid; grid-template-columns: 1fr minmax(300px, .9fr); align-items: center; gap: 30px; margin-top: 42px; padding: 30px 34px; background: var(--green); color: #fff; }
+        .newsletter h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 25px; }
+        .newsletter p { margin: 0; color: #d5ddd8; font-size: 14px; line-height: 1.5; }
         .newsletter-form { display: flex; gap: 8px; }
         .newsletter-form input { width: 100%; min-width: 0; padding: 12px 13px; border: 1px solid #fff; border-radius: 0; font: inherit; }
         .newsletter-form button { flex: 0 0 auto; padding: 0 17px; border: 0; background: var(--red); color: #fff; font-weight: 700; cursor: pointer; }
-        .newsletter-form button:hover { background: #a84a02; }
+        .newsletter-form button:hover { background: #a21826; }
         .form-feedback { grid-column: 1 / -1; color: #fff; font-size: 13px; }
         .form-feedback.error { color: #e3b7b0; }
-        .footer { padding: 25px 0; background: var(--navy-dark); color: #d8d5cc; font-size: 13px; }
+        .footer { padding: 25px 0; background: var(--navy-dark); color: #d5ddd8; font-size: 13px; }
         .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
         .footer p { margin: 0; }
         @media (max-width: 820px) {
@@ -139,41 +159,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <div class="topbar">
-            <div class="container topbar-inner">
-                <span>{{ now()->translatedFormat('l d F Y') }}</span>
-                <span>
-                    @auth
-                        <a href="{{ url('/admin') }}">Administration</a>
-                        <span aria-hidden="true"> · </span>
-                        <form method="POST" action="{{ url('/logout') }}">
-                            @csrf
-                            <button type="submit">Déconnexion</button>
-                        </form>
-                    @else
-                        <a href="{{ url('/login') }}">Connexion</a>
-                    @endauth
-                </span>
-            </div>
-        </div>
-        <div class="masthead">
-            <div class="container masthead-inner">
-                <a class="brand" href="{{ route('home') }}" aria-label="Le Patriote, accueil">
-                    <img src="{{ asset('images/logo.png') }}" alt="Le Patriote">
-                </a>
-                <span class="masthead-note">L'actualité, au cœur de l'essentiel</span>
-            </div>
-        </div>
-        <nav class="category-nav" aria-label="Rubriques">
-            <div class="container category-nav-inner">
-                <a class="home-link" href="{{ route('home') }}">Accueil</a>
-                @foreach($categories as $category)
-                    <a href="{{ route('category.show', $category->slug) }}">{{ $category->name }}</a>
-                @endforeach
-            </div>
-        </nav>
-    </header>
+        @include('public.partials.header')
 
     <div class="breaking" aria-label="Dernières nouvelles">
         <div class="container breaking-inner">
@@ -301,11 +287,7 @@
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container footer-inner">
-            <p>© {{ now()->year }} Le Patriote — Tous droits réservés.</p>
-            <p>L'information qui engage.</p>
-        </div>
-    </footer>
+        @include('public.partials.footer')
+
 </body>
 </html>

@@ -2,11 +2,11 @@
 
 @section('content')
 <h1>Articles</h1>
-<a href="/admin/articles/create" style="display: inline-block; background: #2e2e34; color: white; padding: 12px 24px; text-decoration: none; margin-bottom: 24px; border-radius: 6px;">Créer un article</a>
+<a href="/admin/articles/create" style="display: inline-block; background: #223129; color: white; padding: 12px 24px; text-decoration: none; margin-bottom: 24px; border-radius: 6px;">Créer un article</a>
 
 <table style="width: 100%; border-collapse: collapse; background: white;">
     <thead>
-        <tr style="background: #f6f4ef;">
+        <tr style="background: #f6f8f6;">
             <th style="padding: 12px; text-align: left;">Image</th>
             <th style="padding: 12px; text-align: left;">Titre</th>
             <th style="padding: 12px; text-align: left;">Catégorie</th>
@@ -19,26 +19,26 @@
     <tbody>
         @forelse($articles as $article)
         <tr>
-            <td style="padding: 12px; border-bottom: 1px solid #e5e2da;">
+            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">
                 @if($article->featured_image)
                 <img src="{{ asset('storage/' . $article->featured_image) }}" alt="{{ $article->title }}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
                 @else
-                <span style="color: #7d7d84;">-</span>
+                <span style="color: #7d948a;">-</span>
                 @endif
             </td>
-            <td style="padding: 12px; border-bottom: 1px solid #e5e2da;">{{ $article->title }}</td>
-            <td style="padding: 12px; border-bottom: 1px solid #e5e2da;">{{ $article->category->name ?? '-' }}</td>
-            <td style="padding: 12px; border-bottom: 1px solid #e5e2da;">{{ $article->country?->name ?? '-' }}</td>
-            <td style="padding: 12px; border-bottom: 1px solid #e5e2da;">
+            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $article->title }}</td>
+            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $article->category->name ?? '-' }}</td>
+            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $article->country?->name ?? '-' }}</td>
+            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">
                 @if($article->source_url)
-                    <a href="{{ $article->source_url }}" target="_blank" rel="noopener noreferrer" style="color:#2e2e34;">Voir</a>
+                    <a href="{{ $article->source_url }}" target="_blank" rel="noopener noreferrer" style="color:#223129;">Voir</a>
                 @else
                     -
                 @endif
             </td>
-            <td style="padding: 12px; border-bottom: 1px solid #e5e2da;">{{ $article->status }}</td>
-            <td style="padding: 12px; border-bottom: 1px solid #e5e2da;">
-                <a href="/admin/articles/{{ $article->id }}/edit" style="color: #2e2e34;">Modifier</a>
+            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $article->status }}</td>
+            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">
+                <a href="/admin/articles/{{ $article->id }}/edit" style="color: #223129;">Modifier</a>
             </td>
         </tr>
         @empty

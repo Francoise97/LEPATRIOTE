@@ -6,7 +6,7 @@
 <form method="POST" action="{{ route('admin.articles.store') }}" enctype="multipart/form-data" style="background: white; padding: 24px; border-radius: 8px;">
     @csrf
     @if($errors->any())
-        <div role="alert" style="margin-bottom:20px;padding:14px;background:#fdf0e6;color:#a84a02;border:1px solid #e3b7b0;">
+        <div role="alert" style="margin-bottom:20px;padding:14px;background:#fdecee;color:#a21826;border:1px solid #e3b7b0;">
             <strong>Vérifiez les informations suivantes :</strong>
             <ul style="margin:8px 0 0;padding-left:20px;">
                 @foreach($errors->all() as $error)
@@ -100,6 +100,6 @@
         <label><input type="checkbox" name="is_breaking" value="1" @checked(old('is_breaking'))> Afficher dans le bandeau défilant</label>
     </div>
 
-    <button type="submit" style="background: #2e2e34; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">Créer</button>
+    <button type="submit" style="background: #223129; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">Créer</button>
 </form>
 @endsection

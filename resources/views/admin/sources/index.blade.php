@@ -4,29 +4,29 @@
 
 @section('content')
 <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;">
-    <div><h1 style="margin:0 0 6px;color:#1a1a1e;">Sources d’information</h1><p style="margin:0;color:#6a6a70;">Les articles importés arrivent en brouillon pour validation éditoriale.</p></div>
-    <a href="{{ route('admin.sources.create') }}" style="padding:11px 16px;background:#1a1a1e;color:#fff;text-decoration:none;border-radius:6px;font-weight:700;white-space:nowrap;">Ajouter une source</a>
+    <div><h1 style="margin:0 0 6px;color:#16201a;">Sources d’information</h1><p style="margin:0;color:#6b756f;">Les articles importés arrivent en brouillon pour validation éditoriale.</p></div>
+    <a href="{{ route('admin.sources.create') }}" style="padding:11px 16px;background:#16201a;color:#fff;text-decoration:none;border-radius:6px;font-weight:700;white-space:nowrap;">Ajouter une source</a>
 </div>
-@if(session('success'))<p role="status" style="padding:12px 16px;background:#eef2ea;color:#2e2e34;">{{ session('success') }}</p>@endif
-@if($errors->any())<p role="alert" style="padding:12px 16px;background:#fdf0e6;color:#a84a02;">{{ $errors->first() }}</p>@endif
+@if(session('success'))<p role="status" style="padding:12px 16px;background:#eef2ea;color:#223129;">{{ session('success') }}</p>@endif
+@if($errors->any())<p role="alert" style="padding:12px 16px;background:#fdecee;color:#a21826;">{{ $errors->first() }}</p>@endif
 <div style="overflow:auto;background:#fff;border:1px solid #e9e7e1;border-radius:10px;">
     <table style="width:100%;border-collapse:collapse;min-width:740px;">
-        <thead><tr style="background:#f6f4ef;text-align:left;"><th style="padding:13px;">Source</th><th style="padding:13px;">Rubrique / pays</th><th style="padding:13px;">État</th><th style="padding:13px;">Dernier import</th><th style="padding:13px;">Actions</th></tr></thead>
+        <thead><tr style="background:#f6f8f6;text-align:left;"><th style="padding:13px;">Source</th><th style="padding:13px;">Rubrique / pays</th><th style="padding:13px;">État</th><th style="padding:13px;">Dernier import</th><th style="padding:13px;">Actions</th></tr></thead>
         <tbody>
         @forelse($sources as $source)
-            <tr style="border-top:1px solid #eceae3;">
-                <td style="padding:13px;"><strong>{{ $source->name }}</strong><br><a href="{{ $source->website_url ?: $source->feed_url }}" target="_blank" rel="noopener noreferrer" style="color:#6a6a70;font-size:12px;">Voir la source</a></td>
-                <td style="padding:13px;color:#55555c;">{{ $source->category?->name ?? 'Rubrique du flux' }} · {{ $source->country?->name ?? 'Pays non défini' }}</td>
+            <tr style="border-top:1px solid #e4e8e5;">
+                <td style="padding:13px;"><strong>{{ $source->name }}</strong><br><a href="{{ $source->website_url ?: $source->feed_url }}" target="_blank" rel="noopener noreferrer" style="color:#6b756f;font-size:12px;">Voir la source</a></td>
+                <td style="padding:13px;color:#4a5a52;">{{ $source->category?->name ?? 'Rubrique du flux' }} · {{ $source->country?->name ?? 'Pays non défini' }}</td>
                 <td style="padding:13px;">{{ $source->is_trusted ? 'Vérifiée' : 'À vérifier' }} · {{ $source->is_active ? 'Active' : 'Désactivée' }}</td>
-                <td style="padding:13px;color:#6a6a70;">{{ $source->last_imported_at?->format('d/m/Y H:i') ?? 'Jamais' }}</td>
+                <td style="padding:13px;color:#6b756f;">{{ $source->last_imported_at?->format('d/m/Y H:i') ?? 'Jamais' }}</td>
                 <td style="padding:13px;white-space:nowrap;">
-                    <form method="POST" action="{{ route('admin.sources.import', $source) }}" style="display:inline;">@csrf<button type="submit" @disabled(!$source->is_active || !$source->is_trusted) style="padding:7px 10px;border:0;border-radius:5px;background:#e9e7e0;color:#1a1a1e;cursor:pointer;">Importer</button></form>
-                    <a href="{{ route('admin.sources.edit', $source) }}" style="margin-left:8px;color:#e85d04;">Modifier</a>
-                    <form method="POST" action="{{ route('admin.sources.destroy', $source) }}" style="display:inline;margin-left:8px;" onsubmit="return confirm('Supprimer cette source ?')">@csrf @method('DELETE')<button type="submit" style="border:0;background:none;color:#e85d04;cursor:pointer;">Supprimer</button></form>
+                    <form method="POST" action="{{ route('admin.sources.import', $source) }}" style="display:inline;">@csrf<button type="submit" @disabled(!$source->is_active || !$source->is_trusted) style="padding:7px 10px;border:0;border-radius:5px;background:#e4e8e5;color:#16201a;cursor:pointer;">Importer</button></form>
+                    <a href="{{ route('admin.sources.edit', $source) }}" style="margin-left:8px;color:#c8202f;">Modifier</a>
+                    <form method="POST" action="{{ route('admin.sources.destroy', $source) }}" style="display:inline;margin-left:8px;" onsubmit="return confirm('Supprimer cette source ?')">@csrf @method('DELETE')<button type="submit" style="border:0;background:none;color:#c8202f;cursor:pointer;">Supprimer</button></form>
                 </td>
             </tr>
         @empty
-            <tr><td colspan="5" style="padding:28px;text-align:center;color:#6a6a70;">Aucune source enregistrée.</td></tr>
+            <tr><td colspan="5" style="padding:28px;text-align:center;color:#6b756f;">Aucune source enregistrée.</td></tr>
         @endforelse
         </tbody>
     </table>

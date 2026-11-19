@@ -11,14 +11,14 @@
         <label for="title" style="display: block; margin-bottom: 6px; font-weight: 600;">Titre du poste / de l’offre</label>
         <input type="text" id="title" name="title" value="{{ old('title', $offer->title) }}" required
                style="width: 100%; padding: 10px; border: 1px solid #d4d0c8; border-radius: 6px;">
-        @error('title')<p style="color: #e85d04; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
+        @error('title')<p style="color: #c8202f; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
     </div>
 
     <div style="margin-bottom: 16px;">
         <label for="company" style="display: block; margin-bottom: 6px; font-weight: 600;">Entreprise / Organisme</label>
         <input type="text" id="company" name="company" value="{{ old('company', $offer->company) }}" required
                style="width: 100%; padding: 10px; border: 1px solid #d4d0c8; border-radius: 6px;">
-        @error('company')<p style="color: #e85d04; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
+        @error('company')<p style="color: #c8202f; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
     </div>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
@@ -29,13 +29,13 @@
                 <option value="{{ $value }}" @selected(old('job_type', $offer->job_type ?: 'emploi') === $value)>{{ $label }}</option>
                 @endforeach
             </select>
-            @error('job_type')<p style="color: #e85d04; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
+            @error('job_type')<p style="color: #c8202f; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
         </div>
         <div>
             <label for="location" style="display: block; margin-bottom: 6px; font-weight: 600;">Lieu</label>
             <input type="text" id="location" name="location" value="{{ old('location', $offer->location) }}"
                    style="width: 100%; padding: 10px; border: 1px solid #d4d0c8; border-radius: 6px;">
-            @error('location')<p style="color: #e85d04; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
+            @error('location')<p style="color: #c8202f; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
         </div>
     </div>
 
@@ -43,8 +43,8 @@
         <label for="description" style="display: block; margin-bottom: 6px; font-weight: 600;">Description</label>
         <textarea id="description" name="description" rows="10" required
                   style="width: 100%; padding: 10px; border: 1px solid #d4d0c8; border-radius: 6px;">{{ old('description', $offer->description) }}</textarea>
-        <p style="color: #6a6a70; font-size: 12px; margin-top: 4px;">Les sauts de ligne sont conservés sur le site public.</p>
-        @error('description')<p style="color: #e85d04; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
+        <p style="color: #6b756f; font-size: 12px; margin-top: 4px;">Les sauts de ligne sont conservés sur le site public.</p>
+        @error('description')<p style="color: #c8202f; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
     </div>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
@@ -52,13 +52,13 @@
             <label for="contact_email" style="display: block; margin-bottom: 6px; font-weight: 600;">Email de contact</label>
             <input type="email" id="contact_email" name="contact_email" value="{{ old('contact_email', $offer->contact_email) }}"
                    style="width: 100%; padding: 10px; border: 1px solid #d4d0c8; border-radius: 6px;">
-            @error('contact_email')<p style="color: #e85d04; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
+            @error('contact_email')<p style="color: #c8202f; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
         </div>
         <div>
             <label for="contact_url" style="display: block; margin-bottom: 6px; font-weight: 600;">Lien de candidature</label>
             <input type="url" id="contact_url" name="contact_url" value="{{ old('contact_url', $offer->contact_url) }}"
                    style="width: 100%; padding: 10px; border: 1px solid #d4d0c8; border-radius: 6px;">
-            @error('contact_url')<p style="color: #e85d04; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
+            @error('contact_url')<p style="color: #c8202f; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
         </div>
     </div>
 
@@ -66,7 +66,7 @@
         <label for="deadline" style="display: block; margin-bottom: 6px; font-weight: 600;">Date limite de candidature (optionnel)</label>
         <input type="date" id="deadline" name="deadline" value="{{ old('deadline', $offer->deadline?->format('Y-m-d')) }}"
                style="padding: 10px; border: 1px solid #d4d0c8; border-radius: 6px;">
-        @error('deadline')<p style="color: #e85d04; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
+        @error('deadline')<p style="color: #c8202f; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
     </div>
 
     <div style="margin-bottom: 20px;">
@@ -76,9 +76,9 @@
         </label>
     </div>
 
-    <button type="submit" style="background: #1a1a1e; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">
+    <button type="submit" style="background: #16201a; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">
         {{ $offer->exists ? 'Enregistrer' : 'Publier' }}
     </button>
-    <a href="/admin/jobs" style="margin-left: 12px; color: #1a1a1e;">Annuler</a>
+    <a href="/admin/jobs" style="margin-left: 12px; color: #16201a;">Annuler</a>
 </form>
 @endsection

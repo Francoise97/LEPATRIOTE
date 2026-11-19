@@ -5,7 +5,8 @@
     <div class="w cols">
         <div class="fcol-brand">
             <a class="flogo" href="{{ route('home') }}">
-                <img src="{{ asset('images/logo.png') }}" alt="Le Patriote">
+                <img src="{{ asset('images/logo.png') }}" alt="">
+                <span class="flogo-text">LE <b>PATRIOTE</b></span>
             </a>
             <p class="fslogan">L’actualité, au cœur de l’essentiel</p>
         </div>

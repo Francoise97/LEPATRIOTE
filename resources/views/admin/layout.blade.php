@@ -45,7 +45,9 @@
             padding: 27px 18px 20px; color: #e4e8e5; background: linear-gradient(165deg, var(--navy) 0%, var(--navy-deep) 100%);
         }
         .brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 31px; color: white; text-decoration: none; }
-        .brand-mark { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 12px; background: var(--red); font-family: var(--serif); font-size: 24px; font-weight: 700; }
+        .brand-mark { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 12px; background: var(--red); font-family: var(--serif); font-size: 24px; font-weight: 700; }
+        .brand-mark--logo { background: #fff; overflow: hidden; }
+        .brand-mark--logo img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
         .brand-name { font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
         .brand-caption { margin-top: 3px; color: #9fb3a8; font-size: 10px; letter-spacing: 1.15px; text-transform: uppercase; }
         .nav-label { padding: 0 12px; margin: 7px 0 10px; color: #7d948a; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
@@ -96,7 +98,7 @@
     <div class="admin-shell">
         <aside class="sidebar">
             <a class="brand" href="{{ route('dashboard') }}">
-                <span class="brand-mark" aria-hidden="true">P</span>
+                <span class="brand-mark brand-mark--logo" aria-hidden="true"><img src="{{ asset('images/logo.png') }}" alt=""></span>
                 <span>
                     <span class="brand-name">Le Patriote</span>
                     <span class="brand-caption" style="display:block">Espace rédaction</span>

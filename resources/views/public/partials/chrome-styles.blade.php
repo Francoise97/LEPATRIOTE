@@ -46,6 +46,10 @@
         .brand { display: flex; align-items: center; text-decoration: none; }
         .brand .lg { height: 104px; width: auto; max-width: 100%; display: block; transition: transform .4s var(--ease); }
         .brand:hover .lg { transform: scale(1.04); }
+        .brand-text { font: 900 32px var(--serif); color: var(--ink); letter-spacing: -.5px; line-height: 1; }
+        .brand-text b { color: var(--green); }
+        .flogo-text { font: 900 20px var(--serif); color: var(--ink); letter-spacing: -.3px; }
+        .flogo-text b { color: var(--green); }
         .slo { margin: 0; font: italic 700 17px var(--serif); color: var(--green); display: flex; align-items: center; gap: 12px; }
         .slo::before { content: ''; width: 32px; height: 3px; background: var(--red); flex: none; }
 
@@ -78,6 +82,8 @@
             .w, .container { padding: 0 16px; }
             .masthead { padding: 20px 16px 16px; }
             .brand .lg { height: 84px; }
+            .brand-text { font-size: 24px; }
+            .flogo-text { font-size: 17px; }
             .slo { display: none; }
             .topbar-links a:nth-child(n+2) { display: none; }
             .site-footer .cols { grid-template-columns: 1fr; gap: 24px; }

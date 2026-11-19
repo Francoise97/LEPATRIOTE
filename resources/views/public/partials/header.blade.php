@@ -24,7 +24,8 @@
 <div class="masthead">
     <div class="w masthead-inner">
         <a class="brand" href="{{ route('home') }}" aria-label="Le Patriote, accueil">
-            <img class="lg" src="{{ asset('images/logo.png') }}" alt="Le Patriote">
+            <img class="lg" src="{{ asset('images/logo.png') }}" alt="">
+            <span class="brand-text">LE <b>PATRIOTE</b></span>
         </a>
         <p class="slo">L’actualité, au cœur de l’essentiel</p>
     </div>

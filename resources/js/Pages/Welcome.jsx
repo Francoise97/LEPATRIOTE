@@ -342,7 +342,8 @@ export default function Welcome({
                 <header className="head">
                     <div className="w head-inner">
                         <Link className="brand" href={homeUrl} aria-label="Le Patriote, accueil">
-                            <img className="lg" src={siteAppearance.logo || '/images/logo.png'} alt="Le Patriote" />
+                            <img className="lg" src={siteAppearance.logo || '/images/logo.png'} alt="" />
+                            <span className="brand-text">LE <b>PATRIOTE</b></span>
                         </Link>
                         <p className={`slo${siteAppearance.font === 'sans' ? ' slo--sans' : ''}`}>{siteAppearance.slogan || 'L’information qui engage'}</p>
                         <form className="search" method="get" action={homeUrl} role="search">
@@ -594,7 +595,8 @@ export default function Welcome({
                     <div className="w cols">
                         <div className="fcol-brand">
                             <Link className="flogo" href={homeUrl}>
-                                <img src={siteAppearance.logo || '/images/logo.png'} alt="Le Patriote" />
+                                <img src={siteAppearance.logo || '/images/logo.png'} alt="" />
+                                <span className="flogo-text">LE <b>PATRIOTE</b></span>
                             </Link>
                             <p className="fslogan">{siteAppearance.slogan || 'L’information qui engage'}</p>
                         </div>

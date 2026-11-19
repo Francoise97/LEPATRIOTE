@@ -4,38 +4,38 @@
 
 @section('content')
 <div style="max-width:760px;">
-    <h1 style="margin:0 0 8px;color:#153e35;">{{ $item->exists ? 'Modifier le message' : 'Ajouter un message au fil info' }}</h1>
-    <p style="margin:0 0 24px;color:#6f7772;">Le texte défile sur une seule ligne, à droite du badge fixe.</p>
+    <h1 style="margin:0 0 8px;color:#1a1a1e;">{{ $item->exists ? 'Modifier le message' : 'Ajouter un message au fil info' }}</h1>
+    <p style="margin:0 0 24px;color:#6a6a70;">Le texte défile sur une seule ligne, à droite du badge fixe.</p>
 
     @if($errors->any())
-        <div role="alert" style="padding:12px 16px;margin-bottom:16px;background:#f8ecea;color:#8f312d;">
+        <div role="alert" style="padding:12px 16px;margin-bottom:16px;background:#fdf0e6;color:#a84a02;">
             @foreach($errors->all() as $error)<p style="margin:4px 0;">{{ $error }}</p>@endforeach
         </div>
     @endif
 
-    <form method="POST" action="{{ $item->exists ? route('admin.breaking-news.update', $item) : route('admin.breaking-news.store') }}" style="display:grid;gap:18px;padding:26px;background:#fff;border:1px solid #e8ece8;border-radius:12px;">
+    <form method="POST" action="{{ $item->exists ? route('admin.breaking-news.update', $item) : route('admin.breaking-news.store') }}" style="display:grid;gap:18px;padding:26px;background:#fff;border:1px solid #e9e7e1;border-radius:12px;">
         @csrf
         @if($item->exists) @method('PUT') @endif
         <div>
             <label for="text" style="display:block;margin-bottom:7px;font-weight:700;">Message</label>
-            <input id="text" name="text" required maxlength="255" value="{{ old('text', $item->text) }}" style="width:100%;padding:12px;border:1px solid #ddd8c8;border-radius:6px;">
+            <input id="text" name="text" required maxlength="255" value="{{ old('text', $item->text) }}" style="width:100%;padding:12px;border:1px solid #d8d5cc;border-radius:6px;">
         </div>
         <div>
             <label for="url" style="display:block;margin-bottom:7px;font-weight:700;">Lien (facultatif)</label>
-            <input id="url" name="url" type="url" maxlength="2048" placeholder="https://exemple.com/article" value="{{ old('url', $item->url) }}" style="width:100%;padding:12px;border:1px solid #ddd8c8;border-radius:6px;">
+            <input id="url" name="url" type="url" maxlength="2048" placeholder="https://exemple.com/article" value="{{ old('url', $item->url) }}" style="width:100%;padding:12px;border:1px solid #d8d5cc;border-radius:6px;">
         </div>
         <div>
             <label for="sort_order" style="display:block;margin-bottom:7px;font-weight:700;">Ordre d’affichage</label>
-            <input id="sort_order" name="sort_order" type="number" min="0" max="10000" required value="{{ old('sort_order', $item->sort_order ?? 0) }}" style="width:150px;padding:10px;border:1px solid #ddd8c8;border-radius:6px;">
-            <small style="display:block;margin-top:6px;color:#6f7772;">Les valeurs les plus petites défilent en premier.</small>
+            <input id="sort_order" name="sort_order" type="number" min="0" max="10000" required value="{{ old('sort_order', $item->sort_order ?? 0) }}" style="width:150px;padding:10px;border:1px solid #d8d5cc;border-radius:6px;">
+            <small style="display:block;margin-top:6px;color:#6a6a70;">Les valeurs les plus petites défilent en premier.</small>
         </div>
         <label style="display:flex;align-items:center;gap:9px;font-weight:700;">
             <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $item->exists ? $item->is_active : true))>
             Afficher ce message dans le bandeau
         </label>
         <div style="display:flex;align-items:center;gap:14px;">
-            <button type="submit" style="padding:12px 20px;border:0;border-radius:6px;background:#153e35;color:#fff;font-weight:700;cursor:pointer;">{{ $item->exists ? 'Enregistrer' : 'Ajouter le message' }}</button>
-            <a href="{{ route('admin.breaking-news.index') }}" style="color:#6f7772;">Annuler</a>
+            <button type="submit" style="padding:12px 20px;border:0;border-radius:6px;background:#1a1a1e;color:#fff;font-weight:700;cursor:pointer;">{{ $item->exists ? 'Enregistrer' : 'Ajouter le message' }}</button>
+            <a href="{{ route('admin.breaking-news.index') }}" style="color:#6a6a70;">Annuler</a>
         </div>
     </form>
 </div>

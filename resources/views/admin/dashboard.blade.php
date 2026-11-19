@@ -10,20 +10,20 @@
         .dashboard-heading h1 { margin: 0; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: clamp(26px, 3vw, 34px); font-weight: 700; letter-spacing: -.5px; }
         .dashboard-heading p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
         .primary-action { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border-radius: 8px; color: white; background: var(--red); box-shadow: 0 5px 12px rgba(165,31,53,.15); font-size: 12px; font-weight: 700; text-decoration: none; transition: background .18s, transform .18s; }
-        .primary-action:hover { transform: translateY(-1px); background: #8f312d; }
+        .primary-action:hover { transform: translateY(-1px); background: #a84a02; }
         .primary-action svg { width: 16px; height: 16px; }
-        .welcome-card { position: relative; overflow: hidden; min-height: 144px; padding: 25px 28px; border-radius: 13px; color: white; background: linear-gradient(110deg, #1b4a3f 0%, #153e35 65%, #24594b 100%); }
+        .welcome-card { position: relative; overflow: hidden; min-height: 144px; padding: 25px 28px; border-radius: 13px; color: white; background: linear-gradient(110deg, #232328 0%, #1a1a1e 65%, #2e2e34 100%); }
         .welcome-card::after { position: absolute; top: -64px; right: 7%; width: 250px; height: 250px; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; box-shadow: 0 0 0 24px rgba(255,255,255,.025), 0 0 0 50px rgba(255,255,255,.02); content: ""; }
         .welcome-card > * { position: relative; z-index: 1; }
-        .welcome-card .welcome-label { margin: 0 0 9px; color: #b3b0a0; font-size: 11px; font-weight: 650; letter-spacing: .9px; text-transform: uppercase; }
+        .welcome-card .welcome-label { margin: 0 0 9px; color: #aea99e; font-size: 11px; font-weight: 650; letter-spacing: .9px; text-transform: uppercase; }
         .welcome-card h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 600; }
-        .welcome-card p { margin: 8px 0 0; color: #ddd8c8; font-size: 12px; }
+        .welcome-card p { margin: 8px 0 0; color: #d8d5cc; font-size: 12px; }
         .stats-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
         .stat-card { display: flex; min-height: 112px; align-items: flex-start; gap: 13px; padding: 19px 17px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); }
-        .stat-icon { display: grid; width: 38px; height: 38px; flex: none; place-items: center; border-radius: 10px; color: #24594b; background: #eef0e8; }
-        .stat-card:nth-child(2) .stat-icon { color: #24594b; background: #eef2ea; }
+        .stat-icon { display: grid; width: 38px; height: 38px; flex: none; place-items: center; border-radius: 10px; color: #2e2e34; background: #efede6; }
+        .stat-card:nth-child(2) .stat-icon { color: #2e2e34; background: #eef2ea; }
         .stat-card:nth-child(3) .stat-icon { color: #a8763a; background: #f7efe0; }
-        .stat-card:nth-child(4) .stat-icon { color: #a34a48; background: #f3e4e0; }
+        .stat-card:nth-child(4) .stat-icon { color: #a34a48; background: #fbe8d8; }
         .stat-card:nth-child(5) .stat-icon { color: #5a5a78; background: #efece4; }
         .stat-icon svg { width: 19px; height: 19px; }
         .stat-label { margin: 1px 0 7px; color: var(--muted); font-size: 11px; }
@@ -35,22 +35,22 @@
         .panel-link { color: var(--red); font-size: 11px; font-weight: 700; text-decoration: none; }
         .panel-link:hover { text-decoration: underline; }
         .article-list { display: grid; }
-        .article-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; align-items: center; padding: 14px 19px; border-bottom: 1px solid #eceae2; text-decoration: none; transition: background .15s; }
+        .article-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; align-items: center; padding: 14px 19px; border-bottom: 1px solid #eceae3; text-decoration: none; transition: background .15s; }
         .article-row:last-child { border-bottom: 0; }
-        .article-row:hover { background: #faf8f2; }
-        .article-title { overflow: hidden; color: #2a5245; font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+        .article-row:hover { background: #faf9f5; }
+        .article-title { overflow: hidden; color: #2e2e34; font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
         .article-meta { margin-top: 5px; color: var(--muted); font-size: 10px; }
         .article-date { color: var(--muted); font-size: 10px; white-space: nowrap; }
         .status-badge { display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; padding: 4px 8px; border-radius: 999px; font-size: 9px; font-weight: 750; }
         .status-badge::before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ""; }
-        .status-published { color: #24594b; background: #eef2ea; }
+        .status-published { color: #2e2e34; background: #eef2ea; }
         .status-draft { color: #a8763a; background: #f7efe0; }
-        .status-archived { color: #6f7772; background: #eceae2; }
+        .status-archived { color: #6a6a70; background: #eceae3; }
         .empty-list { padding: 28px 20px; color: var(--muted); font-size: 12px; text-align: center; }
         .quick-actions { display: grid; gap: 10px; padding: 16px; }
         .quick-action { display: flex; min-height: 59px; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); text-decoration: none; transition: border-color .16s, background .16s; }
-        .quick-action:hover { border-color: #cfcabb; background: #f8fafc; }
-        .quick-action-icon { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border-radius: 8px; color: #24594b; background: #eef0e8; }
+        .quick-action:hover { border-color: #ccc8be; background: #f8fafc; }
+        .quick-action-icon { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border-radius: 8px; color: #2e2e34; background: #efede6; }
         .quick-action-icon svg { width: 17px; height: 17px; }
         .quick-action strong { display: block; font-size: 11px; }
         .quick-action small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }

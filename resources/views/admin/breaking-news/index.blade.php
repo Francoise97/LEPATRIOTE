@@ -6,34 +6,34 @@
 <div style="max-width:1000px;">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px;">
         <div>
-            <h1 style="margin:0 0 8px;color:#153e35;">Fil info</h1>
-            <p style="margin:0;color:#6f7772;">Gérez les messages affichés dans le bandeau défilant de la page d’accueil.</p>
+            <h1 style="margin:0 0 8px;color:#1a1a1e;">Fil info</h1>
+            <p style="margin:0;color:#6a6a70;">Gérez les messages affichés dans le bandeau défilant de la page d’accueil.</p>
         </div>
-        <a href="{{ route('admin.breaking-news.create') }}" style="flex:none;padding:11px 16px;border-radius:6px;background:#b83a36;color:#fff;font-weight:700;text-decoration:none;">Ajouter un message</a>
+        <a href="{{ route('admin.breaking-news.create') }}" style="flex:none;padding:11px 16px;border-radius:6px;background:#e85d04;color:#fff;font-weight:700;text-decoration:none;">Ajouter un message</a>
     </div>
 
     @if(session('success'))
-        <p role="status" style="padding:12px 16px;background:#eef2ea;color:#24594b;">{{ session('success') }}</p>
+        <p role="status" style="padding:12px 16px;background:#eef2ea;color:#2e2e34;">{{ session('success') }}</p>
     @endif
     @if($errors->any())
-        <div role="alert" style="padding:12px 16px;margin-bottom:16px;background:#f8ecea;color:#8f312d;">
+        <div role="alert" style="padding:12px 16px;margin-bottom:16px;background:#fdf0e6;color:#a84a02;">
             @foreach($errors->all() as $error)<p style="margin:4px 0;">{{ $error }}</p>@endforeach
         </div>
     @endif
 
-    <form method="POST" action="{{ route('admin.breaking-news.label') }}" style="display:flex;align-items:end;gap:12px;margin:20px 0;padding:18px;background:#fff;border:1px solid #e8ece8;border-radius:10px;">
+    <form method="POST" action="{{ route('admin.breaking-news.label') }}" style="display:flex;align-items:end;gap:12px;margin:20px 0;padding:18px;background:#fff;border:1px solid #e9e7e1;border-radius:10px;">
         @csrf
         @method('PUT')
         <div style="flex:1;">
             <label for="label" style="display:block;margin-bottom:7px;font-weight:700;">Texte du badge fixe</label>
-            <input id="label" name="label" required maxlength="30" value="{{ old('label', $label) }}" style="width:100%;padding:11px;border:1px solid #ddd8c8;border-radius:6px;">
+            <input id="label" name="label" required maxlength="30" value="{{ old('label', $label) }}" style="width:100%;padding:11px;border:1px solid #d8d5cc;border-radius:6px;">
         </div>
-        <button type="submit" style="padding:11px 16px;border:0;border-radius:6px;background:#153e35;color:#fff;font-weight:700;cursor:pointer;">Enregistrer</button>
+        <button type="submit" style="padding:11px 16px;border:0;border-radius:6px;background:#1a1a1e;color:#fff;font-weight:700;cursor:pointer;">Enregistrer</button>
     </form>
 
-    <div style="overflow-x:auto;background:#fff;border:1px solid #e8ece8;border-radius:10px;">
+    <div style="overflow-x:auto;background:#fff;border:1px solid #e9e7e1;border-radius:10px;">
         <table style="width:100%;border-collapse:collapse;text-align:left;">
-            <thead style="background:#f7f5ee;">
+            <thead style="background:#f6f4ef;">
                 <tr>
                     <th style="padding:13px 16px;">Ordre</th>
                     <th style="padding:13px 16px;">Message</th>
@@ -44,22 +44,22 @@
             </thead>
             <tbody>
                 @forelse($items as $item)
-                    <tr style="border-top:1px solid #e8ece8;">
+                    <tr style="border-top:1px solid #e9e7e1;">
                         <td style="padding:13px 16px;">{{ $item->sort_order }}</td>
                         <td style="max-width:400px;padding:13px 16px;">{{ $item->text }}</td>
                         <td style="max-width:220px;padding:13px 16px;overflow-wrap:anywhere;">{{ $item->url ?: '—' }}</td>
                         <td style="padding:13px 16px;">{{ $item->is_active ? 'Actif' : 'Désactivé' }}</td>
                         <td style="padding:13px 16px;white-space:nowrap;">
-                            <a href="{{ route('admin.breaking-news.edit', $item) }}" style="color:#153e35;font-weight:700;">Modifier</a>
+                            <a href="{{ route('admin.breaking-news.edit', $item) }}" style="color:#1a1a1e;font-weight:700;">Modifier</a>
                             <form method="POST" action="{{ route('admin.breaking-news.destroy', $item) }}" style="display:inline;margin-left:12px;" onsubmit="return confirm('Supprimer ce message du fil info ?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" style="border:0;padding:0;background:none;color:#b83a36;font:inherit;font-weight:700;cursor:pointer;">Supprimer</button>
+                                <button type="submit" style="border:0;padding:0;background:none;color:#e85d04;font:inherit;font-weight:700;cursor:pointer;">Supprimer</button>
                             </form>
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" style="padding:22px 16px;color:#6f7772;">Aucun message. Le bandeau apparaîtra dès qu’un message sera activé.</td></tr>
+                    <tr><td colspan="5" style="padding:22px 16px;color:#6a6a70;">Aucun message. Le bandeau apparaîtra dès qu’un message sera activé.</td></tr>
                 @endforelse
             </tbody>
         </table>

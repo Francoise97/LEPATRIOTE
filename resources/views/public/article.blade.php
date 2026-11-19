@@ -14,20 +14,20 @@
     <title>{{ $article->meta_title ?: $article->title }} - Le Patriote</title>
     <style>
         :root {
-            --navy: #153e35;
-            --navy-deep: #0e2b25;
-            --red: #b83a36;
-            --ink: #202824;
-            --muted: #6f7772;
-            --line: #e4e0d4;
-            --paper: #f5f1e8;
+            --navy: #1a1a1e;
+            --navy-deep: #111114;
+            --red: #e85d04;
+            --ink: #191919;
+            --muted: #6a6a70;
+            --line: #e5e2da;
+            --paper: #f4f2ee;
             --white: #fff;
         }
         * { box-sizing: border-box; }
         body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Manrope', Inter, Arial, Helvetica, sans-serif; }
         a { color: inherit; }
         .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-        .topbar { background: var(--navy-deep); color: #e2ddd0; font-size: 12px; }
+        .topbar { background: var(--navy-deep); color: #e2ded4; font-size: 12px; }
         .topbar-inner { min-height: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
         .topbar a, .topbar button { color: #fff; text-decoration: none; }
         .topbar form { display: inline; }
@@ -37,25 +37,25 @@
         .brand img { display: block; width: auto; max-width: 240px; height: 72px; object-fit: contain; }
         .brand-text { color: var(--navy); font: 700 34px 'Source Serif 4', Georgia, 'Times New Roman', serif; text-decoration: none; }
         .masthead-note { color: var(--muted); font: italic 15px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
-        .category-nav { position: sticky; top: 0; z-index: 4; background: linear-gradient(180deg, #1a4a3f, var(--navy)); box-shadow: 0 6px 20px #0c262026; }
+        .category-nav { position: sticky; top: 0; z-index: 4; background: linear-gradient(180deg, #26262c, var(--navy)); box-shadow: 0 6px 20px #0e0e1126; }
         .category-nav ul { min-height: 47px; display: flex; align-items: center; gap: 25px; margin: 0; padding: 0; overflow-x: auto; list-style: none; scrollbar-width: thin; }
         .category-nav a { color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
-        .category-nav a:hover, .category-nav a.active { color: #d9b877; }
+        .category-nav a:hover, .category-nav a.active { color: #ffb066; }
         main { padding: 30px 0 50px; }
         .back-link { display: inline-block; margin-bottom: 22px; color: var(--navy); font-size: 13px; font-weight: 700; text-decoration: none; }
         .back-link:hover { color: var(--red); }
         .article-header { max-width: 850px; margin: 0 auto 24px; }
-        .eyebrow { display: inline-block; padding: 7px 12px; background: var(--red); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-decoration: none; text-transform: uppercase; box-shadow: 0 3px 10px #8f312d44; }
+        .eyebrow { display: inline-block; padding: 7px 12px; background: var(--red); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-decoration: none; text-transform: uppercase; box-shadow: 0 3px 10px #a84a0244; }
         .article-header h1 { margin: 14px 0 12px; color: var(--navy); font: 700 clamp(32px, 5vw, 52px)/1.08 'Source Serif 4', Georgia, 'Times New Roman', serif; }
-        .article-excerpt { margin: 0 0 22px; color: #5f6a63; font: 19px/1.55 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+        .article-excerpt { margin: 0 0 22px; color: #66666d; font: 19px/1.55 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .article-byline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 15px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-        .author-avatar { width: 42px; height: 42px; display: grid; flex: 0 0 auto; place-items: center; overflow: hidden; border-radius: 50%; background: #e9e5d8; color: var(--navy); font: 700 17px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+        .author-avatar { width: 42px; height: 42px; display: grid; flex: 0 0 auto; place-items: center; overflow: hidden; border-radius: 50%; background: #eae7df; color: var(--navy); font: 700 17px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .author-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .author-details { flex: 1 1 180px; }
         .author-details strong, .author-details span { display: block; }
         .author-details strong { color: var(--navy); font-size: 13px; }
         .author-details span, .published-date, .article-stats { margin-top: 5px; color: var(--muted); font-size: 11px; }
-        .featured-image { margin: 0 0 30px; background: #fffdf9; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md, 0 8px 30px #153e3518); }
+        .featured-image { margin: 0 0 30px; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md, 0 8px 30px #1a1a1e18); }
         .featured-image img { display: block; width: 100%; max-height: 570px; object-fit: cover; }
         .featured-image figcaption { padding: 10px 13px; color: var(--muted); font-size: 11px; line-height: 1.5; }
         .article-media { margin: 0 0 28px; }
@@ -69,33 +69,33 @@
         .article-document-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
         .article-document-list a { color: var(--navy); font-weight: 700; }
         .article-layout { display: grid; grid-template-columns: minmax(0, 1fr) 215px; gap: 34px; align-items: start; }
-        .article-content { min-width: 0; color: #333f39; font: 18px/1.85 'Source Serif 4', Georgia, 'Times New Roman', serif; overflow-wrap: anywhere; }
+        .article-content { min-width: 0; color: #2b2b2e; font: 18px/1.85 'Source Serif 4', Georgia, 'Times New Roman', serif; overflow-wrap: anywhere; }
         .article-content p { margin: 0 0 22px; }
         .article-content h2, .article-content h3 { margin: 32px 0 12px; color: var(--navy); line-height: 1.3; }
         .article-content h2 { font-size: 27px; }
         .article-content h3 { font-size: 22px; }
         .article-content img, .article-content video { max-width: 100%; height: auto; }
         .article-content blockquote { margin: 25px 0; padding: 8px 0 8px 18px; border-left: 4px solid var(--red); color: var(--navy); font-size: 21px; font-style: italic; }
-        .share-box { position: sticky; top: 68px; padding: 20px; background: #fffdf9; border-top: 3px solid var(--gold); border-radius: 0 10px 10px 0; box-shadow: 0 2px 10px #153e350c; }
+        .share-box { position: sticky; top: 68px; padding: 20px; background: #ffffff; border-top: 3px solid var(--gold); border-radius: 0 10px 10px 0; box-shadow: 0 2px 10px #153e350c; }
         .share-box h2 { margin: 0 0 13px; color: var(--navy); font: 700 19px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .share-actions { display: grid; gap: 8px; }
         .share-actions a, .share-actions button { padding: 10px; border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 12px; text-align: left; text-decoration: none; cursor: pointer; }
         .share-actions a:hover, .share-actions button:hover { border-color: var(--red); color: var(--red); }
         .share-status { min-height: 16px; margin: 8px 0 0; color: var(--muted); font-size: 11px; }
         .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
-        .article-tag { padding: 7px 10px; background: #e9e5d8; color: var(--navy); font-size: 11px; text-decoration: none; }
+        .article-tag { padding: 7px 10px; background: #eae7df; color: var(--navy); font-size: 11px; text-decoration: none; }
         .related-section, .comments-section { margin-top: 38px; }
         .section-heading { margin: 0 0 16px; border-bottom: 1px solid var(--line); }
         .section-heading h2 { display: inline-block; margin: 0; padding: 0 0 10px; border-bottom: 3px solid var(--gold); color: var(--navy); font: 700 24px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
-        .related-card { padding: 18px; background: #fffdf9; border-radius: 10px; box-shadow: 0 2px 10px #153e350c; transition: box-shadow .2s, transform .2s; }
-        .related-card:hover { box-shadow: 0 8px 24px #153e3518; transform: translateY(-2px); }
+        .related-card { padding: 18px; background: #ffffff; border-radius: 10px; box-shadow: 0 2px 10px #153e350c; transition: box-shadow .2s, transform .2s; }
+        .related-card:hover { box-shadow: 0 8px 24px #1a1a1e18; transform: translateY(-2px); }
         .related-category { color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
         .related-card h3 { margin: 9px 0; color: var(--navy); font: 700 17px/1.35 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .related-card h3 a { text-decoration: none; }
         .related-card h3 a:hover { color: var(--red); }
-        .comments-section { padding: 24px; background: #fffdf9; border-radius: 12px; box-shadow: 0 2px 12px #153e350d; }
-        .comment { margin: 16px 0; padding: 17px 19px; background: #f7f4ea; border-radius: 8px; border-left: 3px solid var(--gold); }
+        .comments-section { padding: 24px; background: #ffffff; border-radius: 12px; box-shadow: 0 2px 12px #1a1a1e0d; }
+        .comment { margin: 16px 0; padding: 17px 19px; background: #f6f4ef; border-radius: 8px; border-left: 3px solid var(--gold); }
         .comment-author { color: var(--navy); font-weight: 700; }
         .comment-date { margin: 4px 0 10px; color: var(--muted); font-size: 11px; }
         .comment-content { line-height: 1.6; overflow-wrap: anywhere; }
@@ -103,11 +103,11 @@
         .comment-form { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
         .comment-form h3 { margin: 0 0 14px; color: var(--navy); font: 700 19px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .comment-form label { display: block; margin: 12px 0 5px; color: var(--ink); font-size: 12px; font-weight: 700; }
-        .comment-form input, .comment-form textarea { width: 100%; padding: 11px; border: 1px solid #cfcabb; border-radius: 0; font: inherit; }
+        .comment-form input, .comment-form textarea { width: 100%; padding: 11px; border: 1px solid #ccc8be; border-radius: 0; font: inherit; }
         .comment-form textarea { resize: vertical; }
         .comment-form button { margin-top: 12px; padding: 11px 18px; border: 0; background: var(--red); color: #fff; font-weight: 700; cursor: pointer; }
-        .form-error { margin-top: 5px; color: #b83a36; font-size: 12px; }
-        footer { margin-top: 20px; padding: 25px 0; background: var(--navy-deep); color: #ddd8c8; font-size: 12px; }
+        .form-error { margin-top: 5px; color: #e85d04; font-size: 12px; }
+        footer { margin-top: 20px; padding: 25px 0; background: var(--navy-deep); color: #d8d5cc; font-size: 12px; }
         footer p { margin: 0; }
         @media (max-width: 760px) {
             .masthead-inner { min-height: 78px; }

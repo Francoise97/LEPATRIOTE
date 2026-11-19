@@ -9,9 +9,9 @@
     
     <div style="margin-bottom: 16px;">
         <label style="display: block; margin-bottom: 8px; font-weight: 600;">Nom</label>
-        <input type="text" name="name" value="{{ $category->name }}" style="width: 100%; padding: 8px; border: 1px solid #d5d1c4; border-radius: 4px;">
+        <input type="text" name="name" value="{{ $category->name }}" style="width: 100%; padding: 8px; border: 1px solid #d4d0c8; border-radius: 4px;">
     </div>
 
-    <button type="submit" style="background: #153e35; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">Mettre à jour</button>
+    <button type="submit" style="background: #1a1a1e; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">Mettre à jour</button>
 </form>
 @endsection

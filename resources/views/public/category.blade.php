@@ -7,20 +7,20 @@
     <title>{{ $category->name }} - Le Patriote</title>
     <style>
         :root {
-            --navy: #153e35;
-            --navy-deep: #0e2b25;
-            --red: #b83a36;
-            --ink: #202824;
-            --muted: #6f7772;
-            --line: #e4e0d4;
-            --paper: #f5f1e8;
+            --navy: #1a1a1e;
+            --navy-deep: #111114;
+            --red: #e85d04;
+            --ink: #191919;
+            --muted: #6a6a70;
+            --line: #e5e2da;
+            --paper: #f4f2ee;
             --white: #fff;
         }
         * { box-sizing: border-box; }
         body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Manrope', Inter, Arial, Helvetica, sans-serif; }
         a { color: inherit; }
         .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
-        .topbar { background: var(--navy-deep); color: #e2ddd0; font-size: 12px; }
+        .topbar { background: var(--navy-deep); color: #e2ded4; font-size: 12px; }
         .topbar-inner { min-height: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
         .topbar a, .topbar button { color: white; text-decoration: none; }
         .topbar form { display: inline; }
@@ -30,30 +30,30 @@
         .brand img { display: block; width: auto; max-width: 240px; height: 72px; object-fit: contain; }
         .brand-text { color: var(--navy); font: 700 34px 'Source Serif 4', Georgia, 'Times New Roman', serif; text-decoration: none; }
         .masthead-note { color: var(--muted); font: italic 15px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
-        .category-nav { position: sticky; top: 0; z-index: 4; background: linear-gradient(180deg, #1a4a3f, var(--navy)); box-shadow: 0 6px 20px #0c262026; }
+        .category-nav { position: sticky; top: 0; z-index: 4; background: linear-gradient(180deg, #26262c, var(--navy)); box-shadow: 0 6px 20px #0e0e1126; }
         .category-nav-inner { min-height: 47px; display: flex; align-items: center; gap: 25px; overflow-x: auto; scrollbar-width: thin; }
         .category-nav a { flex: 0 0 auto; color: #f0ece1; font-family: 'Source Serif 4', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
-        .category-nav a:hover, .category-nav a.active { color: #d9b877; }
+        .category-nav a:hover, .category-nav a.active { color: #ffb066; }
         main { padding: 28px 0 52px; }
         .back-link { display: inline-block; margin-bottom: 20px; color: var(--navy); font-size: 12px; font-weight: 700; text-decoration: none; }
         .back-link:hover { color: var(--red); }
-        .category-heading { margin-bottom: 30px; padding: 26px 30px; border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; background: #fffdf9; box-shadow: 0 2px 10px #153e350c; }
+        .category-heading { margin-bottom: 30px; padding: 26px 30px; border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; background: #ffffff; box-shadow: 0 2px 10px #153e350c; }
         .category-heading p { margin: 0 0 8px; color: var(--red); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
         .category-heading h1 { margin: 0; color: var(--navy); font: 700 clamp(32px, 5vw, 46px) 'Source Serif 4', Georgia, 'Times New Roman', serif; letter-spacing: -.01em; }
-        .category-heading .description { max-width: 760px; margin: 10px 0 0; color: #5f6a63; font-size: 14px; line-height: 1.6; }
+        .category-heading .description { max-width: 760px; margin: 10px 0 0; color: #66666d; font-size: 14px; line-height: 1.6; }
         .article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-        .article-card { overflow: hidden; background: #fffdf9; border-radius: 10px; box-shadow: 0 1px 2px #153e3510, 0 2px 8px #153e3508; transition: box-shadow .25s, transform .25s; }
-        .article-card:hover { box-shadow: 0 10px 30px #153e351c; transform: translateY(-3px); }
-        .article-image { display: block; height: 195px; overflow: hidden; background: linear-gradient(135deg, #e4e0d2, #b5c2ba); }
+        .article-card { overflow: hidden; background: #ffffff; border-radius: 10px; box-shadow: 0 1px 2px #1a1a1e10, 0 2px 8px #1a1a1e08; transition: box-shadow .25s, transform .25s; }
+        .article-card:hover { box-shadow: 0 10px 30px #1a1a1e1c; transform: translateY(-3px); }
+        .article-image { display: block; height: 195px; overflow: hidden; background: linear-gradient(135deg, #e6e3da, #b8bcb2); }
         .article-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
         .article-card:hover .article-image img { transform: scale(1.035); }
-        .article-video-label { display: grid; width: 100%; height: 100%; place-items: center; background: linear-gradient(145deg, #24594b, #0e2b25); color: #fff; font-size: 15px; font-weight: 700; }
+        .article-video-label { display: grid; width: 100%; height: 100%; place-items: center; background: linear-gradient(145deg, #2e2e34, #111114); color: #fff; font-size: 15px; font-weight: 700; }
         .article-content { padding: 16px 18px 19px; }
         .article-category { color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
         .article-content h2 { margin: 9px 0; color: var(--navy); font: 700 19px/1.3 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .article-content h2 a { text-decoration: none; }
         .article-content h2 a:hover { color: var(--red); }
-        .excerpt { margin: 0 0 13px; color: #5f6a63; font-size: 13px; line-height: 1.6; }
+        .excerpt { margin: 0 0 13px; color: #66666d; font-size: 13px; line-height: 1.6; }
         .meta { color: var(--muted); font-size: 11px; }
         .empty-state { padding: 30px; background: white; color: var(--muted); text-align: center; }
         .pagination { display: flex; justify-content: center; margin-top: 30px; }
@@ -65,7 +65,7 @@
         }
         .pagination a:hover { border-color: var(--navy); }
         .pagination span[aria-current] > span { border-color: var(--navy); background: var(--navy); color: white; }
-        .footer { margin-top: 10px; padding: 25px 0; background: var(--navy-deep); color: #ddd8c8; font-size: 12px; }
+        .footer { margin-top: 10px; padding: 25px 0; background: var(--navy-deep); color: #d8d5cc; font-size: 12px; }
         .footer p { margin: 0; }
         @media (max-width: 800px) { .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 540px) {

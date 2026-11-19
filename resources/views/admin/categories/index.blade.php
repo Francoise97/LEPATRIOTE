@@ -2,11 +2,11 @@
 
 @section('content')
 <h1>Catégories</h1>
-<a href="/admin/categories/create" style="display: inline-block; background: #153e35; color: white; padding: 12px 24px; text-decoration: none; margin-bottom: 24px; border-radius: 6px;">Créer une catégorie</a>
+<a href="/admin/categories/create" style="display: inline-block; background: #1a1a1e; color: white; padding: 12px 24px; text-decoration: none; margin-bottom: 24px; border-radius: 6px;">Créer une catégorie</a>
 
 <table style="width: 100%; border-collapse: collapse; background: white;">
     <thead>
-        <tr style="background: #f7f5ee;">
+        <tr style="background: #f6f4ef;">
             <th style="padding: 12px; text-align: left;">Nom</th>
             <th style="padding: 12px; text-align: left;">Slug</th>
             <th style="padding: 12px; text-align: left;">Actions</th>
@@ -15,14 +15,14 @@
     <tbody>
         @forelse($categories as $category)
         <tr>
-            <td style="padding: 12px; border-bottom: 1px solid #e4e0d4;">{{ $category->name }}</td>
-            <td style="padding: 12px; border-bottom: 1px solid #e4e0d4;">{{ $category->slug }}</td>
-            <td style="padding: 12px; border-bottom: 1px solid #e4e0d4;">
-                <a href="/admin/categories/{{ $category->id }}/edit" style="color: #153e35; margin-right: 16px;">Modifier</a>
+            <td style="padding: 12px; border-bottom: 1px solid #e5e2da;">{{ $category->name }}</td>
+            <td style="padding: 12px; border-bottom: 1px solid #e5e2da;">{{ $category->slug }}</td>
+            <td style="padding: 12px; border-bottom: 1px solid #e5e2da;">
+                <a href="/admin/categories/{{ $category->id }}/edit" style="color: #1a1a1e; margin-right: 16px;">Modifier</a>
                 <form method="POST" action="/admin/categories/{{ $category->id }}" style="display: inline;">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" style="background: none; border: none; color: #b83a36; cursor: pointer;">Supprimer</button>
+                    <button type="submit" style="background: none; border: none; color: #e85d04; cursor: pointer;">Supprimer</button>
                 </form>
             </td>
         </tr>

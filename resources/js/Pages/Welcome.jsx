@@ -237,7 +237,7 @@ export default function Welcome({
         <>
             <Head title="Accueil" />
 
-            <div className="news-site" style={{ '--navy': siteAppearance.primaryColor || '#153e35', '--red': siteAppearance.accentColor || '#b83a36' }}>
+            <div className="news-site" style={{ '--navy': siteAppearance.primaryColor || '#1a1a1e', '--red': siteAppearance.accentColor || '#e85d04' }}>
                 {adOpen && ad && (
                     <div className="ad-modal-backdrop">
                         <section

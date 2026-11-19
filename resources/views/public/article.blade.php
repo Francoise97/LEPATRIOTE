@@ -37,7 +37,7 @@
         .brand img { display: block; width: auto; max-width: 240px; height: 72px; object-fit: contain; }
         .brand-text { color: var(--navy); font: 700 34px 'Source Serif 4', Georgia, 'Times New Roman', serif; text-decoration: none; }
         .masthead-note { color: var(--muted); font: italic 15px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
-        .category-nav { position: sticky; top: 0; z-index: 4; background: var(--navy); box-shadow: 0 3px 12px #0e2b2520; }
+        .category-nav { position: sticky; top: 0; z-index: 4; background: linear-gradient(180deg, #1a4a3f, var(--navy)); box-shadow: 0 6px 20px #0c262026; }
         .category-nav ul { min-height: 47px; display: flex; align-items: center; gap: 25px; margin: 0; padding: 0; overflow-x: auto; list-style: none; scrollbar-width: thin; }
         .category-nav a { color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
         .category-nav a:hover, .category-nav a.active { color: #d9b877; }
@@ -45,7 +45,7 @@
         .back-link { display: inline-block; margin-bottom: 22px; color: var(--navy); font-size: 13px; font-weight: 700; text-decoration: none; }
         .back-link:hover { color: var(--red); }
         .article-header { max-width: 850px; margin: 0 auto 24px; }
-        .eyebrow { display: inline-block; padding: 6px 9px; background: var(--red); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+        .eyebrow { display: inline-block; padding: 7px 12px; background: var(--red); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-decoration: none; text-transform: uppercase; box-shadow: 0 3px 10px #8f312d44; }
         .article-header h1 { margin: 14px 0 12px; color: var(--navy); font: 700 clamp(32px, 5vw, 52px)/1.08 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .article-excerpt { margin: 0 0 22px; color: #5f6a63; font: 19px/1.55 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .article-byline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 15px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -55,7 +55,7 @@
         .author-details strong, .author-details span { display: block; }
         .author-details strong { color: var(--navy); font-size: 13px; }
         .author-details span, .published-date, .article-stats { margin-top: 5px; color: var(--muted); font-size: 11px; }
-        .featured-image { margin: 0 0 28px; background: var(--white); }
+        .featured-image { margin: 0 0 30px; background: #fffdf9; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md, 0 8px 30px #153e3518); }
         .featured-image img { display: block; width: 100%; max-height: 570px; object-fit: cover; }
         .featured-image figcaption { padding: 10px 13px; color: var(--muted); font-size: 11px; line-height: 1.5; }
         .article-media { margin: 0 0 28px; }
@@ -76,7 +76,7 @@
         .article-content h3 { font-size: 22px; }
         .article-content img, .article-content video { max-width: 100%; height: auto; }
         .article-content blockquote { margin: 25px 0; padding: 8px 0 8px 18px; border-left: 4px solid var(--red); color: var(--navy); font-size: 21px; font-style: italic; }
-        .share-box { position: sticky; top: 68px; padding: 18px; background: var(--white); border-top: 3px solid var(--navy); }
+        .share-box { position: sticky; top: 68px; padding: 20px; background: #fffdf9; border-top: 3px solid var(--gold); border-radius: 0 10px 10px 0; box-shadow: 0 2px 10px #153e350c; }
         .share-box h2 { margin: 0 0 13px; color: var(--navy); font: 700 19px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .share-actions { display: grid; gap: 8px; }
         .share-actions a, .share-actions button { padding: 10px; border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 12px; text-align: left; text-decoration: none; cursor: pointer; }
@@ -86,15 +86,16 @@
         .article-tag { padding: 7px 10px; background: #e9e5d8; color: var(--navy); font-size: 11px; text-decoration: none; }
         .related-section, .comments-section { margin-top: 38px; }
         .section-heading { margin: 0 0 16px; border-bottom: 1px solid var(--line); }
-        .section-heading h2 { display: inline-block; margin: 0; padding: 0 0 10px; border-bottom: 3px solid var(--red); color: var(--navy); font: 700 24px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+        .section-heading h2 { display: inline-block; margin: 0; padding: 0 0 10px; border-bottom: 3px solid var(--gold); color: var(--navy); font: 700 24px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
-        .related-card { padding: 17px; background: var(--white); }
+        .related-card { padding: 18px; background: #fffdf9; border-radius: 10px; box-shadow: 0 2px 10px #153e350c; transition: box-shadow .2s, transform .2s; }
+        .related-card:hover { box-shadow: 0 8px 24px #153e3518; transform: translateY(-2px); }
         .related-category { color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
         .related-card h3 { margin: 9px 0; color: var(--navy); font: 700 17px/1.35 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .related-card h3 a { text-decoration: none; }
         .related-card h3 a:hover { color: var(--red); }
-        .comments-section { padding: 22px; background: var(--white); }
-        .comment { margin: 16px 0; padding: 16px; background: #f7f5ee; }
+        .comments-section { padding: 24px; background: #fffdf9; border-radius: 12px; box-shadow: 0 2px 12px #153e350d; }
+        .comment { margin: 16px 0; padding: 17px 19px; background: #f7f4ea; border-radius: 8px; border-left: 3px solid var(--gold); }
         .comment-author { color: var(--navy); font-weight: 700; }
         .comment-date { margin: 4px 0 10px; color: var(--muted); font-size: 11px; }
         .comment-content { line-height: 1.6; overflow-wrap: anywhere; }

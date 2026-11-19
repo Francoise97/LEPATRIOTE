@@ -145,8 +145,8 @@ class PublicController extends Controller
                 'logo' => Setting::get('logo') ? asset('storage/'.Setting::get('logo')) : asset('images/logo.png'),
                 'slogan' => Setting::get('brand_slogan', 'L’information qui engage'),
                 'font' => Setting::get('brand_font', 'serif'),
-                'primaryColor' => Setting::get('primary_color', '#102b4e'),
-                'accentColor' => Setting::get('accent_color', '#a51d35'),
+                'primaryColor' => Setting::get('primary_color', '#0a7a3f'),
+                'accentColor' => Setting::get('accent_color', '#c8202f'),
             ],
         ]);
     }

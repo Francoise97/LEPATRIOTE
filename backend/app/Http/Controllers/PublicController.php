@@ -8,6 +8,7 @@ use App\Models\ArticleLike;
 use App\Models\BreakingNews;
 use App\Models\Category;
 use App\Models\Country;
+use App\Models\JobOffer;
 use App\Models\Media;
 use App\Models\Setting;
 use Illuminate\Http\Request;
@@ -203,6 +204,53 @@ class PublicController extends Controller
             ->get();
 
         return view('public.category', compact('category', 'articles', 'categories'));
+    }
+
+    public function jobs(Request $request)
+    {
+        $type = $request->query('type');
+
+        $offers = JobOffer::active()
+            ->when($type && array_key_exists($type, JobOffer::TYPES), fn ($query) => $query->where('job_type', $type))
+            ->orderByRaw('deadline IS NULL')
+            ->orderBy('deadline')
+            ->orderByDesc('created_at')
+            ->paginate(12)
+            ->withQueryString();
+
+        $categories = Category::active()
+            ->orderBy('order')
+            ->orderBy('name')
+            ->get();
+
+        return view('public.jobs', [
+            'offers' => $offers,
+            'types' => JobOffer::TYPES,
+            'selectedType' => $type,
+            'categories' => $categories,
+        ]);
+    }
+
+    public function jobShow($slug)
+    {
+        $offer = JobOffer::where('slug', $slug)->firstOrFail();
+        abort_unless($offer->is_active, 404);
+
+        $offer->increment('views_count');
+
+        $categories = Category::active()
+            ->orderBy('order')
+            ->orderBy('name')
+            ->get();
+
+        $relatedOffers = JobOffer::active()
+            ->where('job_type', $offer->job_type)
+            ->whereKeyNot($offer->getKey())
+            ->orderByDesc('created_at')
+            ->take(3)
+            ->get();
+
+        return view('public.job', compact('offer', 'categories', 'relatedOffers'));
     }
 
     private function publishedArticles()

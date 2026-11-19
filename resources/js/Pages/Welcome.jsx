@@ -340,6 +340,7 @@ export default function Welcome({
                         {categories.map((category) => (
                             <a key={category.id} href={category.url}>{category.name}</a>
                         ))}
+                        <a href="/emplois">Emplois &amp; Stages</a>
                     </div>
                 </nav>
 

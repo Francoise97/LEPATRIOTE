@@ -117,6 +117,7 @@
                 @foreach($categories as $navCategory)
                     <a class="{{ $category->is($navCategory) ? 'active' : '' }}" href="{{ route('category.show', $navCategory->slug) }}">{{ $navCategory->name }}</a>
                 @endforeach
+                <a href="{{ route('jobs.index') }}">Emplois &amp; Stages</a>
             </div>
         </nav>
     </header>

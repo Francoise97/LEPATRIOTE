@@ -168,6 +168,7 @@
                 @foreach($categories as $category)
                     <li><a class="{{ $article->category_id === $category->id ? 'active' : '' }}" href="{{ route('category.show', $category->slug) }}">{{ $category->name }}</a></li>
                 @endforeach
+                <li><a href="{{ route('jobs.index') }}">Emplois &amp; Stages</a></li>
             </ul>
         </nav>
     </header>

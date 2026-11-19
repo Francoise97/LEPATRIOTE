@@ -14,20 +14,20 @@
     <title>{{ $article->meta_title ?: $article->title }} - Le Patriote</title>
     <style>
         :root {
-            --navy: #102b4e;
-            --navy-deep: #091b31;
-            --red: #a51d35;
-            --ink: #202b39;
-            --muted: #748093;
-            --line: #e2e6eb;
-            --paper: #f5f6f8;
+            --navy: #153e35;
+            --navy-deep: #0e2b25;
+            --red: #b83a36;
+            --ink: #202824;
+            --muted: #6f7772;
+            --line: #e4e0d4;
+            --paper: #f5f1e8;
             --white: #fff;
         }
         * { box-sizing: border-box; }
-        body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+        body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Manrope', Inter, Arial, Helvetica, sans-serif; }
         a { color: inherit; }
         .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-        .topbar { background: var(--navy-deep); color: #d7dfeb; font-size: 12px; }
+        .topbar { background: var(--navy-deep); color: #e2ddd0; font-size: 12px; }
         .topbar-inner { min-height: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
         .topbar a, .topbar button { color: #fff; text-decoration: none; }
         .topbar form { display: inline; }
@@ -35,21 +35,21 @@
         .masthead { background: var(--white); }
         .masthead-inner { min-height: 94px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
         .brand img { display: block; width: auto; max-width: 240px; height: 72px; object-fit: contain; }
-        .brand-text { color: var(--navy); font: 700 34px Georgia, 'Times New Roman', serif; text-decoration: none; }
-        .masthead-note { color: var(--muted); font: italic 15px Georgia, 'Times New Roman', serif; }
-        .category-nav { position: sticky; top: 0; z-index: 4; background: var(--navy); box-shadow: 0 3px 12px #0a1d3520; }
+        .brand-text { color: var(--navy); font: 700 34px 'Source Serif 4', Georgia, 'Times New Roman', serif; text-decoration: none; }
+        .masthead-note { color: var(--muted); font: italic 15px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+        .category-nav { position: sticky; top: 0; z-index: 4; background: var(--navy); box-shadow: 0 3px 12px #0e2b2520; }
         .category-nav ul { min-height: 47px; display: flex; align-items: center; gap: 25px; margin: 0; padding: 0; overflow-x: auto; list-style: none; scrollbar-width: thin; }
         .category-nav a { color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
-        .category-nav a:hover, .category-nav a.active { color: #ffd27b; }
+        .category-nav a:hover, .category-nav a.active { color: #d9b877; }
         main { padding: 30px 0 50px; }
         .back-link { display: inline-block; margin-bottom: 22px; color: var(--navy); font-size: 13px; font-weight: 700; text-decoration: none; }
         .back-link:hover { color: var(--red); }
         .article-header { max-width: 850px; margin: 0 auto 24px; }
         .eyebrow { display: inline-block; padding: 6px 9px; background: var(--red); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
-        .article-header h1 { margin: 14px 0 12px; color: var(--navy); font: 700 clamp(32px, 5vw, 52px)/1.08 Georgia, 'Times New Roman', serif; }
-        .article-excerpt { margin: 0 0 22px; color: #586477; font: 19px/1.55 Georgia, 'Times New Roman', serif; }
+        .article-header h1 { margin: 14px 0 12px; color: var(--navy); font: 700 clamp(32px, 5vw, 52px)/1.08 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+        .article-excerpt { margin: 0 0 22px; color: #5f6a63; font: 19px/1.55 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .article-byline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 15px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-        .author-avatar { width: 42px; height: 42px; display: grid; flex: 0 0 auto; place-items: center; overflow: hidden; border-radius: 50%; background: #e8edf3; color: var(--navy); font: 700 17px Georgia, 'Times New Roman', serif; }
+        .author-avatar { width: 42px; height: 42px; display: grid; flex: 0 0 auto; place-items: center; overflow: hidden; border-radius: 50%; background: #e9e5d8; color: var(--navy); font: 700 17px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .author-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .author-details { flex: 1 1 180px; }
         .author-details strong, .author-details span { display: block; }
@@ -59,7 +59,7 @@
         .featured-image img { display: block; width: 100%; max-height: 570px; object-fit: cover; }
         .featured-image figcaption { padding: 10px 13px; color: var(--muted); font-size: 11px; line-height: 1.5; }
         .article-media { margin: 0 0 28px; }
-        .article-media h2 { margin: 0 0 14px; color: var(--navy); font: 700 24px Georgia, 'Times New Roman', serif; }
+        .article-media h2 { margin: 0 0 14px; color: var(--navy); font: 700 24px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .article-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
         .article-gallery figure { margin: 0; background: var(--white); }
         .article-gallery img { display: block; width: 100%; max-height: 360px; object-fit: cover; }
@@ -69,7 +69,7 @@
         .article-document-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
         .article-document-list a { color: var(--navy); font-weight: 700; }
         .article-layout { display: grid; grid-template-columns: minmax(0, 1fr) 215px; gap: 34px; align-items: start; }
-        .article-content { min-width: 0; color: #293545; font: 18px/1.85 Georgia, 'Times New Roman', serif; overflow-wrap: anywhere; }
+        .article-content { min-width: 0; color: #333f39; font: 18px/1.85 'Source Serif 4', Georgia, 'Times New Roman', serif; overflow-wrap: anywhere; }
         .article-content p { margin: 0 0 22px; }
         .article-content h2, .article-content h3 { margin: 32px 0 12px; color: var(--navy); line-height: 1.3; }
         .article-content h2 { font-size: 27px; }
@@ -77,36 +77,36 @@
         .article-content img, .article-content video { max-width: 100%; height: auto; }
         .article-content blockquote { margin: 25px 0; padding: 8px 0 8px 18px; border-left: 4px solid var(--red); color: var(--navy); font-size: 21px; font-style: italic; }
         .share-box { position: sticky; top: 68px; padding: 18px; background: var(--white); border-top: 3px solid var(--navy); }
-        .share-box h2 { margin: 0 0 13px; color: var(--navy); font: 700 19px Georgia, 'Times New Roman', serif; }
+        .share-box h2 { margin: 0 0 13px; color: var(--navy); font: 700 19px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .share-actions { display: grid; gap: 8px; }
         .share-actions a, .share-actions button { padding: 10px; border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 12px; text-align: left; text-decoration: none; cursor: pointer; }
         .share-actions a:hover, .share-actions button:hover { border-color: var(--red); color: var(--red); }
         .share-status { min-height: 16px; margin: 8px 0 0; color: var(--muted); font-size: 11px; }
         .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
-        .article-tag { padding: 7px 10px; background: #e9edf2; color: var(--navy); font-size: 11px; text-decoration: none; }
+        .article-tag { padding: 7px 10px; background: #e9e5d8; color: var(--navy); font-size: 11px; text-decoration: none; }
         .related-section, .comments-section { margin-top: 38px; }
         .section-heading { margin: 0 0 16px; border-bottom: 1px solid var(--line); }
-        .section-heading h2 { display: inline-block; margin: 0; padding: 0 0 10px; border-bottom: 3px solid var(--red); color: var(--navy); font: 700 24px Georgia, 'Times New Roman', serif; }
+        .section-heading h2 { display: inline-block; margin: 0; padding: 0 0 10px; border-bottom: 3px solid var(--red); color: var(--navy); font: 700 24px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
         .related-card { padding: 17px; background: var(--white); }
         .related-category { color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
-        .related-card h3 { margin: 9px 0; color: var(--navy); font: 700 17px/1.35 Georgia, 'Times New Roman', serif; }
+        .related-card h3 { margin: 9px 0; color: var(--navy); font: 700 17px/1.35 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .related-card h3 a { text-decoration: none; }
         .related-card h3 a:hover { color: var(--red); }
         .comments-section { padding: 22px; background: var(--white); }
-        .comment { margin: 16px 0; padding: 16px; background: #f7f8fa; }
+        .comment { margin: 16px 0; padding: 16px; background: #f7f5ee; }
         .comment-author { color: var(--navy); font-weight: 700; }
         .comment-date { margin: 4px 0 10px; color: var(--muted); font-size: 11px; }
         .comment-content { line-height: 1.6; overflow-wrap: anywhere; }
         .comments-empty { color: var(--muted); font-size: 13px; }
         .comment-form { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
-        .comment-form h3 { margin: 0 0 14px; color: var(--navy); font: 700 19px Georgia, 'Times New Roman', serif; }
+        .comment-form h3 { margin: 0 0 14px; color: var(--navy); font: 700 19px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .comment-form label { display: block; margin: 12px 0 5px; color: var(--ink); font-size: 12px; font-weight: 700; }
-        .comment-form input, .comment-form textarea { width: 100%; padding: 11px; border: 1px solid #cbd2dc; border-radius: 0; font: inherit; }
+        .comment-form input, .comment-form textarea { width: 100%; padding: 11px; border: 1px solid #cfcabb; border-radius: 0; font: inherit; }
         .comment-form textarea { resize: vertical; }
         .comment-form button { margin-top: 12px; padding: 11px 18px; border: 0; background: var(--red); color: #fff; font-weight: 700; cursor: pointer; }
-        .form-error { margin-top: 5px; color: #b42318; font-size: 12px; }
-        footer { margin-top: 20px; padding: 25px 0; background: var(--navy-deep); color: #d1d9e3; font-size: 12px; }
+        .form-error { margin-top: 5px; color: #b83a36; font-size: 12px; }
+        footer { margin-top: 20px; padding: 25px 0; background: var(--navy-deep); color: #ddd8c8; font-size: 12px; }
         footer p { margin: 0; }
         @media (max-width: 760px) {
             .masthead-inner { min-height: 78px; }
@@ -130,6 +130,9 @@
             .comments-section { padding: 17px; }
         }
     </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>

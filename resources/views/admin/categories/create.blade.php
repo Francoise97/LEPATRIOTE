@@ -8,9 +8,9 @@
     
     <div style="margin-bottom: 16px;">
         <label style="display: block; margin-bottom: 8px; font-weight: 600;">Nom</label>
-        <input type="text" name="name" style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px;">
+        <input type="text" name="name" style="width: 100%; padding: 8px; border: 1px solid #d5d1c4; border-radius: 4px;">
     </div>
 
-    <button type="submit" style="background: #800020; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">Créer</button>
+    <button type="submit" style="background: #153e35; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">Créer</button>
 </form>
 @endsection

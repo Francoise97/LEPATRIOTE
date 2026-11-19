@@ -7,20 +7,20 @@
     <title>Emplois &amp; Stages - Le Patriote</title>
     <style>
         :root {
-            --navy: #102b4e;
-            --navy-deep: #091b31;
-            --red: #a51d35;
-            --ink: #202b39;
-            --muted: #748093;
-            --line: #e2e6eb;
-            --paper: #f5f6f8;
+            --navy: #153e35;
+            --navy-deep: #0e2b25;
+            --red: #b83a36;
+            --ink: #202824;
+            --muted: #6f7772;
+            --line: #e4e0d4;
+            --paper: #f5f1e8;
             --white: #fff;
         }
         * { box-sizing: border-box; }
-        body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+        body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Manrope', Inter, Arial, Helvetica, sans-serif; }
         a { color: inherit; }
         .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
-        .topbar { background: var(--navy-deep); color: #d7dfeb; font-size: 12px; }
+        .topbar { background: var(--navy-deep); color: #e2ddd0; font-size: 12px; }
         .topbar-inner { min-height: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
         .topbar a, .topbar button { color: white; text-decoration: none; }
         .topbar form { display: inline; }
@@ -28,30 +28,30 @@
         .masthead { background: var(--white); }
         .masthead-inner { min-height: 94px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
         .brand img { display: block; width: auto; max-width: 240px; height: 72px; object-fit: contain; }
-        .brand-text { color: var(--navy); font: 700 34px Georgia, 'Times New Roman', serif; text-decoration: none; }
-        .masthead-note { color: var(--muted); font: italic 15px Georgia, 'Times New Roman', serif; }
-        .category-nav { position: sticky; top: 0; z-index: 4; background: var(--navy); box-shadow: 0 3px 12px #0a1d3520; }
+        .brand-text { color: var(--navy); font: 700 34px 'Source Serif 4', Georgia, 'Times New Roman', serif; text-decoration: none; }
+        .masthead-note { color: var(--muted); font: italic 15px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+        .category-nav { position: sticky; top: 0; z-index: 4; background: var(--navy); box-shadow: 0 3px 12px #0e2b2520; }
         .category-nav-inner { min-height: 47px; display: flex; align-items: center; gap: 25px; overflow-x: auto; scrollbar-width: thin; }
         .category-nav a { flex: 0 0 auto; color: white; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-decoration: none; text-transform: uppercase; }
-        .category-nav a:hover, .category-nav a.active { color: #ffd27b; }
+        .category-nav a:hover, .category-nav a.active { color: #d9b877; }
         main { padding: 28px 0 52px; }
         .back-link { display: inline-block; margin-bottom: 20px; color: var(--navy); font-size: 12px; font-weight: 700; text-decoration: none; }
         .back-link:hover { color: var(--red); }
         .category-heading { margin-bottom: 27px; padding: 24px 27px; border-left: 4px solid var(--red); background: white; }
         .category-heading p { margin: 0 0 7px; color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-        .category-heading h1 { margin: 0; color: var(--navy); font: 700 clamp(30px, 5vw, 42px) Georgia, 'Times New Roman', serif; }
+        .category-heading h1 { margin: 0; color: var(--navy); font: 700 clamp(30px, 5vw, 42px) 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .type-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
         .type-filters a { padding: 8px 16px; border: 1px solid var(--line); background: white; color: var(--navy); font-size: 12px; font-weight: 700; text-decoration: none; border-radius: 20px; }
         .type-filters a.active, .type-filters a:hover { border-color: var(--navy); background: var(--navy); color: white; }
         .article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
         .article-card { overflow: hidden; background: white; }
         .article-content { padding: 18px 20px 21px; }
-        .type-badge { display: inline-block; padding: 4px 10px; margin-bottom: 10px; border-radius: 4px; background: #f3e7ea; color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
-        .article-content h2 { margin: 9px 0; color: var(--navy); font: 700 19px/1.3 Georgia, 'Times New Roman', serif; }
+        .type-badge { display: inline-block; padding: 4px 10px; margin-bottom: 10px; border-radius: 4px; background: #f3e4e0; color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+        .article-content h2 { margin: 9px 0; color: var(--navy); font: 700 19px/1.3 'Source Serif 4', Georgia, 'Times New Roman', serif; }
         .article-content h2 a { text-decoration: none; }
         .article-content h2 a:hover { color: var(--red); }
-        .company { margin: 0 0 8px; color: #586477; font-size: 13px; font-weight: 700; }
-        .excerpt { margin: 0 0 13px; color: #586477; font-size: 13px; line-height: 1.6; }
+        .company { margin: 0 0 8px; color: #5f6a63; font-size: 13px; font-weight: 700; }
+        .excerpt { margin: 0 0 13px; color: #5f6a63; font-size: 13px; line-height: 1.6; }
         .meta { color: var(--muted); font-size: 11px; }
         .empty-state { padding: 30px; background: white; color: var(--muted); text-align: center; }
         .pagination { display: flex; justify-content: center; margin-top: 30px; }
@@ -63,7 +63,7 @@
         }
         .pagination a:hover { border-color: var(--navy); }
         .pagination span[aria-current] > span { border-color: var(--navy); background: var(--navy); color: white; }
-        .footer { margin-top: 10px; padding: 25px 0; background: var(--navy-deep); color: #d1d9e3; font-size: 12px; }
+        .footer { margin-top: 10px; padding: 25px 0; background: var(--navy-deep); color: #ddd8c8; font-size: 12px; }
         .footer p { margin: 0; }
         @media (max-width: 800px) { .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 540px) {
@@ -77,6 +77,9 @@
             .article-grid { grid-template-columns: 1fr; }
         }
     </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>

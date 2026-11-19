@@ -7,20 +7,20 @@
     <title>{{ $offer->title }} - Le Patriote</title>
     <style>
         :root {
-            --navy: #102b4e;
-            --navy-deep: #091b31;
-            --red: #a51d35;
-            --ink: #202b39;
-            --muted: #748093;
-            --line: #e2e6eb;
-            --paper: #f5f6f8;
+            --navy: #153e35;
+            --navy-deep: #0e2b25;
+            --red: #b83a36;
+            --ink: #202824;
+            --muted: #6f7772;
+            --line: #e4e0d4;
+            --paper: #f5f1e8;
             --white: #fff;
         }
         * { box-sizing: border-box; }
-        body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+        body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Manrope', Inter, Arial, Helvetica, sans-serif; }
         a { color: inherit; }
         .container { width: min(900px, calc(100% - 40px)); margin: 0 auto; }
-        .topbar { background: var(--navy-deep); color: #d7dfeb; font-size: 12px; }
+        .topbar { background: var(--navy-deep); color: #e2ddd0; font-size: 12px; }
         .topbar-inner { min-height: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
         .topbar a, .topbar button { color: white; text-decoration: none; }
         .topbar form { display: inline; }
@@ -28,36 +28,36 @@
         .masthead { background: var(--white); }
         .masthead-inner { min-height: 94px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
         .brand img { display: block; width: auto; max-width: 240px; height: 72px; object-fit: contain; }
-        .brand-text { color: var(--navy); font: 700 34px Georgia, 'Times New Roman', serif; text-decoration: none; }
-        .masthead-note { color: var(--muted); font: italic 15px Georgia, 'Times New Roman', serif; }
-        .category-nav { position: sticky; top: 0; z-index: 4; background: var(--navy); box-shadow: 0 3px 12px #0a1d3520; }
+        .brand-text { color: var(--navy); font: 700 34px 'Source Serif 4', Georgia, 'Times New Roman', serif; text-decoration: none; }
+        .masthead-note { color: var(--muted); font: italic 15px 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+        .category-nav { position: sticky; top: 0; z-index: 4; background: var(--navy); box-shadow: 0 3px 12px #0e2b2520; }
         .category-nav-inner { min-height: 47px; display: flex; align-items: center; gap: 25px; overflow-x: auto; scrollbar-width: thin; }
         .category-nav a { flex: 0 0 auto; color: white; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-decoration: none; text-transform: uppercase; }
-        .category-nav a:hover, .category-nav a.active { color: #ffd27b; }
+        .category-nav a:hover, .category-nav a.active { color: #d9b877; }
         main { padding: 28px 0 52px; }
         .back-link { display: inline-block; margin-bottom: 20px; color: var(--navy); font-size: 12px; font-weight: 700; text-decoration: none; }
         .back-link:hover { color: var(--red); }
         .offer-card { background: white; padding: 34px 38px; }
-        .type-badge { display: inline-block; padding: 5px 12px; margin-bottom: 14px; border-radius: 4px; background: #f3e7ea; color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-        .offer-card h1 { margin: 0 0 8px; color: var(--navy); font: 700 clamp(26px, 4.5vw, 36px)/1.25 Georgia, 'Times New Roman', serif; }
-        .company-line { margin: 0 0 22px; color: #586477; font-size: 15px; font-weight: 700; }
-        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 26px; padding: 16px; border: 1px solid var(--line); background: #fafbfc; }
+        .type-badge { display: inline-block; padding: 5px 12px; margin-bottom: 14px; border-radius: 4px; background: #f3e4e0; color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+        .offer-card h1 { margin: 0 0 8px; color: var(--navy); font: 700 clamp(26px, 4.5vw, 36px)/1.25 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+        .company-line { margin: 0 0 22px; color: #5f6a63; font-size: 15px; font-weight: 700; }
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 26px; padding: 16px; border: 1px solid var(--line); background: #faf8f2; }
         .meta-item .label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
         .meta-item .value { color: var(--navy); font-size: 13px; font-weight: 700; }
-        .offer-description { color: #39485c; font-size: 15px; line-height: 1.8; white-space: pre-line; }
-        .apply-box { margin-top: 30px; padding: 24px; border-left: 4px solid var(--red); background: #fafbfc; }
-        .apply-box h2 { margin: 0 0 10px; color: var(--navy); font-size: 18px; font-family: Georgia, serif; }
-        .apply-box p { margin: 0 0 14px; color: #586477; font-size: 14px; line-height: 1.6; }
+        .offer-description { color: #3d4a44; font-size: 15px; line-height: 1.8; white-space: pre-line; }
+        .apply-box { margin-top: 30px; padding: 24px; border-left: 4px solid var(--red); background: #faf8f2; }
+        .apply-box h2 { margin: 0 0 10px; color: var(--navy); font-size: 18px; font-family: 'Source Serif 4', Georgia, serif; }
+        .apply-box p { margin: 0 0 14px; color: #5f6a63; font-size: 14px; line-height: 1.6; }
         .apply-button { display: inline-block; padding: 12px 26px; background: var(--red); color: white; font-size: 13px; font-weight: 700; text-decoration: none; border-radius: 6px; }
-        .apply-button:hover { background: #8c182b; }
+        .apply-button:hover { background: #8f312d; }
         .related { margin-top: 44px; }
-        .related h2 { margin: 0 0 18px; color: var(--navy); font: 700 22px Georgia, serif; }
+        .related h2 { margin: 0 0 18px; color: var(--navy); font: 700 22px 'Source Serif 4', Georgia, serif; }
         .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
         .related-card { background: white; padding: 18px; }
-        .related-card h3 { margin: 8px 0; color: var(--navy); font: 700 16px/1.35 Georgia, serif; }
+        .related-card h3 { margin: 8px 0; color: var(--navy); font: 700 16px/1.35 'Source Serif 4', Georgia, serif; }
         .related-card h3 a { text-decoration: none; }
         .related-card h3 a:hover { color: var(--red); }
-        .footer { margin-top: 10px; padding: 25px 0; background: var(--navy-deep); color: #d1d9e3; font-size: 12px; }
+        .footer { margin-top: 10px; padding: 25px 0; background: var(--navy-deep); color: #ddd8c8; font-size: 12px; }
         .footer p { margin: 0; }
         @media (max-width: 700px) {
             .container { width: calc(100% - 28px); }
@@ -69,6 +69,9 @@
             .related-grid { grid-template-columns: 1fr; }
         }
     </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>

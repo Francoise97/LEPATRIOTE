@@ -28,3 +28,9 @@ Schedule::call(function () {
             }
         });
 })->hourly()->name('rss-import-all-sources')->withoutOverlapping();
+
+Schedule::command('backup:database')->dailyAt('03:00')->name('database-backup')->withoutOverlapping();
+Schedule::command('moderation:digest')->dailyAt('07:30')->name('moderation-digest')->withoutOverlapping();
+Schedule::command('articles:publish-scheduled')->everyFiveMinutes()->name('publish-scheduled')->withoutOverlapping();
+Schedule::command('comments:purge-rejected')->dailyAt('04:00')->name('purge-rejected-comments')->withoutOverlapping();
+Schedule::command('images:optimize')->weekly()->name('optimize-images')->withoutOverlapping();

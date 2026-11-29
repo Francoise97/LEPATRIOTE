@@ -1,5 +1,6 @@
 @php
     $footerCategories = \App\Models\Category::active()->orderBy('order')->orderBy('name')->limit(6)->get();
+    $footerLinks = \App\Models\FooterLink::active()->ordered()->get();
 @endphp
 <footer class="site-footer">
     <div class="w cols">
@@ -11,22 +12,43 @@
             <p class="fslogan">L’actualité, au cœur de l’essentiel</p>
         </div>
         <div>
-            <h5>Rubriques</h5>
+            <h5>{{ $ui['footer.categories'] ?? 'Rubriques' }}</h5>
             @foreach($footerCategories as $footerCategory)
                 <a href="{{ route('category.show', $footerCategory->slug) }}">{{ $footerCategory->name }}</a>
             @endforeach
         </div>
         <div>
-            <h5>Le site</h5>
-            <a href="{{ route('home') }}">Accueil</a>
-            <a href="{{ route('jobs.index') }}">Emplois &amp; Stages</a>
-            <a href="{{ route('home') }}#newsletter">Newsletter</a>
+            <h5>{{ $ui['footer.site'] ?? 'Le site' }}</h5>
+            <a href="{{ route('home') }}">{{ $ui['nav.home'] ?? 'Accueil' }}</a>
+            <a href="{{ route('jobs.index') }}">{{ $ui['nav.jobs'] ?? 'Emplois & Stages' }}</a>
+            <a href="{{ route('home') }}#newsletter">{{ $ui['nav.newsletter'] ?? 'Newsletter' }}</a>
+            <a href="{{ route('contact') }}">{{ $ui['nav.contact'] ?? 'Contact' }}</a>
+        </div>
+        @if($footerLinks->isNotEmpty())
+        <div>
+            <h5>{{ $ui['footer.links'] ?? 'Liens & réseaux' }}</h5>
+            @foreach($footerLinks as $footerLink)
+                <a href="{{ $footerLink->url }}" @if($footerLink->opens_new_tab) target="_blank" rel="noopener noreferrer" @endif>
+                    @if($footerLink->icon)<span class="material-icons" aria-hidden="true" style="font-size:15px;vertical-align:-3px;">{{ $footerLink->icon }}</span> @endif{{ $footerLink->label }}
+                </a>
+            @endforeach
+        </div>
+        @endif
+        <div>
+            <h5>{{ $ui['footer.contact'] ?? 'Contact' }}</h5>
+            <a href="{{ route('contact') }}">{{ $ui['footer.contact_page'] ?? 'Contactez la rédaction' }}</a>
+            <a href="{{ route('jobs.submit') }}">{{ $ui['footer.publish_offer'] ?? 'Publier une offre' }}</a>
         </div>
         <div>
-            <h5>Contact</h5>
-            <a href="mailto:contact@lepatriote.local">contact@lepatriote.local</a>
-            <a href="{{ route('jobs.index') }}">Publier une offre</a>
+            <h5>{{ $ui['footer.legal'] ?? 'Légal' }}</h5>
+            <a href="{{ route('legal.mentions') }}">{{ $ui['footer.legal_mentions'] ?? 'Mentions légales' }}</a>
+            <a href="{{ route('legal.confidentialite') }}">{{ $ui['footer.legal_privacy'] ?? 'Confidentialité' }}</a>
+            <a href="{{ route('legal.cgu') }}">{{ $ui['footer.legal_cgu'] ?? "Conditions d'utilisation" }}</a>
         </div>
     </div>
-    <div class="w c">© {{ now()->year }} Le Patriote — Tous droits réservés.</div>
+    <div class="w c">© {{ now()->year }} {{ config('site.name') }} — {{ $ui['footer.rights'] ?? 'Tous droits réservés.' }}
+        <a class="admin-lock" href="{{ route('dashboard') }}" aria-label="Administration" title="Administration">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        </a>
+    </div>
 </footer>

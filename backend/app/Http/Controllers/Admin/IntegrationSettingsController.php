@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Setting;
+use Illuminate\Http\Request;
+
+class IntegrationSettingsController extends Controller
+{
+    private const SOCIAL_NETWORKS = [
+        'social_facebook' => 'Facebook',
+        'social_x' => 'X (Twitter)',
+        'social_youtube' => 'YouTube',
+        'social_instagram' => 'Instagram',
+        'social_tiktok' => 'TikTok',
+        'social_whatsapp' => 'WhatsApp',
+        'social_linkedin' => 'LinkedIn',
+    ];
+
+    public function edit()
+    {
+        $this->ensureAdministrator();
+
+        $settings = [];
+        foreach (['analytics_ga_id', 'analytics_matomo_url', 'analytics_matomo_id', 'ai_provider', 'ai_model', ...array_keys(self::SOCIAL_NETWORKS)] as $key) {
+            $settings[$key] = Setting::get($key);
+        }
+        $settings['ai_api_key_set'] = ! empty(Setting::get('ai_api_key'));
+
+        return view('admin.integrations.edit', [
+            'settings' => $settings,
+            'socialNetworks' => self::SOCIAL_NETWORKS,
+        ]);
+    }
+
+    public function update(Request $request)
+    {
+        $this->ensureAdministrator();
+
+        $validated = $request->validate([
+            'analytics_ga_id' => ['nullable', 'string', 'max:50', 'regex:/^(G-[A-Z0-9]+)?$/i'],
+            'analytics_matomo_url' => ['nullable', 'url', 'max:255'],
+            'analytics_matomo_id' => ['nullable', 'string', 'max:20'],
+            'ai_provider' => ['nullable', 'in:openai,mistral,anthropic,none'],
+            'ai_model' => ['nullable', 'string', 'max:80'],
+            'ai_api_key' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        foreach (['analytics_ga_id', 'analytics_matomo_url', 'analytics_matomo_id', 'ai_provider', 'ai_model'] as $key) {
+            Setting::set($key, (string) ($validated[$key] ?? ''), 'string', 'integrations');
+        }
+        if (! empty($validated['ai_api_key'])) {
+            Setting::set('ai_api_key', $validated['ai_api_key'], 'string', 'integrations');
+        } elseif ($request->boolean('ai_api_key_clear')) {
+            Setting::set('ai_api_key', '', 'string', 'integrations');
+        }
+
+        foreach (self::SOCIAL_NETWORKS as $key => $label) {
+            $request->validate([$key => ['nullable', 'url', 'max:255']]);
+            Setting::set($key, (string) $request->input($key, ''), 'string', 'social');
+        }
+
+        return redirect()->route('admin.integrations.edit')->with('success', 'Les intégrations ont été mises à jour.');
+    }
+
+    private function ensureAdministrator(): void
+    {
+        abort_unless(auth()->user()?->isAdmin(), 403);
+    }
+}

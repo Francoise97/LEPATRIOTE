@@ -107,9 +107,9 @@ function ArticleCard({ article, csrfToken }) {
         <article className="card">
             <a className={`img${article.image ? '' : ' img--empty'}`} href={article.url} aria-label={`Lire : ${article.title}`}>
                 {article.image
-                    ? <img src={article.image} alt="" loading="lazy" />
+                    ? <img src={article.image} alt="" loading="lazy" decoding="async" />
                     : article.video
-                        ? <span className="video-tag">▶ Vidéo</span>
+                        ? <span className="video-tag"><span className="mi" aria-hidden="true">play_arrow</span> Vidéo</span>
                         : null}
             </a>
             <div className="card-body">
@@ -136,7 +136,7 @@ function SideStory({ article, index }) {
     return (
         <a className="side" href={article.url}>
             {image
-                ? <img className="side-img" src={image} alt="" loading="lazy" />
+                ? <img className="side-img" src={image} alt="" loading="lazy" decoding="async" />
                 : <span className="side-bg" style={{ background: sideGradient(index) }} />}
             <span className="side-shade" />
             <div className="txt">
@@ -148,23 +148,91 @@ function SideStory({ article, index }) {
     );
 }
 
+function PronosticCard({ pronostic }) {
+    const matchDate = new Date(pronostic.matchAt);
+    const dayLabel = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }).format(matchDate);
+    const timeLabel = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' }).format(matchDate).replace(':', ' h ');
+
+    return (
+        <div className="pm">
+            <div className="pt">
+                <span>{pronostic.homeTeam}</span>
+                <small>{dayLabel}<br />{timeLabel}</small>
+                <span>{pronostic.awayTeam}</span>
+            </div>
+            <div className="pb">
+                <i className="a" style={{ '--w': `${pronostic.homePct}%` }} />
+                <i className="d" style={{ '--w': `${pronostic.drawPct}%` }} />
+                <i className="b" style={{ '--w': `${pronostic.awayPct}%` }} />
+            </div>
+            <div className="pl">
+                <span>{pronostic.homePct} %</span>
+                <span>Nul {pronostic.drawPct} %</span>
+                <span>{pronostic.awayPct} %</span>
+            </div>
+            {(pronostic.homeForm.length > 0 || pronostic.awayForm.length > 0) && (
+                <div className="pf">
+                    Forme
+                    {pronostic.homeForm.map((result, index) => <i key={`h-${index}`} className={result === 'win' ? '' : result === 'draw' ? 'n' : 'l'} />)}
+                    {' / '}
+                    {pronostic.awayForm.map((result, index) => <i key={`a-${index}`} className={result === 'win' ? '' : result === 'draw' ? 'n' : 'l'} />)}
+                </div>
+            )}
+            {pronostic.analysisUrl && (
+                <a className="btn out" href={pronostic.analysisUrl} target="_blank" rel="noopener noreferrer">Voir l’analyse</a>
+            )}
+        </div>
+    );
+}
+
+function OfferCard({ offer, filter }) {
+    if (filter !== 'all' && offer.group !== filter) return null;
+
+    return (
+        <article className="of" data-t={offer.group}>
+            <div className="oh">
+                <span className={`ty${offer.group === 'bourse' ? ' b' : offer.group === 'appel' ? ' a' : ''}`}>{offer.typeLabel}</span>
+                {offer.isNew && <span className="nw">Nouveau</span>}
+            </div>
+            <h3>{offer.title}</h3>
+            <p className="org">{offer.company}{offer.location ? ` · ${offer.location}` : ''}</p>
+            <div className="dl">
+                <span>{offer.contract || offer.typeLabel}</span>
+                <span>{offer.deadline ? `Avant le ${offer.deadline}` : 'Candidature ouverte'}</span>
+            </div>
+            <a className="btn out" href={offer.url}>Voir l’offre</a>
+        </article>
+    );
+}
+
 export default function Welcome({
     heroArticles = [],
     relatedArticles = [],
     latestArticles = [],
+    categorySections = [],
+    jobOffers = [],
+    pronostics = [],
+    pronosticStats = null,
     breakingItems = [],
     breakingLabel = 'FLASH INFO',
     categories = [],
     countries = [],
     selectedCountry = null,
+    selectedCategory = null,
     advertisements = [],
     search = '',
+    seo = {},
+    analytics = {},
+    locale = 'fr',
+    ui = {},
     csrfToken,
     homeUrl,
     newsletterUrl,
     adminUrl,
     currentDate,
     siteAppearance = {},
+    footerLinks = [],
+    socialLinks = [],
 }) {
     const [activeSlide, setActiveSlide] = useState(0);
     const [activeAdSlide, setActiveAdSlide] = useState(0);
@@ -172,7 +240,29 @@ export default function Welcome({
     const [canCloseAd, setCanCloseAd] = useState(false);
     const [pauseAdSlides, setPauseAdSlides] = useState(false);
     const [popularTab, setPopularTab] = useState(0);
+    const [offerFilter, setOfferFilter] = useState('all');
+    const [menuOpen, setMenuOpen] = useState(false);
+    const [theme, setTheme] = useState(() => {
+        try {
+            return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        } catch {
+            return 'light';
+        }
+    });
+    const toggleTheme = () => {
+        const next = theme === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+        if (next === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+        try { localStorage.setItem('lp-theme', next); } catch { /* stockage indisponible */ }
+    };
+    const [scrollProgress, setScrollProgress] = useState(0);
+    const [showTop, setShowTop] = useState(false);
     const adDialogRef = useRef(null);
+    const rootRef = useRef(null);
     const adCloseButtonRef = useRef(null);
     const ad = advertisements[activeAdSlide];
     const heroSlides = heroArticles.flatMap((article) => {
@@ -258,12 +348,90 @@ export default function Welcome({
 
     const popularList = relatedArticles.length > 0 ? relatedArticles : latestArticles;
     const recentList = latestArticles.filter((a) => !popularList.some((p) => p.id === a.id)).concat(popularList).slice(0, 5);
+    const offerGroups = [...new Set(jobOffers.map((offer) => offer.group))];
+
+    useEffect(() => {
+        const onScroll = () => {
+            const doc = document.documentElement;
+            const max = doc.scrollHeight - doc.clientHeight;
+            setScrollProgress(max > 0 ? (doc.scrollTop / max) * 100 : 0);
+            setShowTop(doc.scrollTop > 300);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
+
+    useEffect(() => {
+        const root = rootRef.current;
+        if (!root) return undefined;
+        if (!('IntersectionObserver' in window)) {
+            root.querySelectorAll('.rev').forEach((element) => element.classList.add('in'));
+            return undefined;
+        }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+        root.querySelectorAll('.rev').forEach((element) => observer.observe(element));
+        return () => observer.disconnect();
+    }, []);
 
     return (
         <>
-            <Head title="Accueil" />
+            <Head title={seo.name ? `Accueil — ${seo.name}` : 'Accueil'}>
+                {seo.description && <meta name="description" content={seo.description} />}
+                {seo.url && <link rel="canonical" href={seo.url} />}
+                {seo.name && <meta property="og:site_name" content={seo.name} />}
+                {seo.name && <meta property="og:title" content={`Accueil — ${seo.name}`} />}
+                {seo.description && <meta property="og:description" content={seo.description} />}
+                {seo.url && <meta property="og:url" content={seo.url} />}
+                {seo.url && <meta property="og:type" content="website" />}
+                {seo.image && <meta property="og:image" content={seo.image} />}
+                {seo.image && <meta name="twitter:card" content="summary_large_image" />}
+                {seo.name && <meta name="twitter:title" content={`Accueil — ${seo.name}`} />}
+                {seo.description && <meta name="twitter:description" content={seo.description} />}
+                {seo.image && <meta name="twitter:image" content={seo.image} />}
+                {seo.url && seo.name && (
+                    <script type="application/ld+json">{JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@graph': [
+                            {
+                                '@type': 'Organization',
+                                name: seo.name,
+                                url: seo.url,
+                                logo: seo.image || '/images/logo.png',
+                                sameAs: socialLinks.length > 0
+                                    ? socialLinks
+                                    : footerLinks.map(l => l.url).filter(u => /^https?:\/\//.test(u)),
+                            },
+                            {
+                                '@type': 'WebSite',
+                                name: seo.name,
+                                url: seo.url,
+                                inLanguage: 'fr',
+                                publisher: { '@type': 'Organization', name: seo.name },
+                            },
+                        ],
+                    })}</script>
+                )}
+                {analytics.ga_id && (
+                    <>
+                        <script async src={`https://www.googletagmanager.com/gtag/js?id=${analytics.ga_id}`} />
+                        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${analytics.ga_id}');` }} />
+                    </>
+                )}
+                {analytics.matomo_url && analytics.matomo_id && (
+                    <script dangerouslySetInnerHTML={{ __html: `var _paq=_paq||[];_paq.push(['trackPageView']);_paq.push(['enableLinkTracking']);(function(){var u='${analytics.matomo_url.replace(/\/$/, '')}/';_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setSiteId','${analytics.matomo_id}']);var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=true;g.src=u+'matomo.js';s.parentNode.insertBefore(g,s);})();` }} />
+                )}
+            </Head>
 
-            <div className="news-site" style={{ '--green': siteAppearance.primaryColor || '#0a7a3f', '--red': siteAppearance.accentColor || '#c8202f' }}>
+            <div className="news-site" ref={rootRef} style={{ '--green': siteAppearance.primaryColor || '#0a7a3f', '--red': siteAppearance.accentColor || '#c8202f' }}>
+                <div id="bar" style={{ width: `${scrollProgress}%` }} />
                 {adOpen && ad && (
                     <div className="ad-modal-backdrop">
                         <section
@@ -317,9 +485,9 @@ export default function Welcome({
                                 </div>
                                 {advertisements.length > 1 && (
                                     <div className="ad-modal-controls" aria-label="Navigation des publicités">
-                                        <button type="button" onClick={() => changeAdSlide(-1)} aria-label="Publicité précédente">←</button>
+                                        <button type="button" onClick={() => changeAdSlide(-1)} aria-label="Publicité précédente"><span className="mi" aria-hidden="true">chevron_left</span></button>
                                         <span aria-live="polite">{activeAdSlide + 1} / {advertisements.length}</span>
-                                        <button type="button" onClick={() => changeAdSlide(1)} aria-label="Publicité suivante">→</button>
+                                        <button type="button" onClick={() => changeAdSlide(1)} aria-label="Publicité suivante"><span className="mi" aria-hidden="true">chevron_right</span></button>
                                     </div>
                                 )}
                             </div>
@@ -332,13 +500,18 @@ export default function Welcome({
                     <div className="w top-inner">
                         <span>{currentDate}</span>
                         <span className="top-links">
-                            <a href="#newsletter">Newsletter</a>
-                            <a href="/emplois">Emplois &amp; Stages</a>
-                            <a href={adminUrl}>Administration</a>
+                            <a className="hide-sm" href="#newsletter">{ui['nav.newsletter'] || 'Newsletter'}</a>
+                            <a className="hide-sm" href="/emplois">{ui['nav.jobs'] || 'Emplois & Stages'}</a>
+                            <button type="button" className="theme-toggle" aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'} onClick={toggleTheme}><span className="mi" aria-hidden="true">{theme === 'dark' ? 'light_mode' : 'dark_mode'}</span></button>
+                            <span className="lang-switch" aria-label="Langue / Language">
+                                <a href={`${homeUrl}?lang=fr`} className={locale === 'fr' ? 'on' : ''} aria-current={locale === 'fr' ? 'true' : undefined}>FR</a>
+                                <a href={`${homeUrl}?lang=en`} className={locale === 'en' ? 'on' : ''} aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
+                            </span>
                         </span>
                     </div>
                 </div>
 
+                <a className="skip-link" href="#contenu">{ui['common.skip_to_content'] || 'Aller au contenu'}</a>
                 <header className="head">
                     <div className="w head-inner">
                         <Link className="brand" href={homeUrl} aria-label="Le Patriote, accueil">
@@ -348,25 +521,53 @@ export default function Welcome({
                         <p className={`slo${siteAppearance.font === 'sans' ? ' slo--sans' : ''}`}>{siteAppearance.slogan || 'L’information qui engage'}</p>
                         <form className="search" method="get" action={homeUrl} role="search">
                             <label className="sr-only" htmlFor="site-search">Rechercher une actualité</label>
-                            <input id="site-search" name="q" type="search" defaultValue={search} placeholder="Rechercher une actualité..." />
+                            <input id="site-search" name="q" type="search" defaultValue={search} placeholder={ui['common.search_placeholder'] || 'Rechercher une actualité...'} />
                             <label className="sr-only" htmlFor="country-filter">Filtrer par pays</label>
                             <select id="country-filter" name="country" defaultValue={selectedCountry || ''} aria-label="Filtrer par pays">
                                 <option value="">Tous les pays</option>
                                 {countries.map((country) => <option key={country.id} value={country.id}>{country.name}</option>)}
                             </select>
-                            <button type="submit" aria-label="Rechercher"><SearchIcon /></button>
+                            <select id="category-filter" name="category" defaultValue={selectedCategory || ''} aria-label="Filtrer par rubrique">
+                                <option value="">Toutes les rubriques</option>
+                                {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+                            </select>
+                            <button type="submit" aria-label={ui['common.search'] || 'Rechercher'}><SearchIcon /></button>
                         </form>
                     </div>
                 </header>
 
                 <nav aria-label="Navigation principale">
                     <div className="w">
-                        <ul>
-                            <li className="on"><Link href={homeUrl}>Accueil</Link></li>
+                        <button type="button" className="burger" aria-label={ui['common.menu'] || 'Menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}><span className="mi" aria-hidden="true">menu</span></button>
+                        <ul className={menuOpen ? 'open' : ''}>
+                            <li className="on"><Link href={homeUrl}>{ui['nav.home'] || 'Accueil'}</Link></li>
                             {categories.map((category) => (
-                                <li key={category.id}><a href={category.url}>{category.name}</a></li>
+                                <li key={category.id} className={category.children?.length ? 'has-dd' : ''}>
+                                    <a href={category.url}>{category.name}</a>
+                                    {category.children?.length > 0 && (
+                                        <>
+                                            <div className="dd">
+                                                {category.children.map((child) => (
+                                                    <a key={child.id} href={child.url}>{child.name}</a>
+                                                ))}
+                                            </div>
+                                            <button
+                                                type="button"
+                                                className="dd-caret"
+                                                aria-label={`Sous-rubriques de ${category.name}`}
+                                                aria-expanded="false"
+                                                onClick={(event) => {
+                                                    event.preventDefault();
+                                                    const item = event.currentTarget.closest('li');
+                                                    const open = item.classList.toggle('open');
+                                                    event.currentTarget.setAttribute('aria-expanded', open);
+                                                }}
+                                            ><span className="mi" aria-hidden="true">expand_more</span></button>
+                                        </>
+                                    )}
+                                </li>
                             ))}
-                            <li><a href="/emplois">Emplois &amp; Stages</a></li>
+                            <li><a href="/emplois">{ui['nav.jobs'] || 'Emplois & Stages'}</a></li>
                         </ul>
                     </div>
                 </nav>
@@ -431,9 +632,9 @@ export default function Welcome({
                                     <span>{new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(hero.publishedAt))}</span>
                                     {heroSlides.length > 1 && (
                                         <div className="carousel-controls" aria-label="Navigation des articles à la une">
-                                            <button type="button" onClick={() => changeSlide(-1)} aria-label="Article précédent">←</button>
+                                            <button type="button" onClick={() => changeSlide(-1)} aria-label="Article précédent"><span className="mi" aria-hidden="true">chevron_left</span></button>
                                             <span>{String(activeSlide + 1).padStart(2, '0')} / {String(heroSlides.length).padStart(2, '0')}</span>
-                                            <button type="button" onClick={() => changeSlide(1)} aria-label="Article suivant">→</button>
+                                            <button type="button" onClick={() => changeSlide(1)} aria-label="Article suivant"><span className="mi" aria-hidden="true">chevron_right</span></button>
                                         </div>
                                     )}
                                 </div>
@@ -468,7 +669,7 @@ export default function Welcome({
                     </div>
                 </div>
 
-                <main className="w main-grid">
+                <main className="w main-grid" id="contenu">
                     <div>
                         {search && (
                             <div className="search-summary">
@@ -477,7 +678,62 @@ export default function Welcome({
                             </div>
                         )}
 
-                        <section className="sec">
+                        {categorySections.map((section) => (
+                            <section className="sec rev" key={section.name}>
+                                <h2>{section.name} <a href={section.url}>Tout voir</a></h2>
+                                <div className="grid">
+                                    {section.articles.map((article) => <ArticleCard key={article.id} article={article} csrfToken={csrfToken} />)}
+                                </div>
+                            </section>
+                        ))}
+
+                        {pronostics.length > 0 && (
+                            <section className="sec rev" aria-labelledby="pronostics-heading">
+                                <h2 id="pronostics-heading">Pronostics du week-end</h2>
+                                <div className="pg">
+                                    {pronostics.map((pronostic) => <PronosticCard key={pronostic.id} pronostic={pronostic} />)}
+                                </div>
+                                {pronosticStats && (
+                                    <div className="rel">
+                                        <div className="donut" style={{ background: `conic-gradient(var(--green) ${pronosticStats.overall}%, var(--line) ${pronosticStats.overall}%)` }}>
+                                            <span><div>{pronosticStats.overall} %<small>réussite</small></div></span>
+                                        </div>
+                                        <div>
+                                            {pronosticStats.sports.map((sport) => (
+                                                <div className="hb" key={sport.name}>
+                                                    <div><span>{sport.name}</span><span>{sport.rate} %</span></div>
+                                                    <span className="tr"><i style={{ '--w': `${sport.rate}%` }} /></span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+                            </section>
+                        )}
+
+                        {jobOffers.length > 0 && (
+                            <section className="sec rev" id="offres" aria-labelledby="offres-heading">
+                                <h2 id="offres-heading">Offres et opportunités <a href="/emplois">Toutes les offres</a></h2>
+                                <div className="chips" role="group" aria-label="Filtrer les offres">
+                                    <button type="button" className={`chip${offerFilter === 'all' ? ' on' : ''}`} onClick={() => setOfferFilter('all')}>Toutes</button>
+                                    {offerGroups.includes('emploi') && <button type="button" className={`chip${offerFilter === 'emploi' ? ' on' : ''}`} onClick={() => setOfferFilter('emploi')}>Emploi</button>}
+                                    {offerGroups.includes('bourse') && <button type="button" className={`chip${offerFilter === 'bourse' ? ' on' : ''}`} onClick={() => setOfferFilter('bourse')}>Bourses</button>}
+                                    {offerGroups.includes('appel') && <button type="button" className={`chip${offerFilter === 'appel' ? ' on' : ''}`} onClick={() => setOfferFilter('appel')}>Appels d’offres</button>}
+                                </div>
+                                <div className="ol">
+                                    {jobOffers.map((offer) => <OfferCard key={offer.id} offer={offer} filter={offerFilter} />)}
+                                </div>
+                                <div className="cta">
+                                    <div>
+                                        <b>Vous recrutez ou vous lancez un appel d’offres ?</b>
+                                        <p>Publiez votre annonce et touchez nos lecteurs.</p>
+                                    </div>
+                                    <a className="btn" href="/emplois/soumettre">{ui['footer.publish_offer'] || 'Publier une offre'}</a>
+                                </div>
+                            </section>
+                        )}
+
+                        <section className="sec rev">
                             <h2>{search ? 'Articles trouvés' : 'Dernières actualités'} <a href={homeUrl}>Tout voir</a></h2>
                             {latestArticles.length > 0 ? (
                                 <div className="grid">
@@ -495,20 +751,20 @@ export default function Welcome({
                                 {advertisements.filter((advertisement) => advertisement.placement === 'home').map((advertisement, index) => (
                                     <a key={`${advertisement.url}-${index}`} href={advertisement.url} target="_blank" rel="noopener noreferrer" aria-label={advertisement.title}>
                                         <span className="ad-label">PUBLICITÉ</span>
-                                        <img src={advertisement.image} alt={advertisement.title} loading="lazy" />
+                                        <img src={advertisement.image} alt={advertisement.title} loading="lazy" decoding="async" />
                                     </a>
                                 ))}
                             </aside>
                         )}
 
-                        <section className="sec">
+                        <section className="sec rev">
                             <h2>Sélection de la rédaction <a href={homeUrl}>Voir aussi</a></h2>
                             {popularList.length > 0 ? (
                                 popularList.slice(0, 4).map((article) => (
                                     <a className="row" key={article.id} href={article.url}>
                                         <div className="row-img">
                                             {article.image
-                                                ? <img src={article.image} alt="" loading="lazy" />
+                                                ? <img src={article.image} alt="" loading="lazy" decoding="async" />
                                                 : <span className="row-img-fallback" style={{ background: sideGradient(article.id) }} />}
                                         </div>
                                         <div>
@@ -534,13 +790,13 @@ export default function Welcome({
 
                     <aside>
                         <div className="box">
-                            <h4>Les plus lus</h4>
+                            <h4>{ui['common.most_read'] || 'Les plus lus'}</h4>
                             <div className="tabs" role="tablist">
-                                <button type="button" role="tab" aria-selected={popularTab === 0} className={popularTab === 0 ? 'on' : ''} onClick={() => setPopularTab(0)}>Populaires</button>
-                                <button type="button" role="tab" aria-selected={popularTab === 1} className={popularTab === 1 ? 'on' : ''} onClick={() => setPopularTab(1)}>Récents</button>
+                                <button type="button" role="tab" id="tab-populaires" aria-controls="pane-populaires" aria-selected={popularTab === 0} className={popularTab === 0 ? 'on' : ''} onClick={() => setPopularTab(0)}>{ui['common.popular'] || 'Populaires'}</button>
+                                <button type="button" role="tab" id="tab-recents" aria-controls="pane-recents" aria-selected={popularTab === 1} className={popularTab === 1 ? 'on' : ''} onClick={() => setPopularTab(1)}>{ui['common.recent'] || 'Récents'}</button>
                                 <span className="ind" style={{ transform: `translateX(${popularTab * 100}%)` }} />
                             </div>
-                            <div className={`pane${popularTab === 0 ? ' on' : ''}`}>
+                            <div className={`pane${popularTab === 0 ? ' on' : ''}`} role="tabpanel" id="pane-populaires" aria-labelledby="tab-populaires" tabIndex={0}>
                                 {popularList.length > 0 ? popularList.slice(0, 5).map((article, index) => (
                                     <a key={article.id} href={article.url}>
                                         <b>{index + 1}</b>
@@ -548,7 +804,7 @@ export default function Welcome({
                                     </a>
                                 )) : <p className="pane-empty">Aucun article pour le moment.</p>}
                             </div>
-                            <div className={`pane${popularTab === 1 ? ' on' : ''}`}>
+                            <div className={`pane${popularTab === 1 ? ' on' : ''}`} role="tabpanel" id="pane-recents" aria-labelledby="tab-recents" tabIndex={0}>
                                 {recentList.length > 0 ? recentList.map((article) => (
                                     <a key={article.id} href={article.url}>
                                         <b>•</b>
@@ -559,14 +815,14 @@ export default function Welcome({
                         </div>
 
                         <div className="box">
-                            <h4>Newsletter</h4>
+                            <h4>{ui['common.newsletter_title'] || 'Newsletter'}</h4>
                             <div className="nl">
                                 <p>Recevez l’essentiel de l’actualité chaque matin.</p>
                                 <form method="post" action={newsletterUrl}>
                                     <input type="hidden" name="_token" value={csrfToken} />
                                     <label className="sr-only" htmlFor="newsletter-email">Votre adresse e-mail</label>
                                     <input id="newsletter-email" type="email" name="email" placeholder="Votre adresse e-mail" required />
-                                    <button className="btn" type="submit">S’abonner</button>
+                                    <button className="btn" type="submit">{ui['common.subscribe'] || 'S’abonner'}</button>
                                 </form>
                             </div>
                         </div>
@@ -574,7 +830,7 @@ export default function Welcome({
                         {advertisements.filter((advertisement) => advertisement.placement === 'sidebar').map((advertisement, index) => (
                             <a className="pub" key={`${advertisement.url}-${index}`} href={advertisement.url} target="_blank" rel="noopener noreferrer" aria-label={advertisement.title}>
                                 <span className="ad-label">PUBLICITÉ</span>
-                                <img src={advertisement.image} alt={advertisement.title} loading="lazy" />
+                                <img src={advertisement.image} alt={advertisement.title} loading="lazy" decoding="async" />
                             </a>
                         ))}
                     </aside>
@@ -585,7 +841,7 @@ export default function Welcome({
                         {advertisements.filter((advertisement) => advertisement.placement === 'footer').map((advertisement, index) => (
                             <a key={`${advertisement.url}-${index}`} href={advertisement.url} target="_blank" rel="noopener noreferrer" aria-label={advertisement.title}>
                                 <span className="ad-label">PUBLICITÉ</span>
-                                <img src={advertisement.image} alt={advertisement.title} loading="lazy" />
+                                <img src={advertisement.image} alt={advertisement.title} loading="lazy" decoding="async" />
                             </a>
                         ))}
                     </aside>
@@ -601,28 +857,48 @@ export default function Welcome({
                             <p className="fslogan">{siteAppearance.slogan || 'L’information qui engage'}</p>
                         </div>
                         <div>
-                            <h5>Rubriques</h5>
+                            <h5>{ui['footer.categories'] || 'Rubriques'}</h5>
                             {categories.slice(0, 6).map((category) => (
                                 <a key={category.id} href={category.url}>{category.name}</a>
                             ))}
                         </div>
                         <div>
-                            <h5>Le site</h5>
-                            <a href={homeUrl}>Accueil</a>
-                            <a href="/emplois">Emplois &amp; Stages</a>
-                            <a href="#newsletter">Newsletter</a>
-                            <a href={adminUrl}>Administration</a>
+                            <h5>{ui['footer.site'] || 'Le site'}</h5>
+                            <a href={homeUrl}>{ui['nav.home'] || 'Accueil'}</a>
+                            <a href="/emplois">{ui['nav.jobs'] || 'Emplois & Stages'}</a>
+                            <a href="#newsletter">{ui['nav.newsletter'] || 'Newsletter'}</a>
+                        </div>
+                        {footerLinks.length > 0 && (
+                            <div>
+                                <h5>{ui['footer.links'] || 'Liens & réseaux'}</h5>
+                                {footerLinks.map((link, i) => (
+                                    <a key={i} href={link.url} {...(link.opens_new_tab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                                        {link.icon && <span className="mi" style={{ fontSize: 15, verticalAlign: -3 }} aria-hidden="true">{link.icon}</span>}{link.label}
+                                    </a>
+                                ))}
+                            </div>
+                        )}
+                        <div>
+                            <h5>{ui['footer.contact'] || 'Contact'}</h5>
+                            <a href="/contact">{ui['footer.contact_page'] || 'Contactez la rédaction'}</a>
+                            <a href="/emplois/soumettre">{ui['footer.publish_offer'] || 'Publier une offre'}</a>
                         </div>
                         <div>
-                            <h5>Contact</h5>
-                            <a href="mailto:contact@lepatriote.local">contact@lepatriote.local</a>
-                            <a href="/emplois">Publier une offre</a>
+                            <h5>{ui['footer.legal'] || 'Légal'}</h5>
+                            <a href="/mentions-legales">{ui['footer.legal_mentions'] || 'Mentions légales'}</a>
+                            <a href="/confidentialite">{ui['footer.legal_privacy'] || 'Confidentialité'}</a>
+                            <a href="/cgu">{ui['footer.legal_cgu'] || 'Conditions d’utilisation'}</a>
                         </div>
                     </div>
                     <div className="w c">
                         © {new Date().getFullYear()} Le Patriote — Tous droits réservés.
+                        <a className="admin-lock" href={adminUrl} aria-label="Administration" title="Administration">
+                            <LockIcon />
+                        </a>
                     </div>
                 </footer>
+
+                <button id="up" className={showTop ? 's' : ''} type="button" aria-label={ui['common.back_to_top'] || 'Retour en haut'} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span className="mi" aria-hidden="true">arrow_upward</span></button>
             </div>
         </>
     );

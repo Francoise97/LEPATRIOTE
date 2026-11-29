@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ str_replace("_", "-", app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ \Illuminate\Support\Str::limit(strip_tags($offer->description), 160) }}">
-    <title>{{ $offer->title }} - Le Patriote</title>
+    @php
+        $seoTitle = $offer->title.' — '.config('site.name');
+        $seoDescription = \Illuminate\Support\Str::limit(strip_tags($offer->description), 160);
+    @endphp
+    @include('public.partials.seo')
     <style>
         @include('public.partials.chrome-styles')
         :root {
@@ -41,52 +44,32 @@
         body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
         a { color: inherit; }
         .container { width: min(900px, calc(100% - 40px)); margin: 0 auto; }
-        .topbar { background: var(--navy-deep); color: #dfe4df; font-size: 12px; }
-        .topbar-inner { min-height: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-        .topbar a, .topbar button { color: white; text-decoration: none; }
-        .topbar form { display: inline; }
-        .topbar button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
-        .masthead { background: var(--white); }
-        .masthead-inner { min-height: 94px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-        .brand img { display: block; width: auto; max-width: 240px; height: 72px; object-fit: contain; }
-        .brand-text { color: var(--navy); font: 700 34px var(--serif); text-decoration: none; }
-        .masthead-note { color: var(--muted); font: italic 15px var(--serif); }
-        .category-nav { position: sticky; top: 0; z-index: 4; background: linear-gradient(180deg, #1d2b24, var(--navy)); box-shadow: 0 6px 20px #0f2a1c26; }
-        .category-nav-inner { min-height: 47px; display: flex; align-items: center; gap: 25px; overflow-x: auto; scrollbar-width: thin; }
-        .category-nav a { flex: 0 0 auto; color: #f0ece1; font-family: var(--serif); font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
-        .category-nav a:hover, .category-nav a.active { color: #3cb878; }
         main { padding: 28px 0 52px; }
         .back-link { display: inline-block; margin-bottom: 20px; color: var(--navy); font-size: 12px; font-weight: 700; text-decoration: none; }
         .back-link:hover { color: var(--red); }
-        .offer-card { background: #ffffff; padding: 38px 42px; border-radius: 12px; box-shadow: 0 4px 20px #16201a14; }
-        .type-badge { display: inline-block; padding: 5px 12px; margin-bottom: 14px; border-radius: 4px; background: #fdecee; color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+        .offer-card { background: rgba(255,255,255,.74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 38px 42px; border: 1px solid rgba(16,32,24,.07); border-radius: 20px; box-shadow: var(--sh, 0 10px 30px rgba(16,32,24,.07)); }
+        .type-badge { display: inline-block; padding: 5px 14px; margin-bottom: 14px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
         .offer-card h1 { margin: 0 0 8px; color: var(--navy); font: 700 clamp(26px, 4.5vw, 36px)/1.25 var(--serif); }
         .company-line { margin: 0 0 22px; color: #6b756f; font-size: 15px; font-weight: 700; }
-        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 26px; padding: 16px; border: 1px solid var(--line); background: #ffffff; }
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 26px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--alt); }
         .meta-item .label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
         .meta-item .value { color: var(--navy); font-size: 13px; font-weight: 700; }
         .offer-description { color: #333336; font-size: 15px; line-height: 1.8; white-space: pre-line; }
-        .apply-box { margin-top: 32px; padding: 26px 28px; border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; background: #ffffff; }
+        .apply-box { margin-top: 32px; padding: 26px 28px; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 20px; background: rgba(255,255,255,.74); }
         .apply-box h2 { margin: 0 0 10px; color: var(--navy); font-size: 18px; font-family: var(--serif); }
         .apply-box p { margin: 0 0 14px; color: #6b756f; font-size: 14px; line-height: 1.6; }
-        .apply-button { display: inline-block; padding: 12px 26px; background: var(--red); color: white; font-size: 13px; font-weight: 700; text-decoration: none; border-radius: 6px; }
-        .apply-button:hover { background: #a21826; }
+        .apply-button { display: inline-block; padding: 12px 26px; background: linear-gradient(135deg,#d92b3a,#b81a28); color: white; font-size: 13px; font-weight: 700; text-decoration: none; border-radius: 999px; box-shadow: 0 6px 16px rgba(200,32,47,.28); }
+        .apply-button:hover { background: linear-gradient(135deg,#e03545,#a21826); }
         .related { margin-top: 44px; }
         .related h2 { margin: 0 0 18px; color: var(--navy); font: 700 22px var(--serif); }
         .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-        .related-card { background: #ffffff; padding: 20px; border-radius: 20px; box-shadow: 0 2px 10px #153e350c; transition: box-shadow .2s, transform .2s; }
-        .related-card:hover { box-shadow: 0 8px 24px #16201a18; transform: translateY(-2px); }
+        .related-card { background: rgba(255,255,255,.74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 20px; border: 1px solid rgba(16,32,24,.07); border-radius: 20px; box-shadow: var(--sh, 0 10px 30px rgba(16,32,24,.07)); transition: box-shadow .2s, transform .2s, border-color .2s; }
+        .related-card:hover { border-color: rgba(10,122,63,.35); box-shadow: 0 18px 40px rgba(10,122,63,.16); transform: translateY(-2px); }
         .related-card h3 { margin: 8px 0; color: var(--navy); font: 700 16px/1.35 var(--serif); }
         .related-card h3 a { text-decoration: none; }
         .related-card h3 a:hover { color: var(--red); }
-        .footer { margin-top: 10px; padding: 25px 0; background: var(--navy-deep); color: #d5ddd8; font-size: 12px; }
-        .footer p { margin: 0; }
         @media (max-width: 700px) {
             .container { width: calc(100% - 28px); }
-            .masthead-inner { min-height: 78px; }
-            .brand img { max-width: 190px; height: 64px; }
-            .masthead-note { display: none; }
-            .category-nav-inner { min-height: 44px; gap: 20px; }
             .offer-card { padding: 24px 20px; }
             .related-grid { grid-template-columns: 1fr; }
         }
@@ -98,8 +81,8 @@
 <body>
         @include('public.partials.header')
 
-    <main class="container">
-        <a href="{{ route('jobs.index') }}" class="back-link">← Toutes les offres</a>
+    <main class="container" id="contenu">
+        <a href="{{ route('jobs.index') }}" class="back-link"><span class="material-icons" aria-hidden="true" style="font-size:16px;vertical-align:-3px;">arrow_back</span> Toutes les offres</a>
         <article class="offer-card">
             <span class="type-badge">{{ $offer->typeLabel() }}</span>
             <h1>{{ $offer->title }}</h1>
@@ -110,6 +93,12 @@
                     <span class="label">Type</span>
                     <span class="value">{{ $offer->typeLabel() }}</span>
                 </div>
+                @if($offer->contract_type)
+                <div class="meta-item">
+                    <span class="label">Contrat</span>
+                    <span class="value">{{ $offer->contract_type }}</span>
+                </div>
+                @endif
                 @if($offer->location)
                 <div class="meta-item">
                     <span class="label">Lieu</span>

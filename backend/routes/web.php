@@ -5,31 +5,50 @@ use App\Http\Controllers\Admin\AdvertisementController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\BreakingNewsController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\EmailSettingsController;
 use App\Http\Controllers\Admin\NewsSourceController;
+use App\Http\Controllers\Admin\PronosticController;
 use App\Http\Controllers\Admin\SitePreviewController;
+use App\Http\Controllers\Admin\FooterLinkController;
+use App\Http\Controllers\Admin\IntegrationSettingsController;
 use App\Http\Controllers\Admin\JobOfferController;
+use App\Http\Controllers\Admin\ModerationController;
+use App\Http\Controllers\Admin\NewsletterController as NewsletterBroadcastController;
 use App\Http\Controllers\Admin\SiteSettingsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ArticleLikeController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicController::class, 'index'])->name('home');
+Route::get('/sitemap.xml', [PublicController::class, 'sitemap'])->name('sitemap');
+Route::get('/feed.xml', [PublicController::class, 'feed'])->name('feed');
+Route::get('/robots.txt', fn () => response("User-agent: *\nDisallow:\n\nSitemap: ".route('sitemap')."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']))->name('robots');
 Route::get('/article/{slug}', [PublicController::class, 'show'])->name('article.show');
 Route::post('/article/{slug}/comment', [CommentController::class, 'store'])->name('article.comment');
 Route::post('/article/{article}/like', [ArticleLikeController::class, 'toggle'])->middleware('throttle:30,1')->name('article.like');
 Route::get('/category/{slug}', [PublicController::class, 'category'])->name('category.show');
 Route::get('/emplois', [PublicController::class, 'jobs'])->name('jobs.index');
+Route::get('/emplois/soumettre', [PublicController::class, 'jobSubmitForm'])->name('jobs.submit');
+Route::post('/emplois/soumettre', [PublicController::class, 'jobSubmit'])->name('jobs.submit.store');
 Route::get('/emplois/{slug}', [PublicController::class, 'jobShow'])->name('jobs.show');
 Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
+Route::get('/newsletter/confirm/{token}', [NewsletterController::class, 'confirm'])->name('newsletter.confirm');
+Route::get('/newsletter/unsubscribe/{token}', [NewsletterController::class, 'unsubscribe'])->name('newsletter.unsubscribe');
+Route::get('/contact', [PublicController::class, 'contact'])->name('contact');
+Route::post('/contact', [PublicController::class, 'contactStore'])->name('contact.store');
+Route::get('/mentions-legales', fn () => app(PublicController::class)->legal('mentions-legales'))->name('legal.mentions');
+Route::get('/confidentialite', fn () => app(PublicController::class)->legal('confidentialite'))->name('legal.confidentialite');
+Route::get('/cgu', fn () => app(PublicController::class)->legal('cgu'))->name('legal.cgu');
 
 Route::get('/admin', [AdminController::class, 'index'])
-    ->middleware(['auth', 'editor'])
+    ->middleware(['auth', 'editor', 'two-factor'])
     ->name('dashboard');
 
-Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'two-factor'])->group(function () {
     Route::get('/preview', SitePreviewController::class)->name('preview');
     Route::get('/settings', [SiteSettingsController::class, 'edit'])->name('settings.edit');
     Route::put('/settings', [SiteSettingsController::class, 'update'])->name('settings.update');
@@ -48,6 +67,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::get('/{article}/edit', [ArticleController::class, 'edit'])->name('edit');
         Route::put('/{article}', [ArticleController::class, 'update'])->name('update');
         Route::delete('/{article}', [ArticleController::class, 'destroy'])->name('destroy');
+        Route::post('/{article}/duplicate', [ArticleController::class, 'duplicate'])->name('duplicate');
     });
 
     Route::prefix('categories')->name('categories.')->middleware('editor')->group(function () {
@@ -60,7 +80,41 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     });
 
     Route::resource('users', UserController::class)->except(['show']);
+    Route::get('/moderation', [ModerationController::class, 'index'])->name('moderation.index');
+    Route::post('/moderation/comments/{comment}/approve', [ModerationController::class, 'approveComment'])->name('moderation.comments.approve');
+    Route::post('/moderation/comments/{comment}/reject', [ModerationController::class, 'rejectComment'])->name('moderation.comments.reject');
+    Route::post('/moderation/comments/{comment}/reply', [ModerationController::class, 'replyComment'])->name('moderation.comments.reply');
+    Route::post('/moderation/messages/{message}/read', [ModerationController::class, 'markMessageRead'])->name('moderation.messages.read');
+    Route::post('/moderation/messages/{message}', [ModerationController::class, 'destroyMessage'])->name('moderation.messages.destroy');
+    Route::post('/moderation/comments/bulk', [ModerationController::class, 'bulkComments'])->name('moderation.comments.bulk');
+    Route::post('/moderation/offers/bulk', [ModerationController::class, 'bulkOffers'])->name('moderation.offers.bulk');
+    Route::post('/moderation/offers/{job}/message', [ModerationController::class, 'messageOffer'])->name('moderation.offers.message');
+    Route::post('/jobs/{job}/publish', [JobOfferController::class, 'publish'])->name('jobs.publish');
     Route::resource('jobs', JobOfferController::class)->except(['show']);
+    Route::get('/jobs-export', [JobOfferController::class, 'export'])->name('jobs.export');
+    Route::get('/newsletter', [NewsletterBroadcastController::class, 'index'])->name('newsletter.index');
+    Route::get('/newsletter/export', [NewsletterBroadcastController::class, 'export'])->name('newsletter.export');
+    Route::post('/newsletter/send', [NewsletterBroadcastController::class, 'send'])->name('newsletter.send');
+    Route::post('/newsletter/ai-draft', [NewsletterBroadcastController::class, 'aiDraft'])->name('newsletter.ai-draft');
+    Route::resource('pronostics', PronosticController::class)->except(['show']);
+    Route::resource('footer-links', FooterLinkController::class)->except(['show']);
+    Route::get('/emails', [EmailSettingsController::class, 'edit'])->name('emails.edit');
+    Route::put('/emails', [EmailSettingsController::class, 'update'])->name('emails.update');
+    Route::post('/emails/test', [EmailSettingsController::class, 'test'])->name('emails.test');
+    Route::get('/integrations', [IntegrationSettingsController::class, 'edit'])->name('integrations.edit');
+    Route::put('/integrations', [IntegrationSettingsController::class, 'update'])->name('integrations.update');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/two-factor', [\App\Http\Controllers\TwoFactorController::class, 'challenge'])->name('two-factor.challenge');
+    Route::post('/two-factor', [\App\Http\Controllers\TwoFactorController::class, 'verify'])->middleware('throttle:10,1')->name('two-factor.verify');
+    Route::get('/profile/2fa', [\App\Http\Controllers\TwoFactorController::class, 'setup'])->name('two-factor.setup');
+    Route::post('/profile/2fa/generate', [\App\Http\Controllers\TwoFactorController::class, 'generate'])->name('two-factor.generate');
+    Route::post('/profile/2fa/enable', [\App\Http\Controllers\TwoFactorController::class, 'enable'])->middleware('throttle:10,1')->name('two-factor.enable');
+    Route::post('/profile/2fa/disable', [\App\Http\Controllers\TwoFactorController::class, 'disable'])->name('two-factor.disable');
 });
 
 require __DIR__.'/auth.php';

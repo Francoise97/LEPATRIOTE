@@ -52,7 +52,7 @@ class PublicHomePageTest extends TestCase
                 ->has('heroArticles', 1)
                 ->where('heroArticles.0.title', 'Un article à la une')
                 ->where('heroArticles.0.excerpt', 'Un résumé de l’article.')
-                ->has('breakingArticles', 1)
+                ->has('breakingItems')
                 ->has('categories', 1)
                 ->where('categories.0.name', 'Politique')
                 ->missing('heroArticles.1')

@@ -1,0 +1,144 @@
+# Checklist de déploiement — Le Patriote
+
+> À suivre avant et pendant la mise en production. Chaque point est obligatoire sauf mention contraire.
+
+## État actuel du projet (21/11/2026)
+
+- **Base de données locale** : basculée sur **MariaDB/MySQL** (XAMPP, base `lepatriote`). Le fichier `.env.sqlite-backup` conserve la config SQLite.
+- Les données SQLite ont été copiées vers MySQL via `backend/scripts/copy-sqlite-to-mysql.php` (78 articles, catégories, users, sources RSS, etc.).
+- **Sécurité** : 2FA TOTP implémentée (`/profile` → « Double authentification »), login limité à 5 tentatives/minute, index FULLTEXT sur `articles(title, excerpt, content)` pour la recherche.
+- **Contenu** : 3 sources RSS actives (Le Monde, Togo First, Togo Actualité) importées en brouillon pour validation éditoriale.
+- **Fonctionnel** : galerie photos/vidéos sur les articles avec visionneuse, réponses de la rédaction aux commentaires, mode sombre, FR/EN, apercu multi-appareils dans l'admin.
+- **Newsletter** : double opt-in (confirmation par e-mail), désinscription par lien unique dans chaque envoi, page admin « E-mails (SMTP) » pour configurer Brevo/SMTP sans toucher `.env`, envoi de test intégré.
+- **Footer** : liens personnalisables (réseaux sociaux, partenaires) gérés dans Admin → « Liens du footer » (`footer_links` table).
+
+## 1. Configuration `.env`
+
+- [ ] `APP_ENV=production`
+- [ ] `APP_DEBUG=false` (obligatoire — sinon les erreurs exposent des données sensibles)
+- [ ] `APP_URL=https://votre-domaine` (l'URL publique réelle)
+- [ ] `APP_KEY` valide (`php artisan key:generate` si nouveau serveur)
+- [ ] `SITE_NAME=Le Patriote` et `SITE_DESCRIPTION` si besoin de personnaliser
+- [ ] `SITE_IMAGE` si le logo par défaut change
+
+## 2. Base de données
+
+- [ ] En production : MySQL/MariaDB dédié (Ne PAS utiliser root sans mot de passe comme en local)
+- [ ] Créer la base + un utilisateur SQL dédié avec droits limités :
+  ```sql
+  CREATE DATABASE lepatriote CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+  CREATE USER 'lepatriote'@'localhost' IDENTIFIED BY 'mot-de-passe-fort';
+  GRANT ALL PRIVILEGES ON lepatriote.* TO 'lepatriote'@'localhost';
+  ```
+- [ ] Renseigner `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
+- [ ] `php artisan migrate --force`
+- [ ] **Migrer les données** : soit exporter/importer la base locale, soit repartir de zéro + `php artisan db:seed`
+
+## 3. E-mails (indispensable)
+
+Deux façons de configurer — **la page admin est recommandée** (modifiable sans redéploiement) :
+
+### Option A — Depuis l'admin (recommandé)
+
+1. Se connecter à `/admin` → menu **« E-mails (SMTP) »** (`/admin/emails`)
+2. Transport : `smtp`, puis remplir :
+   - **Brevo** : hôte `smtp-relay.brevo.com`, port `587`, identifiant = email du compte Brevo, mot de passe = **clé SMTP** (dashboard Brevo → SMTP & API → onglet SMTP), chiffrement `TLS`
+   - Ou tout autre SMTP (OVH, Gmail avec mot de passe d'application…)
+3. `mail_from_address` : adresse vérifiée chez Brevo (sinon spam)
+4. Cliquer **« Envoyer un e-mail de test »** pour valider
+5. Les réglages sont stockés en base (`settings`, groupe `mail`) et appliqués à chaud — `.env` sert de fallback
+
+### Option B — Via `.env`
+
+- [ ] `MAIL_MAILER=smtp` + `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`
+- [ ] `php artisan config:cache` après modification
+
+### Brevo — checklist compte
+
+- [ ] Compte Brevo créé (gratuit : 300 e-mails/jour)
+- [ ] Domaine ou adresse expéditrice **vérifié** (SPF/DKIM via les DNS indiqués dans Brevo)
+- [ ] Clé SMTP générée et collée dans l'admin
+- [ ] **Clé API Brevo** (`xkeysib-…`, onglet API) collée dans `/admin/emails` → active les commandes d'automatisation :
+  - `php artisan newsletter:brevo-sync` — pousse les abonnés confirmés vers Brevo (option `--list=ID`)
+  - `php artisan newsletter:brevo-send "Objet" --body="Texte"` — campagne API avec lien de désinscription (`--file=`, `--limit=`, `--dry-run`)
+- [ ] Test d'envoi réussi depuis `/admin/emails`
+
+### Vérifications fonctionnelles
+
+- [ ] Soumettre une offre sur `/emplois/soumettre` → l'admin et le recruteur doivent recevoir un mail
+- [ ] S'inscrire à la newsletter → e-mail de **confirmation** reçu → cliquer « Confirmer » → e-mail de bienvenue
+- [ ] Envoyer une campagne depuis `/admin/newsletter` → le mail contient le lien « Se désinscrire » fonctionnel
+
+## 4. HTTPS
+
+- [ ] Certificat SSL actif (Let's Encrypt, cPanel, Cloudflare…)
+- [ ] Forcer la redirection HTTP → HTTPS
+- [ ] `SESSION_SECURE_COOKIE=true` dans `.env`
+
+## 5. Comptes & accès
+
+- [ ] Changer le mot de passe admin (`/profile` une fois connecté)
+- [ ] **Activer la 2FA** pour chaque compte admin/éditeur : `/profile` → « Configurer la 2FA » → scanner/entrer le secret dans Google Authenticator, Authy ou 1Password
+- [ ] Vérifier les comptes : `php artisan tinker` → `App\Models\User::all(['name','email','role'])`
+- [ ] Supprimer les comptes de test
+
+## 6. Assets & cache
+
+- [ ] `npm install && npm run build` (dans `backend/`)
+- [ ] `php artisan storage:link` (pour les images uploadées)
+- [ ] `php artisan config:cache && php artisan route:cache && php artisan view:cache`
+- [ ] Vérifier que `public/build/` est déployé
+
+## 7. Cron (tâches planifiées)
+
+- [ ] Ajouter dans le crontab du serveur :
+  `* * * * * cd /chemin/vers/backend && php artisan schedule:run >> /dev/null 2>&1`
+- [ ] Ce cron exécute : imports RSS horaires (`rss-import-all-sources`) + backup quotidien 3h (`backup:database` — supporte SQLite **et** MySQL via `mysqldump`, automatique selon `DB_CONNECTION`)
+- [x] Backup MySQL : `backup:database` utilise `mysqldump` automatiquement quand `DB_CONNECTION=mysql` (testé en local)
+
+## 8. Sauvegardes
+
+- [ ] `php artisan backup:database` copie la base dans `storage/app/backups/` (14 dernières conservées) — génère un `.sqlite` ou un `.sql` (mysqldump) selon le pilote
+- [ ] **Important** : prévoir une copie externe (cron + envoi vers stockage distant type S3/Backblaze, ou sauvegarde hébergeur) — la copie locale ne suffit pas
+- [ ] Tester une restauration avant la mise en service
+
+## 9. SEO & découverte
+
+- [ ] Soumettre `https://domaine/sitemap.xml` dans Google Search Console
+- [ ] Vérifier `https://domaine/robots.txt` (doit contenir la ligne Sitemap)
+- [ ] Vérifier le flux RSS `https://domaine/feed.xml`
+- [ ] Tester le partage d'un article (Open Graph) via un débogueur (ex. metatags.io)
+
+## 10. Analytics (optionnel)
+
+- [ ] `ANALYTICS_GA_ID=G-XXXXXXX` (Google Analytics 4) **ou**
+- [ ] `ANALYTICS_MATOMO_URL` + `ANALYTICS_MATOMO_ID` (Matomo)
+
+## 11. Tests post-déploiement
+
+- [ ] Page d'accueil 200, articles, rubriques, `/emplois`, `/contact`, pages légales
+- [ ] Recherche avec mot-clé (FULLTEXT MySQL actif)
+- [ ] Soumission d'une offre → badge « En attente » dans `/admin/moderation` → publication
+- [ ] Réponse rédaction à un commentaire → visible en « La rédaction » sur l'article
+- [ ] 2FA : login → `/admin` → demande du code → accès après vérification
+- [ ] Galerie photo article : clic → visionneuse plein écran
+- [ ] Mode sombre, sélecteur FR/EN, menu mobile, apercu admin multi-appareils
+- [ ] Page 404 personnalisée sur une URL inexistante
+- [ ] E-mail de confirmation newsletter reçu + inscription confirmée
+- [ ] E-mail de test SMTP envoyé depuis `/admin/emails`
+- [ ] Liens du footer : ajouter un lien test dans `/admin/footer-links` → visible dans le footer public
+
+## Fichiers utiles du projet
+
+- Routes : `backend/routes/web.php`
+- Config site : `backend/config/site.php`
+- Config analytics : `backend/config/analytics.php`
+- Traductions interface : `backend/config/ui.php`
+- Backup : `backend/app/Console/Commands/BackupDatabase.php`
+- Copie SQLite→MySQL : `backend/scripts/copy-sqlite-to-mysql.php`
+- 2FA : `backend/app/Support/Totp.php`, `backend/app/Http/Middleware/RequireTwoFactor.php`, `resources/views/profile/two-factor.blade.php`
+- Modération : `backend/app/Http/Controllers/Admin/ModerationController.php`
+- E-mails : `resources/views/emails/transactional.blade.php`, `newsletter.blade.php`
+- Config SMTP admin : `backend/app/Http/Controllers/Admin/EmailSettingsController.php`, `backend/app/Support/MailSettings.php`
+- Newsletter (double opt-in) : `backend/app/Http/Controllers/NewsletterController.php`
+- Liens footer : `backend/app/Http/Controllers/Admin/FooterLinkController.php`, table `footer_links`

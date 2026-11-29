@@ -1,680 +1,309 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Maquette responsive du site d'actualités Le Patriote.">
-    <title>Le Patriote — Maquette du site d'actualité</title>
-    <style>
-        :root {
-            --navy: #102b4e;
-            --navy-deep: #091b31;
-            --red: #a51d35;
-            --gold: #d3a64b;
-            --ink: #202b39;
-            --muted: #748093;
-            --line: #e7eaf0;
-            --paper: #f5f6f8;
-            --white: #fff;
-            --serif: Georgia, "Times New Roman", serif;
-            --sans: Arial, Helvetica, sans-serif;
-        }
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
-        a { color: inherit; }
-        button, input { font: inherit; }
-        button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-        .shell { width: min(1200px, calc(100% - 44px)); margin: auto; }
-        .demo-note { padding: 9px 16px; background: #fff6df; color: #664a10; text-align: center; font-size: 11px; letter-spacing: .04em; }
-        .topline { background: var(--navy-deep); color: #dbe3ee; font-size: 11px; }
-        .topline-inner { min-height: 34px; display: flex; justify-content: space-between; align-items: center; }
-        .topline a { color: white; text-decoration: none; }
-        .masthead { background: white; }
-        .masthead-inner { min-height: 112px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-        .brand img { display: block; width: auto; height: 82px; }
-        .masthead-right { display: flex; align-items: center; gap: 24px; }
-        .masthead-slogan { color: var(--muted); font: italic 16px var(--serif); }
-        .search { display: flex; width: 225px; border-bottom: 1px solid #cbd2dc; }
-        .search input { width: 100%; padding: 9px 4px; border: 0; outline: 0; background: transparent; font-size: 13px; }
-        .search button { padding: 0 5px; border: 0; background: none; color: var(--navy); cursor: pointer; font-size: 18px; }
-        .menu-toggle { display: none; padding: 9px 12px; border: 1px solid var(--line); background: white; color: var(--navy); }
-        .nav { position: sticky; top: 0; z-index: 4; background: var(--navy); }
-        .nav-inner { display: flex; align-items: center; min-height: 49px; gap: 27px; overflow-x: auto; scrollbar-width: thin; }
-        .nav a { flex: 0 0 auto; color: white; text-decoration: none; text-transform: uppercase; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
-        .nav a:hover, .nav a.active { color: #f0c86c; }
-        .nav .nav-live { margin-left: auto; color: #ffccd2; }
-        .ticker { background: var(--red); color: white; }
-        .ticker-inner { min-height: 43px; display: flex; align-items: center; gap: 20px; overflow: hidden; }
-        .ticker-label { flex: 0 0 auto; padding: 6px 9px; background: white; color: var(--red); text-transform: uppercase; font-size: 9px; font-weight: 800; letter-spacing: .09em; }
-        .ticker-items { display: flex; gap: 24px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-        .ticker-items::-webkit-scrollbar { display: none; }
-        .ticker a { color: white; text-decoration: none; font-size: 12px; }
-        .ticker a:hover { text-decoration: underline; }
-        main { padding: 30px 0 58px; }
-        .section-title { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 0 0 17px; border-bottom: 1px solid var(--line); }
-        .section-title h2 { margin: 0; padding: 0 0 10px; border-bottom: 3px solid var(--red); color: var(--navy); font: 700 23px var(--serif); }
-        .section-title a { padding-bottom: 12px; color: var(--red); font-size: 11px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: .05em; }
-        .lead-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(265px, .75fr); gap: 24px; }
-        .lead { position: relative; min-height: 430px; overflow: hidden; display: flex; align-items: end; background: var(--navy); color: white; }
-        .lead::after { position: absolute; inset: 20% 0 0; background: linear-gradient(transparent, #07182de8); content: ""; }
-        .lead-link { position: absolute; z-index: 0; inset: 0; }
-        .lead-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-        .lead-content { position: relative; z-index: 1; padding: 34px; pointer-events: none; }
-        .lead-content a { pointer-events: auto; }
-        .tag { display: inline-block; padding: 6px 9px; background: var(--red); color: white; text-decoration: none; text-transform: uppercase; font-size: 9px; font-weight: 800; letter-spacing: .09em; }
-        .lead h1 { max-width: 700px; margin: 13px 0 11px; font: 700 clamp(29px, 4vw, 45px)/1.08 var(--serif); }
-        .lead h1 a { color: white; text-decoration: none; }
-        .lead-content > p { max-width: 620px; margin: 0 0 17px; color: #e3e8ef; font-size: 14px; line-height: 1.6; }
-        .meta { color: var(--muted); font-size: 11px; }
-        .lead .meta { color: #dbe2eb; }
-        .side { display: flex; flex-direction: column; gap: 20px; }
-        .popular { padding: 20px; background: white; border-top: 3px solid var(--navy); }
-        .popular h2 { margin: 0 0 7px; color: var(--navy); font: 700 21px var(--serif); }
-        .popular-item { display: grid; grid-template-columns: 35px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
-        .popular-item:last-child { padding-bottom: 0; border-bottom: 0; }
-        .popular-number { color: #cbd2dc; font: 700 27px/1 var(--serif); }
-        .popular-item a { color: var(--ink); font: 700 14px/1.35 var(--serif); text-decoration: none; }
-        .popular-item a:hover { color: var(--red); }
-        .popular-item .meta { margin-top: 5px; }
-        .advert { min-height: 92px; display: grid; place-items: center; background: #eef0f3; color: #9299a4; text-align: center; text-transform: uppercase; font-size: 9px; letter-spacing: .14em; }
-        .rubrics { display: flex; flex-wrap: wrap; gap: 8px; margin: 25px 0 37px; }
-        .rubric { padding: 9px 13px; border: 1px solid #dfe3e9; background: white; color: var(--navy); text-decoration: none; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
-        .rubric:hover, .rubric.selected { border-color: var(--navy); background: var(--navy); color: white; }
-        .news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 21px; }
-        .card { overflow: hidden; background: white; }
-        .card-image { display: block; height: 190px; overflow: hidden; background: #dce5ee; }
-        .card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
-        .card:hover .card-image img { transform: scale(1.04); }
-        .card-body { padding: 16px 17px 18px; }
-        .card-category { color: var(--red); text-decoration: none; text-transform: uppercase; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
-        .card h3 { margin: 8px 0; color: var(--navy); font: 700 19px/1.25 var(--serif); }
-        .card h3 a { text-decoration: none; }
-        .card h3 a:hover { color: var(--red); }
-        .card p { margin: 0 0 13px; color: #657185; font-size: 12px; line-height: 1.6; }
-        .no-result { display: none; padding: 28px; background: white; color: var(--muted); text-align: center; }
-        .article-view { max-width: 930px; margin: 0 auto; }
-        .back-link { display: inline-flex; gap: 8px; align-items: center; margin: 0 0 23px; color: var(--navy); font-size: 12px; font-weight: 700; text-decoration: none; }
-        .back-link:hover { color: var(--red); }
-        .article-header { max-width: 790px; margin: 0 auto 24px; }
-        .article-header h1 { margin: 12px 0; color: var(--navy); font: 700 clamp(32px, 5vw, 52px)/1.08 var(--serif); }
-        .article-deck { margin: 0 0 22px; color: #596679; font: 18px/1.6 var(--serif); }
-        .article-byline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 15px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-        .author-avatar { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: #e8edf3; color: var(--navy); font: 700 17px var(--serif); }
-        .author-details { flex: 1 1 180px; }
-        .author-details strong, .author-details span { display: block; }
-        .author-details strong { color: var(--navy); font-size: 12px; }
-        .author-details span, .article-date { margin-top: 4px; color: var(--muted); font-size: 11px; }
-        .article-cover { margin: 0 0 27px; background: white; }
-        .article-cover img { display: block; width: 100%; max-height: 510px; object-fit: cover; }
-        .article-cover figcaption { padding: 10px 13px; color: var(--muted); font-size: 10px; line-height: 1.5; }
-        .article-columns { display: grid; grid-template-columns: minmax(0, 1fr) 205px; gap: 34px; align-items: start; }
-        .article-body { max-width: 700px; color: #293545; font: 18px/1.85 Georgia, "Times New Roman", serif; }
-        .article-body p { margin: 0 0 22px; }
-        .article-body h2 { margin: 34px 0 12px; color: var(--navy); font: 700 26px/1.25 var(--serif); }
-        .article-body blockquote { margin: 27px 0; padding: 8px 0 8px 19px; border-left: 4px solid var(--red); color: var(--navy); font: italic 22px/1.55 var(--serif); }
-        .article-tools { position: sticky; top: 75px; padding: 17px; background: white; border-top: 3px solid var(--navy); }
-        .article-tools h2 { margin: 0 0 12px; color: var(--navy); font: 700 17px var(--serif); }
-        .share-actions { display: grid; gap: 8px; }
-        .share-actions a, .share-actions button { padding: 10px; border: 1px solid var(--line); background: white; color: var(--navy); text-align: left; text-decoration: none; font-size: 11px; cursor: pointer; }
-        .share-actions a:hover, .share-actions button:hover { border-color: var(--red); color: var(--red); }
-        .share-status { min-height: 16px; margin: 8px 0 0; color: var(--muted); font-size: 10px; }
-        .article-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 28px 0; }
-        .article-tag { padding: 7px 10px; background: #e9edf2; color: var(--navy); font-size: 10px; }
-        .article-context { margin: 27px 0; padding: 16px 18px; border-left: 3px solid var(--gold); background: white; color: #586477; font-size: 12px; line-height: 1.6; }
-        .article-context strong { color: var(--navy); }
-        .related-section, .comments-placeholder { margin-top: 38px; }
-        .related-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-        .related-item { padding: 16px; background: white; }
-        .related-item a { color: var(--navy); font: 700 16px/1.35 var(--serif); text-decoration: none; }
-        .related-item a:hover { color: var(--red); }
-        .comments-placeholder { padding: 20px; background: white; color: var(--muted); font-size: 12px; line-height: 1.6; }
-        .newsletter { display: grid; grid-template-columns: 1fr minmax(300px, .9fr); align-items: center; gap: 28px; margin-top: 40px; padding: 29px 32px; background: var(--navy); color: white; }
-        .newsletter h2 { margin: 0 0 7px; font: 700 24px var(--serif); }
-        .newsletter p { margin: 0; color: #d5deea; font-size: 12px; line-height: 1.55; }
-        .newsletter-form { display: flex; gap: 7px; }
-        .newsletter-form input { width: 100%; min-width: 0; padding: 12px; border: 0; background: white; font-size: 12px; }
-        .newsletter-form button { padding: 0 16px; border: 0; background: var(--red); color: white; font-size: 11px; font-weight: 700; cursor: pointer; }
-        .newsletter-form button:hover { background: #86162b; }
-        .newsletter-message { display: none; grid-column: 1 / -1; color: #ffe3a2 !important; }
-        footer { padding: 25px 0; background: var(--navy-deep); color: #d4dce6; font-size: 11px; }
-        .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
-        .footer-inner p { margin: 0; }
-        .footer-links { display: flex; gap: 17px; }
-        .footer-links a { color: #d4dce6; text-decoration: none; }
-        @media (max-width: 850px) {
-            .masthead-inner { min-height: 88px; }
-            .masthead-slogan { display: none; }
-            .lead-grid { grid-template-columns: 1fr; }
-            .lead { min-height: 390px; }
-            .side { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
-            .popular-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
-            .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        @media (max-width: 560px) {
-            .shell { width: calc(100% - 28px); }
-            .demo-note { font-size: 9px; }
-            .topline-inner { min-height: 31px; }
-            .masthead-inner { min-height: 73px; }
-            .brand img { height: 70px; }
-            .masthead-right { gap: 10px; }
-            .search { display: none; }
-            .menu-toggle { display: inline-block; }
-            .nav-inner { display: none; flex-direction: column; align-items: stretch; gap: 0; padding-top: 5px; padding-bottom: 8px; }
-            .nav.open .nav-inner { display: flex; }
-            .nav a { padding: 11px 2px; border-bottom: 1px solid #ffffff20; }
-            .nav .nav-live { margin-left: 0; }
-            .ticker-inner { min-height: 39px; gap: 11px; }
-            .ticker-label { font-size: 8px; }
-            .ticker a { font-size: 10px; }
-            main { padding-top: 18px; }
-            .lead { min-height: 365px; }
-            .lead-content { padding: 21px; }
-            .lead h1 { font-size: 29px; }
-            .side { display: flex; }
-            .popular-list, .news-grid { grid-template-columns: 1fr; }
-            .card-image { height: 205px; }
-            .article-columns { grid-template-columns: 1fr; gap: 8px; }
-            .article-tools { position: static; grid-row: 1; }
-            .article-body { font-size: 17px; }
-            .article-deck { font-size: 16px; }
-            .article-cover img { max-height: 310px; }
-            .related-list { grid-template-columns: 1fr; }
-            .newsletter { grid-template-columns: 1fr; gap: 16px; padding: 23px 20px; }
-            .newsletter-form { flex-direction: column; }
-            .newsletter-form button { min-height: 42px; }
-            .footer-inner { align-items: start; flex-direction: column; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Patriote – Maquette</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0a7a3f;--green-dark:#075c30;--green-soft:#eaf4ee;--red:#c8202f;--ink:#16201a;--text:#2f3a33;--muted:#6b756f;--line:#e4e8e5;--bg:#fff;--alt:#f6f8f6;--ease:cubic-bezier(.22,.61,.36,1);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{background:#fff}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'Source Sans 3',Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,.logo{font-family:Merriweather,Georgia,serif;color:var(--ink);line-height:1.25}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:50}
+.top{background:var(--green);color:#fff;font-size:13px}
+.top .w{display:flex;justify-content:space-between;padding-top:6px;padding-bottom:6px;gap:12px;flex-wrap:wrap}
+.top a{margin-left:18px;opacity:.9}.top a:hover{opacity:1;text-decoration:underline}
+.head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;gap:16px;flex-wrap:wrap}
+.logo{font-size:32px;font-weight:900;letter-spacing:-.5px;color:var(--ink)}
+.logo b{color:var(--green)}.logo i{color:var(--red);font-style:normal}
+.brand{display:flex;flex-direction:column;gap:8px}
+.lg{height:68px;width:auto;max-width:100%;display:block;transition:transform .4s var(--ease);animation:pop .8s var(--ease) backwards}
+.brand:hover .lg{transform:scale(1.04)}
+.brand>a{display:flex;align-items:center;gap:12px}.wm{display:block}
+.slo{font:italic 700 17px Merriweather,Georgia,serif;color:var(--green);display:flex;align-items:center;gap:12px;animation:pop .8s .25s var(--ease) backwards}
+.slo::before{content:"";width:32px;height:3px;background:var(--red);flex:none;transform-origin:left;animation:grow .8s .5s var(--ease) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.96)}}
+@keyframes grow{from{transform:scaleX(0)}}
+.flogo{display:inline-flex;align-items:center;gap:10px;background:#fff;padding:8px 14px;border-radius:4px;margin-bottom:14px}.flogo img{height:46px;width:auto;display:block}.flogo.nologo img{display:none}.flogo .logo{font-size:24px}
+.search{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.search input{border:0;padding:9px 14px;width:220px;font:inherit;font-size:14px;background:var(--bg);color:var(--text)}
+.search button{border:0;background:var(--green);color:#fff;padding:0 16px;cursor:pointer;transition:background .25s}
+.search button:hover{background:var(--green-dark)}
+nav{border-top:1px solid var(--line);border-bottom:2px solid var(--green);position:sticky;top:0;background:var(--bg);z-index:40}
+nav .w{display:flex;align-items:center}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+nav li{position:relative}
+nav li>a{display:block;padding:14px 18px;font-weight:700;font-size:15px;color:var(--ink);position:relative}
+nav li>a::after{content:"";position:absolute;left:18px;right:18px;bottom:-2px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+nav li:hover>a::after,nav li.on>a::after{transform:scaleX(1)}
+nav li.on>a{color:var(--green)}
+.dd{position:absolute;top:100%;left:0;min-width:190px;background:var(--bg);border:1px solid var(--line);border-top:2px solid var(--green);box-shadow:0 12px 24px rgba(0,0,0,.08);opacity:0;visibility:hidden;transform:translateY(6px);transition:.25s var(--ease)}
+nav li:hover .dd{opacity:1;visibility:visible;transform:none}
+.dd a{display:block;padding:10px 16px;font-size:14px}.dd a:hover{background:var(--green-soft);color:var(--green)}
+.burger{display:none;background:none;border:0;font-size:24px;color:var(--ink);padding:10px 0;cursor:pointer}
+.flash{background:var(--alt);border-bottom:1px solid var(--line);font-size:14px}
+.flash .w{display:flex;align-items:stretch;gap:0;padding-top:0;padding-bottom:0}
+.flash strong{background:var(--red);color:#fff;padding:0 16px;font-size:13px;flex:none;letter-spacing:.4px;display:flex;align-items:center;position:relative;z-index:2}
+.flash .clip{flex:1;min-width:0;overflow:hidden;padding:9px 0;background:var(--alt)}
+.flash .run{display:inline-block;white-space:nowrap;padding-left:100%;animation:run 32s linear infinite}
+.flash:hover .run{animation-play-state:paused}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:24px;padding:28px 24px 8px}
+.hero .big{position:relative;min-height:420px;overflow:hidden;border-radius:4px;color:#fff;display:flex;align-items:flex-end}
+.bg{position:absolute;inset:0;transition:transform .8s var(--ease)}
+.big:hover .bg,.side:hover .bg{transform:scale(1.05)}
+.big .txt{position:relative;padding:80px 28px 26px;background:linear-gradient(transparent,rgba(0,0,0,.82));width:100%}
+.tag{display:inline-block;background:var(--green);color:#fff;font:700 12px 'Source Sans 3';padding:2px 10px;border-radius:3px;margin-bottom:10px}
+.big h1{color:#fff;font-size:30px;margin:0 0 8px}
+.big .txt>*{animation:rise .8s var(--ease) backwards}.big .txt>:nth-child(2){animation-delay:.15s}.big .txt>:nth-child(3){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.big p{margin:0;opacity:.92;max-width:60ch}
+.hero .col{display:grid;gap:24px}
+.side{position:relative;min-height:198px;overflow:hidden;border-radius:4px;color:#fff;display:flex;align-items:flex-end}
+.side .txt{position:relative;padding:50px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8));width:100%}
+.side h3{color:#fff;font-size:17px;margin:0}
+main{display:grid;grid-template-columns:1fr 320px;gap:40px;padding:32px 24px 48px}
+.sec h2{font-size:20px;margin:0 0 18px;padding-left:12px;border-left:4px solid var(--green);display:flex;justify-content:space-between;align-items:baseline}
+.sec h2 a{font:600 14px 'Source Sans 3';color:var(--green)}
+.sec h2 a:hover{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:36px}
+.card .img{aspect-ratio:16/10;overflow:hidden;border-radius:4px;margin-bottom:12px}
+.card .img div{height:100%;transition:transform .6s var(--ease)}
+.card:hover .img div{transform:scale(1.06)}
+.card .k{font:700 12px 'Source Sans 3';color:var(--red);text-transform:uppercase;letter-spacing:.4px}
+.card h3{font-size:17px;margin:4px 0 6px;background:linear-gradient(var(--green),var(--green)) 0 100%/0 2px no-repeat;display:inline;transition:background-size .4s var(--ease),color .25s}
+.card:hover h3{background-size:100% 2px;color:var(--green)}
+.card p{margin:8px 0 0;font-size:15px;color:var(--text)}
+.meta{font-size:13px;color:var(--muted)}
+.row{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.row .img{aspect-ratio:4/3;overflow:hidden;border-radius:4px}.row .img div{height:100%;transition:transform .6s var(--ease)}
+.row:hover .img div{transform:scale(1.08)}
+.row h3{font-size:18px;margin:2px 0 4px}.row:hover h3{color:var(--green)}
+.row h3{transition:color .25s}
+aside .box{border:1px solid var(--line);border-radius:4px;margin-bottom:28px;overflow:hidden}
+aside .box>h4{margin:0;padding:12px 16px;font-size:15px;background:var(--green);color:#fff}
+.tabs{display:flex;border-bottom:1px solid var(--line);position:relative}
+.tabs button{flex:1;border:0;background:none;padding:11px 4px;font:700 14px 'Source Sans 3';color:var(--muted);cursor:pointer}
+.tabs button.on{color:var(--ink)}
+.ind{position:absolute;bottom:-1px;left:0;height:3px;width:50%;background:var(--red);transition:transform .35s var(--ease)}
+.pane{display:none}.pane.on{display:block;animation:f .35s}
+@keyframes f{from{opacity:0;transform:translateY(6px)}}
+.pane a{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:start}
+.pane a:last-child{border:0}
+.pane b{font:900 22px Merriweather;color:var(--green);line-height:1}
+.pane span{font-weight:600;line-height:1.35;display:block;color:var(--ink)}.pane a:hover span{color:var(--green)}
+.nl{padding:18px}.nl p{margin:0 0 12px;font-size:14px}
+.nl input{width:100%;border:1px solid var(--line);padding:10px;margin-bottom:10px;font:inherit;background:var(--bg);color:var(--text);border-radius:4px}
+.btn{position:relative;overflow:hidden;width:100%;border:0;background:var(--red);color:#fff;padding:11px;font:700 15px 'Source Sans 3';border-radius:4px;cursor:pointer;transition:background .25s,transform .25s}
+.btn:hover{background:#a21826;transform:translateY(-2px)}
+.rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);width:30px;height:30px;transform:scale(0);animation:rp .6s linear;pointer-events:none}
+@keyframes rp{to{transform:scale(6);opacity:0}}
+.pub{height:250px;display:grid;place-items:center;text-align:center;background:var(--alt);color:var(--muted);border:1px dashed var(--line);border-radius:4px;font-size:14px}
+footer{background:#10231a;color:#b8c4bc;font-size:14px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding:40px 24px}
+footer h5{color:#fff;margin:0 0 12px;font:700 15px Merriweather}
+footer a{display:block;padding:3px 0}footer a:hover{color:#fff}
+footer .c{border-top:1px solid #234032;text-align:center;padding:16px;font-size:13px}
+#up{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:18px;cursor:pointer;opacity:0;transform:translateY(16px);pointer-events:none;transition:.35s var(--ease)}
+#up.s{opacity:1;transform:none;pointer-events:auto}
+.rev{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.rev.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+/* Bordures, hovers, boutons */
+.card{display:block;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg);transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.card:hover{border-color:var(--green);transform:translateY(-4px);box-shadow:0 12px 26px rgba(10,122,63,.14)}
+.row{padding:12px;border:1px solid var(--line);border-radius:8px;margin-bottom:12px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.row:hover{border-color:var(--green);transform:translateX(4px);box-shadow:0 8px 20px rgba(10,122,63,.12)}
+aside .box{border-radius:8px;transition:box-shadow .3s,border-color .3s}
+aside .box:hover{border-color:var(--green);box-shadow:0 8px 22px rgba(0,0,0,.07)}
+nav li:hover>a{background:var(--green-soft);color:var(--green)}
+.tabs button{transition:background .25s,color .25s}.tabs button:hover{background:var(--green-soft);color:var(--green)}
+.search{border-radius:6px;transition:border-color .25s,box-shadow .25s}.search:focus-within{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.nl input{transition:border-color .25s,box-shadow .25s}.nl input:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.sec h2 a{border:1.5px solid var(--green);padding:3px 14px;border-radius:999px;font-size:13px;transition:background .25s,color .25s,transform .25s}
+.sec h2 a:hover{background:var(--green);color:#fff;transform:translateY(-2px)}
+.btn{box-shadow:0 2px 0 rgba(0,0,0,.12)}.btn:active{transform:scale(.98)}
+.btn.out{background:var(--bg);color:var(--green);border:1.5px solid var(--green);box-shadow:none}.btn.out:hover{background:var(--green);color:#fff}
+.top a{transition:opacity .25s}footer a{transition:color .25s,padding-left .25s}footer a:hover{padding-left:6px}
+/* Vues et likes */
+.st{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.vw{display:flex;align-items:center;gap:6px}
+.lk{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:3px 12px;font:600 13px 'Source Sans 3';cursor:pointer;transition:border-color .25s,color .25s,background .25s,transform .25s}
+.lk svg{fill:none;transition:transform .3s}.lk:hover{border-color:var(--red);color:var(--red)}
+.lk.on{border-color:var(--red);background:#fdecee;color:var(--red)}.lk.on svg{fill:currentColor;animation:beat .4s var(--ease)}
+@keyframes beat{50%{transform:scale(1.4)}}
+/* Pronostics et diagrammes */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pm{border:1px solid var(--line);border-radius:8px;padding:14px;transition:border-color .3s,box-shadow .3s,transform .3s var(--ease)}
+.pm:hover{border-color:var(--green);box-shadow:0 10px 22px rgba(10,122,63,.12);transform:translateY(-3px)}
+.pt{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;font:700 14px Merriweather;color:var(--ink);text-align:center}
+.pt small{font:400 11px 'Source Sans 3';color:var(--muted)}
+.pb{display:flex;height:10px;border-radius:9px;overflow:hidden;margin:14px 0 6px;background:var(--alt)}
+.pb i{display:block;height:100%;width:0;transition:width 1.1s var(--ease)}.in .pb i{width:var(--w)}
+.pb .a{background:var(--green)}.pb .d{background:#b9c1bc}.pb .b{background:var(--red)}
+.pl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.pf{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);margin-bottom:12px}
+.pf i{width:10px;height:10px;border-radius:50%;background:var(--green)}.pf i.n{background:#b9c1bc}.pf i.l{background:var(--red)}
+.rel{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:20px;margin-bottom:36px}
+.donut{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--green) 0 68%,var(--line) 0);display:grid;place-items:center;opacity:0;transform:scale(.8) rotate(-40deg);transition:.9s var(--ease)}
+.in .donut{opacity:1;transform:none}
+.donut span{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;text-align:center;font:900 22px/1 Merriweather;color:var(--ink)}
+.donut small{display:block;font:400 11px 'Source Sans 3';color:var(--muted);margin-top:2px}
+.hb{margin:8px 0}.hb div{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.tr{display:block;height:8px;background:var(--alt);border-radius:9px;overflow:hidden}.tr i{display:block;height:100%;width:0;border-radius:9px;background:var(--green);transition:width 1.2s var(--ease)}.in .tr i{width:var(--w)}
+.note{font-size:12px;color:var(--muted);margin:-24px 0 36px}
+/* Offres */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 16px;font:600 14px 'Source Sans 3';cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.chip:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.ol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.of{display:flex;flex-direction:column;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:16px;animation:f .4s;transition:box-shadow .3s,transform .3s var(--ease),border-color .3s}
+.of[data-t=bourse]{border-left-color:var(--ink)}.of[data-t=appel]{border-left-color:var(--red)}
+.of[hidden]{display:none}
+.of:hover{border-color:var(--green);box-shadow:0 10px 22px rgba(10,122,63,.12);transform:translateY(-3px)}
+.oh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ty{font:700 12px 'Source Sans 3';padding:2px 10px;border-radius:999px;background:var(--green-soft);color:var(--green)}
+.ty.b{background:#eceeed;color:var(--ink)}.ty.a{background:#fdecee;color:var(--red)}
+.nw{font:700 11px 'Source Sans 3';background:var(--red);color:#fff;padding:1px 8px;border-radius:3px}
+.of h3{font-size:16px;margin:0 0 4px}.of .org{font-size:14px;color:var(--muted);margin:0}
+.dl{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin:12px 0;padding-top:10px;border-top:1px solid var(--line)}
+.of .btn{margin-top:auto}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--green-soft);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-bottom:36px}
+.cta b{font:700 16px Merriweather;color:var(--ink)}.cta p{margin:2px 0 0;font-size:14px}.cta .btn{width:auto;padding:10px 22px}
+@media (max-width:575px){.ol{grid-template-columns:1fr}}
+@media (max-width:991px){.pg{grid-template-columns:1fr 1fr}}
+@media (max-width:575px){.pg,.rel{grid-template-columns:1fr}.rel{justify-items:center}.rel>div:last-child{width:100%}}
+/* ===== Interface moderne + filigranes ===== */
+:root{--sh:0 1px 2px rgba(16,32,24,.05),0 10px 30px rgba(16,32,24,.07)}
+html,body{overflow-x:clip}
+.top{font-size:12px}
+.head{position:relative;padding:28px 24px}.head>*{position:relative}
+nav{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-top:0;border-bottom:1px solid var(--line)}
+nav ul{gap:4px;padding:8px 0}
+nav li>a{padding:8px 16px;border-radius:999px;font-size:14px;transition:background .25s,color .25s}
+nav li>a::after{display:none}
+nav li:hover>a{background:var(--green-soft);color:var(--green)}
+nav li.on>a{background:var(--green);color:#fff}
+.dd{border-radius:14px;border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden}
+.search{border-radius:999px}.search button{padding:0 20px}.search input{padding-left:18px}
+.flash{background:none;border:0;padding:14px 0 0}
+.flash .w{padding:0;border-radius:999px;overflow:hidden;background:var(--alt);border:1px solid var(--line);width:calc(100% - 48px);max-width:1132px}
+.hero .big,.side{border-radius:24px;box-shadow:var(--sh)}
+.big .txt{padding:100px 32px 30px;background:linear-gradient(transparent,rgba(5,20,12,.86))}
+.big h1{font-size:32px}
+.tag{border-radius:999px;padding:3px 14px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.4)}
+main{gap:48px;padding-top:40px}
+.sec h2{font-size:24px;border:0;padding:0 0 14px;margin-bottom:22px;position:relative}
+.sec h2::after{content:"";position:absolute;left:0;bottom:0;width:52px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--green),#3cb878)}
+.card,.row,.pm,.of,.rel{border-radius:20px;border-color:rgba(16,32,24,.07);box-shadow:var(--sh);background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.of[data-t]{border-left-color:rgba(16,32,24,.07);border-left-width:1px}
+.card:hover,.row:hover,.pm:hover,.of:hover{border-color:rgba(10,122,63,.35);box-shadow:0 18px 40px rgba(10,122,63,.16)}
+.card .img,.row .img{border-radius:14px;position:relative}
+.card .img::after{content:"Le Patriote";position:absolute;right:10px;bottom:8px;font:900 12px Merriweather,Georgia,serif;color:#fff;opacity:.6;text-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
+.btn{border-radius:999px;background:linear-gradient(135deg,#d92b3a,#b81a28);box-shadow:0 6px 16px rgba(200,32,47,.28);padding:11px 22px}
+.btn:hover{background:linear-gradient(135deg,#e03545,#a21826);box-shadow:0 10px 22px rgba(200,32,47,.34)}
+.btn.out{background:rgba(255,255,255,.9);box-shadow:none}.btn.out:hover{background:var(--green);box-shadow:0 8px 18px rgba(10,122,63,.25)}
+.cta{border-radius:20px}
+.nl input{border-radius:12px}
+aside .box{position:relative;border-radius:22px;box-shadow:var(--sh);border-color:rgba(16,32,24,.07)}
+aside .box>h4{background:linear-gradient(135deg,var(--green),#12a35d);padding:14px 18px;font-size:16px}
+.pub{position:relative;overflow:hidden;border-radius:22px}
+footer{position:relative;overflow:hidden;border-radius:32px 32px 0 0;margin-top:20px;background:linear-gradient(180deg,#0f2a1c,#0a1c13)}
+footer .cols,footer .c{position:relative}
+.flogo{border-radius:12px}
+/* Filigranes "Le Patriote" */
+.sec{position:relative}.sec>*{position:relative;z-index:1}
+.sec::before,.head::before{content:"Le Patriote";position:absolute;z-index:0;font:900 clamp(54px,9vw,120px)/1 Merriweather,Georgia,serif;color:var(--green);opacity:.055;white-space:nowrap;pointer-events:none;user-select:none;letter-spacing:-2px}
+.sec:nth-of-type(1)::before{top:-10px;right:-60px;transform:rotate(-8deg)}
+.sec:nth-of-type(2)::before{bottom:20px;left:-50px;transform:rotate(6deg);color:var(--red);opacity:.045}
+.sec:nth-of-type(3)::before{top:38%;left:8%;transform:rotate(-4deg)}
+.sec:nth-of-type(4)::before{bottom:0;right:-40px;transform:rotate(8deg);color:var(--red);opacity:.045}
+.head::before{right:30px;top:50%;transform:translateY(-50%) rotate(-3deg);font-size:clamp(40px,8vw,90px)}
+.big::after,.side::after{content:"Le Patriote";position:absolute;top:16px;font:900 15px Merriweather,Georgia,serif;color:#fff;opacity:.5;pointer-events:none}
+.big::after{right:22px}.side::after{left:18px;font-size:12px}
+aside .box::after,.pub::after{content:"Le Patriote";position:absolute;right:-8px;bottom:-4px;font:900 46px/1 Merriweather,Georgia,serif;color:var(--green);opacity:.06;transform:rotate(-6deg);pointer-events:none;white-space:nowrap}
+aside .box:nth-of-type(2)::after{right:auto;left:-6px;bottom:auto;top:34px;transform:rotate(6deg);color:var(--red)}
+.pub::after{color:var(--ink);opacity:.07}
+footer::before{content:"Le Patriote";position:absolute;left:50%;top:6px;transform:translateX(-50%);font:900 clamp(60px,14vw,170px)/1 Merriweather,Georgia,serif;color:#fff;opacity:.05;white-space:nowrap;pointer-events:none;letter-spacing:-3px}
+@media (max-width:991px){.hero,main{grid-template-columns:1fr}.hero .col{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}footer .cols{grid-template-columns:1fr 1fr}}
+@media (max-width:575px){.burger{display:block}nav ul{display:none;width:100%;flex-direction:column}nav ul.open{display:flex}nav .w{flex-wrap:wrap}.dd{position:static;opacity:1;visibility:visible;transform:none;display:none;border:0;box-shadow:none}nav li:hover .dd{display:block}.hero .col,.grid{grid-template-columns:1fr}.hero .big{min-height:320px}.big h1{font-size:23px}.row{grid-template-columns:100px 1fr}.search input{width:140px}footer .cols{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-    <div class="demo-note">MAQUETTE DE PRÉSENTATION · Textes et visuels de démonstration : valider titres, légendes, crédits et droits avant publication</div>
-    <div class="topline">
-        <div class="shell topline-inner">
-            <span id="today">Le journal qui vous informe</span>
-            <a href="#newsletter">Abonnez-vous à notre newsletter&nbsp; →</a>
-        </div>
-    </div>
-    <header class="masthead">
-        <div class="shell masthead-inner">
-            <a class="brand" href="#" aria-label="Le Patriote, accueil">
-                <img src="../backend/public/images/logo.png" alt="Le Patriote — L'actualité, notre engagement">
-            </a>
-            <div class="masthead-right">
-                <span class="masthead-slogan">L'actualité, au cœur de l'essentiel</span>
-                <form class="search" role="search" id="search-form">
-                    <input id="search-input" type="search" placeholder="Rechercher un article" aria-label="Rechercher un article">
-                    <button type="submit" aria-label="Lancer la recherche">⌕</button>
-                </form>
-                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu ☰</button>
-            </div>
-        </div>
-    </header>
-    <nav class="nav" id="primary-nav" aria-label="Navigation principale">
-        <div class="shell nav-inner">
-            <a class="active" href="#">Accueil</a>
-            <a href="#actualites" data-filter="Politique">Politique</a>
-            <a href="#actualites" data-filter="Économie">Économie</a>
-            <a href="#actualites" data-filter="Société">Société</a>
-            <a href="#actualites" data-filter="Culture">Culture</a>
-            <a href="#actualites" data-filter="Sport">Sport</a>
-            <a href="#actualites" data-filter="International">International</a>
-            <a class="nav-live" href="#dernieres">En direct&nbsp; ●</a>
-        </div>
-    </nav>
-    <div class="ticker" id="dernieres">
-        <div class="shell ticker-inner">
-            <span class="ticker-label">Le fil info</span>
-            <div class="ticker-items">
-                <a href="#actualites">Côte d'Ivoire · Les grands rendez-vous de la semaine</a>
-                <a href="#actualites">Économie · Les initiatives qui font bouger les territoires</a>
-                <a href="#actualites">Culture · À découvrir cette semaine</a>
-            </div>
-        </div>
-    </div>
+<div id="bar"></div>
+<div class="top"><div class="w"><span>Lomé, Togo · Jeudi 19 novembre 2026</span><span><a href="#">Newsletter</a><a href="#">Publicité</a><a href="#">Contact</a></span></div></div>
+<div class="w head"><div class="brand"><a href="#" aria-label="Le Patriote, accueil"><img class="lg" src="data:image/webp;base64,UklGRiIaAABXRUJQVlA4IBYaAACweACdASroAAQBPj0cjESiIaESeQ04IAPEsbdynmizwbAyOGn2/5T+2PaX85+HfYN46x4/Vb43/Vfbl2yPML/Wn/ddUjzDedD6Vf7p6gH8f/wHWk+gh+4fps/tn8NH7ifs37S1Zf6pfisz/h59Tf5n+T/5/GjwC/yf+scDeAnotPSLxAP55/cOPN/FeoB+mfQh/2/8r/mfVD9K/+n/I/AT/OP7h6Xfr+/ZP//+6X+tP/wJdwy2dpbRwIbcBDsbByCYHSTA590JPqBKxdKS4YN0AxF+iVm8nSQOqsboVTjnz/vM4rWsP4cVrUk5elPfazUbiogpIop5LtlZlSSIBAQplcT0+KmxB51mg2iHZB19Mt0TFZI8MnwaBvbbTRWnuLk4KN3C2jvWDg0IsiZ7C0uEhi3/vSpPPEw+3saQ2non8us9sAmPpbtJ93N456polOJFxODt09ljm1sti2LCxIdCtQUQTCUjFimnAk7JrIeTqKdSN34lamGc5SHgmTuzqdGPZepvGnMT1TUlmbATewtoL7Z9FsyzNmOkL4Xm1eznLWlqbQ3JfmTcpB+brVTGqgP6qpRHb++rclwsCMHVzn5IBIGo+xau+QU4vd93QS31b8YNhJoM2cACUHXE2u3+UrWwB6j0+DC0SVZvg+prpJZXW6QfuYtT8JvzErp8q547xV8MTtval81ZBkpHSPHSiETWSGUbE7GdVdJ7hYPFy5WAqEW+EZ0TMg4BkGGmg12Pk0Z3Ox5N6US7/fxS3gdZR80Szbl/1xf7jnvG5ES4UMh4te3yPzdqayVa2gpdNWuIiVskKnnFy1bAkS75kzid+uyYOaKP1tAkUKR/R6iyk9Q8Legv3IvtF6zFzM/ivATw36wWGBYQSatmg+T68zh6qDJbFaxQbDcrbCae+mLFfZMMhumeqyWdk3PjZz+jhPGs0DNWJ8jLili5TbH/qnrqB2XXkeRuXlLH431zhSZPyANh7dic3B0/WVMBNvL6nkFrl08XYKx7BjAFVn9x6z+ye1ixXq74gea3ZgWQwp0kt/XqcX841opsTbb1XYZZYD8uYUllaaD//5/Z9GjJZcWB8njARY9M3PQcMNnDPOnOv7InxZrc4vd3RktlLEcbJKdzQ86vnnVS5nQvj9ceXsQu0/3nhpL/3jm2LyZw2YUL9GKZMxumJ/j/xnI92oNfgdMKZkGU6aZ2jyWFsERg1XOxqiK74pa6GWhbiD+mB8kZUdJWfQX/IUTFayk5+RTESVPfcTX5mJvrwbM0mcNNXUPHNs6gCIDzYVq1sYV8VOtDgAD+/7Qev55ZLJcvGUAtl74BQ/uIvu+I9b/4v+nutSjLYo22CVgTYMmJndqStTNzYhmwAsmFXdzeMkrLmEIbaAbkXn2G7BvuezDwiriStSv4hoI3q1FrR18zWYrfx1xHqdUHJ43aBysOY0IC0AnQjWcfNXb1JS0nXbYEwGW93cEhoruZ3rBulMgl1f15J0ZATNNX9/Ov0PrG0r+bMXfXGvbevgWFRg2183/6RwXtTPHjWlEjKzvWmDF+bmyUDqUKVB9FHkpS9SEO9dcS8takSfkO7co0mzIleRxUzpGWQ2jIEm17DmWQlORk3E/sh7M3g+6PfP6Vq6UYmb3Y6DMTLhqU9EcbyeQcv1fBimGR4j5koIkhqFPvZw0d1vJjGQyhGoW3af8Dl4COdYm0A6/LeLdeWaktcwm/bFp4TnP5nH2UU984INJ7A4BTBGO6zT4I8wQyQ5o5yG2c4QoF1oGeZ6ykf75sb+5+nK/r6CDf/PiAvcSoHrzvH/HGk3jAuqlsAEzgvT9PQQBV41MW5yqmJ/2Nud0u6H7Fi8Uzv2DFZZliW3G5N2TblK3hmCAh03oVs9+E1DxHiZ3J5x1B5IyWkSDgFUl9BsMPiere7oy1lYzj0Qv8p8hjPij+Wof3pxRBtMltX8L+UP3sBlUFgyeB0nuzUSwN22UI4hZSFzZ9voPdAw7PpSY4R0My8c+6nVKmypJ+isfpBPLIrLXr0BLpvzDpXtg/vfQ58MwfHKu/Qw5FSdMwDStRsjbgXljb3vd1nicerUPqg6WRwNuxT5dFpYCOg8Myp7mzLJVhffAxB7YyCnwpDRKKYeHUrvPBkyU/T9/s/CaBDI4fHn1GJv7/NeeK3xNLi+xp6we26VqhSDgA4ElAaOy9ugmY6VJg7iLjcQEfQOq2Jk7At2NgYrIt+ToFYFc/+INLlLjThwdm2fZsL2dHGzzX83xfTdU5FZ7tODoXdjuCpKx9UhAcHFuS73e7Zescw7DpBmNvM/bVAK8agyXLt9StzbySZlvWVjgaQhPHWUjGr76dJjDr81mDCdfaJ9t+M0pjdjd9POhyXOdDzU8VYR4L8XJdVAIlO/oCYOk7aLdMqJivGDaZ48ujSrjI60iQ8c7x04viAXQwtEPTgrF+MCpj3oQX4z6x/xJ1q5cgHW38GOIVs1xIPZA2m9KPZ2fY5Y2Iax5otIXxt2nbEhIh/JOroT9CaBM5glqnHHYG6cvNVMiC+/TsafIRSRycR6tqhxLcJbE39sZLcIHbQL5HWwM/NH9caGaSN5KR1pfQqidbeIPG/EN7+YblyS+qm4YEArflJOXW6IOvJ/fMX3jISA1nqzGBCiNOWuvxHn7LLbchmZIqjIMqbKLoZv+8i1ZPbZMcr4MbkR8bMQ3YwlxNCWK0ZGPB08jHB+dtpAsKxrbmquCv/McvUYPzWKmPagHKR+lkNI1CLrARxajnpqy8+dj6PJT8Ld8MjG81gqBi2lWVz9bxBv3El5P0DEqZnUG+J+8H3KjMpbh+bN4Yf3qSiE2IW4J6ztk3+zaLAjkx4dL0IVXtwB9vvjdVazxk2dgfd3i+dp4TooMyvNo7DskEZNKCW8W22ObA9LowobaVSPCeDyVWRbYnWU9QvUxMVz+iqIhjm7oznwbJcFUxPOA8ZDG6DWmYGFPIgS+6PP+dhAZEFHlFuJpcdnO26/B3Fobf/gttGYMK/ikW4/hAiYamvXZ55n2Fdyy6SnWakISqkYJOsImR3wZWy161f64kqTRVFTreCfi/BvivURUndMPuyzFBP8s+EGaM//17qKXHxZFzYaIS8TYOvvNCNAI+uCl4l9vPY8cncY0g8cZR6hV9uQSLA/GayoKuSYon5PClNaWORI9Ii4HfgHgrLIZl5PAK3ZQVsZRlMFSAf+l541KhCDn3BfcX2+kht52GuTN/ZCWEeMkJKDI+WdlZnB+6eCrpsvlGbzotOWY504dTlCX/NBZCu5fQrjmMz3k2U1nNp9moW16FoFkqXqQf/PlKTmV0dGcvaFicQkipt8OACSv/msOkc4jfcN9yQJJHc8FX3zvZiUUcZ6/bDMYrnbOZAb6FWShTRGvHvdKwtBO2JXGVUM7vlL1j4oobHN4LRtAQgn0ff7R5R1iO4pLj404+mIg5qN1JLbXtsyVMka8jMkmgHbbcmIBvGp1p7c39P2dp9KPIOgB2Tbr69TtFTDZTXyaGLxcxAuwtJ4Tswciw1YT0ylxtOWKt6KsYIYM+18kJHxPi1cxso/4/PQMzlmybaJzTiKXdEA96/3SByk4QG5W4T2fCRfa0YCt6tr7cGVqXKtMiy6YbYSGpAsuLLGDR24X1PlKwlUR26phicIMsHczk42en3t0oly5GnIwjlDyeSw3F4ygl2cMBTNxag8IUz4AU4juO7sQgJgOUtfg9qTKdRM/wtKihnuNbKzjUcBye0kzyPCpTFWgw84gmFyCoeEeo1h/4NLqSStPZt4UbEBE6zNUi7X5e4ypqYT+sMcUc4+Ewhv3JFvX5tOdPK6TRCiyyNhxjWQG/WbYOIwsOmbuMlNThpq8jO/WaiUBUOzpC74lB+sPF49kdX9jAzRlVKEb18LEs9uubm92j19h2ZtktmkAQMIEtmP66T+51FmGxMxaqSE4v/QCIS92Ls5w2BhIlet0bKFL+C2TLRrOaLrMvSQ7CjbiJ8DZ5UHWbm2u1sUi2VsF4Gc8MTxfz+n09W+GVN0HhpIenXVLwUvWIsjhKeTRc7FD8tz/7eZ7F+Cj+RfZn7pl1kwNjm/erpj9yfdESvoXwlXYtluk7FrLyLPoytRpkSvze8e9+d6sMKwg7KR0aP/WHuw1J/XzmXZ6nhfAACiHxVgr4W6XBTYtvDWT1p6lPAtv7eML/+DRAN+KYAwnvvsKdCf290DXl5Bst7EhZAKam0pI28OYtCHobqZYcRc3vDez84xZbOI+zF+1l3UfIv7Ylz66vNuZw6y518g34xSoNIAAGsCbspqtsqxfT195+RM1+6qTaU/mRmeGiLSh7yLgYopff1pBJM9GzsbNHjK89PT76A/WOn9+MPa79EOAPNc9B7/5H9PiuQ4/hwjxa3FJm/582JIcfPziPbOwZdNQ8nfq7RnfyfTpRHtvJ7XdsqZ1UDTKHEtfj9L7OgFKSlzT0SjpWQP3qGrAgre/ffXbMEJdFP10KxHYaOG51AqjKCc8vIXa0ByutCRTIan4/DcrhppXbXEUwx4/e+BX/pTraJ/scaRb4WSG8T468aUG8hvChEmmZUVnUWS9ljub2cQzuPhTutGny6oihfnRV8XFqkTEP+8BFI62EGTv1Bq9GoKLZlOGggW22nbY4dHmBECMVb1K1V+ub6z1Uwqkf7SDXTQ2Mqyjc09CrBPsmEmdRtqxfVObP4kxinvlNgD2sGzNy0C3oY+pUU2Nbtfr6qPe7PDL1yBqe9XOMhkw4GS23mZj0/rzIDA+Uk/hnSEBVumhM1weYxrTlEV6WoKLIaITyN0aG05go4G30rfbkyWwD16tXPdyzux1E6gbi0PR3M5DUyqrZVgNalUWZPWs28oYVClAN3kPiFDvEeSNTKNOFVe5I8ImUQvpZyV0yxLB4GfNE+l9pIVRVzPd+bik2mf9jNvUaL0e8UNxKg7NHYXdE0ggGNwBl+qisMrPEXnLHS6gUKFyuAdeOf4NfcKd2ejDoouzM64sITKe4M3+oXkXRGy0pj+NvygYGEKPOZO/7BMg/2zfHP4sRsier+gi+JiLxAIB/CTQxe3MOoV08p7HCJswIIoQ5zVdwb2PxmupXeIH3qKWIwDV6bi0traSb+RBXp01jAsqT/f/VrL6tOF/uYkCC8z5w/iA1MzegTKDSkEovST1cq7ZDCaByowotEfoli1iXXKf7AjDh1L2sVt9O3582iX9xS1NJzapNMI8+1Yb6Aro3swVMeZypBd69JfElCt5uTQc+bOWjcTvVnMh8EpFkcCSjurJhpqVqNECDeg7CHjudrhfPpyENb3aqB6DmS8+YoYil+hXAovwMQ8N6iuCAjxJZdy5mBWrlwjQHyaBjmE0kOedMSnzFhZM+GfhJsW71KK1DffdHCPTkhmlYMERpxROIldAfVE/eDJNkmFki+LnUkmMj5Ui16/QG3JQoagvE8z54dMQHnYPGFzHuM1B/XmkcDHf+V0ttcmFDwNnqgqeOwooKvj9dphb6DnkgLOlqZoJumV9/elGsaDbQMbC/7x2nxRdfkUYKHWZLXEOAbrF1CrRpQEriwAXVb26rpU+Y1m8vtL5+nKRNwBRuP8gk7L0hIpt6ypYK7wxStVvU4qhoCO5LFfemGI1sH5Odh8a0Qe1E6AO28VpCPMtBjRkslmW9Bl8lWtMYg9WznlFLbxJXe/n7GjSIrnJSlYBEpmkhJMHDLjsQGng/kpG3iban/sZTWyfLaJ1bX7PNhdKKi+Jl/wY8hE5zDFbTxwm9+v10iXUVxlr818hf+6bpKn47taAjyHMKRvMNxj/Fah3f+yfE/CyFM/c/ymOcnexHNVujMqkoK/EOdXtifIgevJGVOqyRaXDqHOgCMk0rYyNARHi4VdNIO/cLf6zVo6EHoIl2XnWOR5hYkuTKDZxbecd0z56uTroNIbzAgWmV29+SVBm8Ha5MDEHHII8fKQq3bxLlIZ6MEksMakc10jmtyAhQ/wdVChtr7qMXmDlPbp9TWffjznKXhg1CKRc+IWniRs1OtFOi+2L/ued0Yo+f6zO4zjlok5dQdrq6/kKAoM0Dm8T+RoMHXqrSmyvTX5vGd/09ELKJ0j52bEfLNfCzcQtRRb5a8+IqGs5xEBvAC+AIqmmJagsfGjDCLpuKV/1VhhdL7vKqse2uqYpsa6zWBlgBpG9sA/ReDhWAaqwl/HymmdtNHSKyRJHMo3i/kbL6bNrEBXpPT7yyiVpXFV3MrpugnTa7ThzEyQJ0ahgWtlC10eb6OgcL8j0IJufCR5l9hfwUPGUpEH7s2DqI0gYhk6UyL8lWkd5lgD7LUue3ytk6p3wPJrvUbI4y1RGkckfXjtPnO7jhfYIX8sqGA2Tlvr2f7be0mgsECLrOQ9/yrfKFQPsuSU5FwV7Jd5pHnNjhq5833eadaeVzfvnxRE+9DfFrdhrpxNMVc5uBi0jfuWrJLl5Pun2ARQ1PRw4WPQWb+PhCALjibfyC+Lb1EQU2B+mwj7C873qmjcWPoxYBWpQazQ1xdLl2s7mP5Atu4FQ2Jq9FwC9dcx/Bk/deVolp0fwLfQwMWYFNamRDyG9y3gI7MafWEw2JCg1tlTsB2ry1rdEMkME/8s+GosE39XLUamfNsV9aWPSfSDUv0DlehVhReyn/sDqs55Ctttw8gutHTUc7+2+2B0NISNWPRulSyAgwP1wxIc8007qvxBgcypr+nAfvCBrBG5XpY1ZLRpy0KVkkPsCOe67w01mKYotCP92nZePL52TasWmr3d9RmgU78YvghFoPLg25l9sZNci7G/Znxr8rMFhSr5BrkX7loeT+ZrkGxIwC1m0wtJnjVih9q4YwQCElnnR3ILBE/xPruIpOm1HciHcPCQD9a/OE6mHgDz4EZh8zc6q5JYYhvlXoXCSRmnnIeKUsJoBiQK6Q84wIer0YDqAwh+pLBiFqJwN+4mOlIBBR6lEaf+x0Jrvitc8eD145oeMW9BEozhVpZhwD8cxChXmTNO86GlpZFT0Q2xiensSYhGYZOXuPvT3jC9hxM1l5deV+y/GXYD/VRStY683b54kbD1tT6PmeGbLSxGc0a9sx7p5ot7D8yklk92lFs44mFYiUyYALu2K7MgMr8G/0CnBmyql5qyS7+9UiL3pwN4ig8hWLPhDaOR0U2rIkBLYZZ8MNQJStFeg7q1iihIwROmAvl6ATUYQvkPjYhPKBIdmHdpxopMcq7riLma4e01r/4C1JAWDb2iNxrXduivFhrW5bKbh0dnD821+NCWwMgIsJg/imTLd+o3uGkJ0GlQkys2Ex7VmIz76MjBuGgCsUZXAhTnHdCP08JeQnmvVf9Urhu0+2WWCbc6h5dJY5bs8oe/fndT0z6Q2ESWbAOQ7JMOTkuzdctati925EndiEW3C8T/oMyCZ5ovmUau1ChWo/VF5f1OSgQn9Ex5JB67zcFkPXm7xIWsVsVXswuBcAQvsdqUjbP7g2LqaG8buXvCPnVP3leApZFUT0Rf4HPdLZZt57LB7ucJI6SsjCyNnxQK0j/SvEvyqrmOuwknqkiK0Fa5PtaoHGH2CmGLzRY+7aoh+3u2O9HzJ/PH5bx7HzJXPSOVD1bs53r/4eu1PZ2jye6tQdpB/dHzXOTqtUrIjEgIjGS4zntl2hQGXzXsPP7999+8OX6MX21ljahcMCk3HHVoDUBpREAkTx4m9ECh2YkzMQyFXrtMXl5AAd9ZHOX/JJA0MrLa1tGzE9DKD8d1O6+O5eofxLxZJ19AEOPMWpOmVk5XOcztMlKEO+oyxm0vy3c7dqaC/l1Wg5yu7+QNc4oKj/4N3lFll0e4J8nA4Hc99Vt4EZaaaOlRoobJ5eUZGtndDdg/Qw3HDldKyE7Xte08BlnE4A+gX/1hg/o8RFULnuENXLfQrrKhwrXuIRn7s3AWi+FAQb3L0mHagjjyYOSQCvRlJSZuCq3VXA2Y7kGEPvgGiiuD4HQp/iHLuKBfg58sFz+ZCkBLwHezwe9Bop7jZlSn8bs3OAcP6xVXQ6FIgmKSrX/7W7ZTR/sYuMTfofee6xZnyav5vRztVEDsGKumTXZ8YS3fL/KQyMS8nxIrrL07z9vpCr5wGCUt0cGrY4eiOYi6RkmvEMiJ79mvN/jxRszmK0fpvlwUm+FfFeL/dZiDEWayJD/xXyOXeIvVHMWepp4kOP8hbL9+rjNSkVDkLtGG7WXRzebfpMlUaKQODHqwmQJDMzU2RcVnzPqGBi6svl6+mgIAt5QZD80oXH1N8nk3VWhG6/t23nQ4VWRas6gd9vnTkdxFlrn6IhaUuz0Q8mSu9/K261e7Wd3CnohTT9s4ieeticL5IY9cSu5+LvU4F110ykmX+A9ZR011U+NHyzpNl7lyOr7dne30h8mRHISj53DNda+ry5rETChGbKSbb/R47XiYxK0/0cqCVTFotms79HkxHViK41VfmRVyl0ARaugaDvn7YkEgUzdSYAkFEdn8KgpJU5+2oYpSuC9CNG0Wr+DPve6CqOuuS4zYAlhZBRmZgOnAYQ+vE6RB64Jkk9FFCCwjIqfhYF2qFzg5ip2hrjVkLSGEETnoYIanpaJYjtfDDPDsGe0YkcagzK8C3jKMeMp2m3TkUN4isu6v5df1wtcyWawcJBzNVNy+ZSziI3LC1ATmMhP1LXnAPve9hsM07FSwIIQCmIHXJm9CCBlM9wzxljvHgkZMJVATYIY2viqH/nGXgC/M48irAGGfBl0qFxJ/WPDZqw2q/DLHkuXW1jyEozndAEeq3xCXNNWl8UTJu6S32sfraRQS/MJtGYZ0Wx5x9QLmc90f/sAeFfXnZ5HMWBcrYrElm5M23J7/YFdX4vkWyvVLZj45quqZxklCqYLo/ASX3hdgLZrr6ecga5DOxI6tBoJknsYZ2ZLXFY8lS9xHhT1EAD3JeAVaLwAPsgAAA=" alt="Le Patriote" onerror="this.closest('.brand').classList.add('nologo')"><span class="wm logo">Le <b>Patriote</b><i>.</i></span></a><div class="slo">L’essentiel de l’info, du Togo au monde.</div></div><form class="search" onsubmit="return false"><input placeholder="Rechercher un article" aria-label="Rechercher"><button aria-label="Lancer la recherche">Rechercher</button></form></div>
+<nav><div class="w"><button class="burger" aria-label="Menu" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</button>
+<ul><li class="on"><a href="#">Accueil</a></li><li><a href="#">Politique</a></li><li><a href="#">Société</a><div class="dd"><a href="#">Éducation</a><a href="#">Santé</a><a href="#">Environnement</a></div></li><li><a href="#">Économie</a></li><li><a href="#">Sport</a></li><li><a href="#">Culture</a></li><li><a href="#offres">Offres</a></li><li><a href="#">International</a></li><li><a href="#">Contact</a></li></ul></div></nav>
+<div class="flash"><div class="w"><strong>FLASH INFO</strong><div class="clip"><div class="run">Ouverture de la session parlementaire à Lomé · Le franc CFA reste stable face à l’euro · Les Éperviers préparent leur prochain match · Marchés mondiaux : les places financières ouvrent en hausse</div></div></div></div>
 
-    <main class="shell">
-        <div id="home-view">
-        <section class="lead-grid" aria-label="À la une">
-            <article class="lead">
-                <a class="lead-link" href="#article/dossier-avenir" aria-label="Lire le grand dossier sur l'avenir du pays">
-                    <img class="lead-photo" src="../backend/storage/app/public/uploads/article_1793720099_6235.JPG" alt="" fetchpriority="high">
-                </a>
-                <div class="lead-content">
-                    <a class="tag" href="#actualites" data-filter="Politique">Le grand dossier</a>
-                    <h1><a href="#article/dossier-avenir">Côte d'Ivoire : les grands enjeux qui dessinent l'avenir du pays</a></h1>
-                    <p>Un regard sur les initiatives, les débats et les projets qui façonnent la vie des Ivoiriens. Un dossier de la rédaction.</p>
-                    <div class="meta">Par La rédaction &nbsp;·&nbsp; 5 min de lecture</div>
-                </div>
-            </article>
-            <aside class="side">
-                <section class="popular">
-                    <div class="section-title"><h2>À ne pas manquer</h2></div>
-                    <div class="popular-list">
-                        <article class="popular-item"><span class="popular-number">01</span><div><a href="#article/vie-publique">Les initiatives locales au cœur du développement</a><div class="meta">Politique · 12 min</div></div></article>
-                        <article class="popular-item"><span class="popular-number">02</span><div><a href="#article/entreprendre-autrement">Entrepreneuriat : ces idées qui créent des opportunités</a><div class="meta">Économie · 18 min</div></div></article>
-                        <article class="popular-item"><span class="popular-number">03</span><div><a href="#article/scene-culturelle">Culture : les talents ivoiriens sur le devant de la scène</a><div class="meta">Culture · 24 min</div></div></article>
-                    </div>
-                </section>
-                <div class="advert">Espace partenaire</div>
-            </aside>
-        </section>
+<div class="w hero">
+<a class="big rev" href="#"><div class="bg" style="background:linear-gradient(135deg,#0a7a3f,#0f2a1c 70%)"></div><div class="txt"><span class="tag">À la une</span><h1>Port de Lomé : un nouveau record d’activité pour l’économie régionale</h1><p>Un chapeau de deux lignes pour présenter l’article principal et donner envie de lire la suite.</p></div></a>
+<div class="col"><a class="side rev" href="#"><div class="bg" style="background:linear-gradient(135deg,#c8202f,#3b0a10)"></div><div class="txt"><span class="tag" style="background:var(--red)">Politique</span><h3>Réforme : ce que prévoit le nouveau texte</h3></div></a>
+<a class="side rev" href="#"><div class="bg" style="background:linear-gradient(135deg,#5d6b63,#1c241f)"></div><div class="txt"><span class="tag">Société</span><h3>Éducation : la rentrée en chiffres</h3></div></a></div>
+</div>
 
-        <nav class="rubrics" aria-label="Filtrer par rubrique">
-            <a class="rubric selected" href="#actualites" data-filter="all">Toutes les rubriques</a>
-            <a class="rubric" href="#actualites" data-filter="Politique">Politique</a>
-            <a class="rubric" href="#actualites" data-filter="Économie">Économie</a>
-            <a class="rubric" href="#actualites" data-filter="Société">Société</a>
-            <a class="rubric" href="#actualites" data-filter="Culture">Culture</a>
-            <a class="rubric" href="#actualites" data-filter="Sport">Sport</a>
-        </nav>
-
-        <section id="actualites" aria-labelledby="latest-title">
-            <div class="section-title">
-                <h2 id="latest-title">Les dernières actualités</h2>
-                <a href="#actualites" data-filter="all">Toute l'actualité&nbsp; →</a>
-            </div>
-            <div class="news-grid" id="news-grid">
-                <article class="card" data-category="Économie">
-                    <a class="card-image" href="#article/entreprendre-autrement"><img src="../backend/storage/app/public/uploads/article_1793720096_3133.jpg" alt="Illustration d'un article sur l'économie" loading="lazy"></a>
-                    <div class="card-body"><a class="card-category" href="#actualites" data-filter="Économie">Économie</a><h3><a href="#article/entreprendre-autrement">Entreprendre autrement : des projets qui font grandir les communautés</a></h3><p>Portrait d'initiatives locales et de celles et ceux qui les font vivre.</p><div class="meta">La rédaction · 08:45</div></div>
-                </article>
-                <article class="card" data-category="Politique">
-                    <a class="card-image" href="#article/vie-publique"><img src="../backend/storage/app/public/uploads/article_1793720097_5156.jpg" alt="Illustration d'un article sur la vie publique" loading="lazy"></a>
-                    <div class="card-body"><a class="card-category" href="#actualites" data-filter="Politique">Politique</a><h3><a href="#article/vie-publique">Vie publique : les dossiers à suivre cette semaine</a></h3><p>Les principaux rendez-vous et sujets qui animent le débat public.</p><div class="meta">La rédaction · 08:20</div></div>
-                </article>
-                <article class="card" data-category="Société">
-                    <a class="card-image" href="#article/initiatives-citoyennes"><img src="../backend/storage/app/public/uploads/article_1793720098_8395.jpg" alt="Illustration d'un article de société" loading="lazy"></a>
-                    <div class="card-body"><a class="card-category" href="#actualites" data-filter="Société">Société</a><h3><a href="#article/initiatives-citoyennes">Au plus près des réalités et des initiatives citoyennes</a></h3><p>Rencontres et reportages au cœur des quartiers et des villages.</p><div class="meta">La rédaction · Hier</div></div>
-                </article>
-                <article class="card" data-category="Culture">
-                    <a class="card-image" href="#article/scene-culturelle"><img src="../backend/storage/app/public/uploads/article_1793720100_1109.jpg" alt="Illustration d'un article culturel" loading="lazy"></a>
-                    <div class="card-body"><a class="card-category" href="#actualites" data-filter="Culture">Culture</a><h3><a href="#article/scene-culturelle">Scène culturelle : les rendez-vous et découvertes du moment</a></h3><p>Musique, création, patrimoine : la sélection culturelle du Patriote.</p><div class="meta">La rédaction · Hier</div></div>
-                </article>
-                <article class="card" data-category="Sport">
-                    <a class="card-image" href="#article/sport-ivoirien"><img src="../backend/storage/app/public/uploads/article_1793720102_9614.JPG" alt="Illustration d'un article de sport" loading="lazy"></a>
-                    <div class="card-body"><a class="card-category" href="#actualites" data-filter="Sport">Sport</a><h3><a href="#article/sport-ivoirien">Sport ivoirien : les performances à retenir cette semaine</a></h3><p>Résultats, portraits et actualités des disciplines suivies par la rédaction.</p><div class="meta">La rédaction · Hier</div></div>
-                </article>
-                <article class="card" data-category="International">
-                    <a class="card-image" href="#article/actualite-internationale"><img src="../backend/storage/app/public/uploads/article_1793720104_4199.jpg" alt="Illustration d'un article international" loading="lazy"></a>
-                    <div class="card-body"><a class="card-category" href="#actualites" data-filter="International">International</a><h3><a href="#article/actualite-internationale">L'actualité du monde et ses répercussions en Afrique</a></h3><p>Les événements internationaux expliqués et mis en perspective.</p><div class="meta">La rédaction · Hier</div></div>
-                </article>
-            </div>
-            <p class="no-result" id="no-result" role="status">Aucun article ne correspond à votre recherche.</p>
-        </section>
-
-        <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
-            <div><h2 id="newsletter-title">L'essentiel, directement dans votre boîte mail.</h2><p>Recevez la sélection de la rédaction et ne manquez aucune actualité importante.</p></div>
-            <form class="newsletter-form" id="newsletter-form">
-                <label for="newsletter-email" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Votre adresse e-mail</label>
-                <input id="newsletter-email" type="email" placeholder="Votre adresse e-mail" required>
-                <button type="submit">Je m'inscris</button>
-            </form>
-            <p class="newsletter-message" id="newsletter-message" role="status">Merci ! Cette inscription est une démonstration de la maquette.</p>
-        </section>
-        </div>
-        <article class="article-view" id="article-view" hidden aria-live="polite"></article>
-    </main>
-    <footer>
-        <div class="shell footer-inner">
-            <p>© <span id="year"></span> Le Patriote · L'actualité, notre engagement.</p>
-            <nav class="footer-links" aria-label="Liens de pied de page"><a href="#actualites">À propos</a><a href="#newsletter">Contact</a><a href="#newsletter">Newsletter</a></nav>
-        </div>
-    </footer>
-    <script>
-        const cards = [...document.querySelectorAll('.card')];
-        const filterLinks = [...document.querySelectorAll('[data-filter]')];
-        const searchInput = document.getElementById('search-input');
-        const noResult = document.getElementById('no-result');
-        const homeView = document.getElementById('home-view');
-        const articleView = document.getElementById('article-view');
-        let activeFilter = 'all';
-
-        const articles = {
-            'dossier-avenir': {
-                category: 'Le grand dossier',
-                title: "Côte d'Ivoire : les grands enjeux qui dessinent l'avenir du pays",
-                excerpt: 'Un regard sur les initiatives, les débats et les projets qui façonnent la vie des Ivoiriens. Un dossier de la rédaction.',
-                image: '../backend/storage/app/public/uploads/article_1793720099_6235.JPG',
-                alt: 'Illustration photographique du grand dossier',
-                caption: 'Image d’illustration du dossier. Légende et contexte à confirmer avant publication.',
-                credit: 'Crédit photo à renseigner par la rédaction',
-                author: 'La rédaction',
-                role: 'Service actualité',
-                date: '4 novembre 2026 à 09:00',
-                updated: 'Mis à jour le 4 novembre 2026 à 09:30',
-                isoDate: '2026-11-04T09:00:00',
-                readTime: '5 min de lecture',
-                views: '1 248 lectures',
-                source: 'Les sources et documents de référence devront être ajoutés par la rédaction.',
-                tags: ['Côte d’Ivoire', 'Développement', 'Dossier'],
-                body: [
-                    {type: 'p', text: 'Quels sont les grands sujets qui transforment le quotidien et préparent l’avenir ? Cette page de démonstration présente la structure prévue pour un dossier du Patriote. Les informations, chiffres, citations et références doivent être vérifiés puis complétés par la rédaction avant toute publication.'},
-                    {type: 'h2', text: 'Des enjeux au cœur du quotidien'},
-                    {type: 'p', text: 'Éducation, emploi, infrastructures, santé et accès aux services essentiels sont autant de thèmes qui peuvent être documentés dans ce dossier. Chaque angle éditorial devra s’appuyer sur des faits datés, des interlocuteurs identifiés et des documents consultables.'},
-                    {type: 'quote', text: 'La parole des personnes concernées et la vérification des informations sont indispensables à un traitement équilibré.'},
-                    {type: 'h2', text: 'Ce qu’il faut retenir'},
-                    {type: 'p', text: 'Le dossier final pourra rassembler les éléments de contexte, les décisions annoncées, les réponses des acteurs concernés et les conséquences concrètes pour les populations. Les données factuelles et les liens vers les sources seront renseignés à la validation éditoriale.'}
-                ],
-                related: ['vie-publique', 'initiatives-citoyennes']
-            },
-            'entreprendre-autrement': {
-                category: 'Économie',
-                title: 'Entreprendre autrement : des projets qui font grandir les communautés',
-                excerpt: 'Portrait d’initiatives locales et de celles et ceux qui les font vivre.',
-                image: '../backend/storage/app/public/uploads/article_1793720096_3133.jpg',
-                alt: 'Image d’illustration de l’article économie',
-                caption: 'Illustration. Ajouter une légende qui décrit précisément la scène.',
-                credit: 'Crédit photo à renseigner par la rédaction',
-                author: 'La rédaction',
-                role: 'Service économie',
-                date: '4 novembre 2026 à 08:45',
-                updated: 'Mis à jour le 4 novembre 2026 à 09:10',
-                isoDate: '2026-11-04T08:45:00',
-                readTime: '4 min de lecture',
-                views: '824 lectures',
-                source: 'Témoignages, documents et chiffres à attribuer et vérifier avant publication.',
-                tags: ['Économie', 'Entrepreneuriat', 'Initiatives locales'],
-                body: [
-                    {type: 'p', text: 'Derrière les activités économiques, des femmes et des hommes développent des projets au plus près des besoins de leur communauté. Cet article de démonstration donne un aperçu du format éditorial ; les exemples et informations devront être remplacés par des témoignages et des faits vérifiés.'},
-                    {type: 'h2', text: 'Des projets ancrés dans leur territoire'},
-                    {type: 'p', text: 'La rédaction pourra présenter l’origine du projet, les personnes qui le portent, les services proposés et les difficultés rencontrées. Les montants, dates et chiffres de création d’emplois ne seront publiés qu’après vérification et attribution à une source.'},
-                    {type: 'quote', text: 'Un reportage complet donne la parole aux porteurs de projet, aux bénéficiaires et aux acteurs concernés.'},
-                    {type: 'h2', text: 'Les prochaines étapes'},
-                    {type: 'p', text: 'Les informations pratiques, les résultats obtenus et les perspectives seront complétés après entretien. Les éventuels liens vers des documents ou organismes utiles seront ajoutés à la version validée de l’article.'}
-                ],
-                related: ['vie-publique', 'actualite-internationale']
-            },
-            'vie-publique': {
-                category: 'Politique',
-                title: 'Vie publique : les dossiers à suivre cette semaine',
-                excerpt: 'Les principaux rendez-vous et sujets qui animent le débat public.',
-                image: '../backend/storage/app/public/uploads/article_1793720097_5156.jpg',
-                alt: 'Image d’illustration d’un article de politique',
-                caption: 'Image d’illustration. Identifier les personnes et le lieu avant publication.',
-                credit: 'Crédit photo à renseigner par la rédaction',
-                author: 'La rédaction',
-                role: 'Service politique',
-                date: '4 novembre 2026 à 08:20',
-                updated: 'Mis à jour le 4 novembre 2026 à 08:40',
-                isoDate: '2026-11-04T08:20:00',
-                readTime: '3 min de lecture',
-                views: '1 036 lectures',
-                source: 'Ordres du jour et déclarations officielles à référencer par la rédaction.',
-                tags: ['Politique', 'Vie publique', 'Côte d’Ivoire'],
-                body: [
-                    {type: 'p', text: 'Plusieurs sujets d’actualité peuvent retenir l’attention cette semaine. Cette fiche de démonstration montre comment présenter le contexte, les dates et les acteurs d’un article politique sans remplacer la vérification journalistique.'},
-                    {type: 'h2', text: 'Les rendez-vous à l’agenda'},
-                    {type: 'p', text: 'Pour chaque événement, l’article définitif indiquera la date, le lieu, l’organisme concerné et les documents permettant de suivre les échanges. Les annonces seront distinguées des décisions officiellement adoptées.'},
-                    {type: 'quote', text: 'Un traitement factuel précise qui s’exprime, dans quel contexte et sur la base de quels éléments.'},
-                    {type: 'h2', text: 'Contexte et suites attendues'},
-                    {type: 'p', text: 'Les déclarations des différentes parties et les prochaines étapes seront ajoutées à mesure qu’elles seront confirmées. La rédaction indiquera clairement ce qui est établi et ce qui reste en attente.'}
-                ],
-                related: ['dossier-avenir', 'initiatives-citoyennes']
-            },
-            'initiatives-citoyennes': {
-                category: 'Société',
-                title: 'Au plus près des réalités et des initiatives citoyennes',
-                excerpt: 'Rencontres et reportages au cœur des quartiers et des villages.',
-                image: '../backend/storage/app/public/uploads/article_1793720098_8395.jpg',
-                alt: 'Image d’illustration d’un reportage société',
-                caption: 'Image d’illustration. Vérifier le lieu et recueillir l’autorisation des personnes reconnaissables.',
-                credit: 'Crédit photo à renseigner par la rédaction',
-                author: 'La rédaction',
-                role: 'Service société',
-                date: '3 novembre 2026 à 16:30',
-                updated: 'Mis à jour le 3 novembre 2026 à 17:00',
-                isoDate: '2026-11-03T16:30:00',
-                readTime: '4 min de lecture',
-                views: '592 lectures',
-                source: 'Personnes interrogées et informations de terrain à identifier dans la version finale.',
-                tags: ['Société', 'Reportage', 'Initiatives citoyennes'],
-                body: [
-                    {type: 'p', text: 'Dans les quartiers comme dans les villages, des habitants s’organisent pour répondre à des besoins locaux. Ce modèle d’article est prévu pour accueillir des observations de terrain, des témoignages recueillis avec accord et le contexte nécessaire à leur compréhension.'},
-                    {type: 'h2', text: 'Des réponses construites sur place'},
-                    {type: 'p', text: 'La rédaction décrira les actions observées, leur calendrier et les personnes impliquées. Les effets annoncés seront attribués à ceux qui les rapportent et, lorsque c’est possible, mis en regard de données indépendantes.'},
-                    {type: 'quote', text: 'Un reportage donne la parole aux personnes concernées sans confondre témoignage individuel et fait général.'},
-                    {type: 'h2', text: 'Donner le contexte'},
-                    {type: 'p', text: 'Les informations de localisation, les éventuelles difficultés et les réponses des autorités ou organismes concernés complèteront l’article après vérification.'}
-                ],
-                related: ['dossier-avenir', 'scene-culturelle']
-            },
-            'scene-culturelle': {
-                category: 'Culture',
-                title: 'Scène culturelle : les rendez-vous et découvertes du moment',
-                excerpt: 'Musique, création, patrimoine : la sélection culturelle du Patriote.',
-                image: '../backend/storage/app/public/uploads/article_1793720100_1109.jpg',
-                alt: 'Image d’illustration d’un article culturel',
-                caption: 'Illustration. Ajouter le nom de l’événement ou de l’œuvre représentée.',
-                credit: 'Crédit photo à renseigner par la rédaction',
-                author: 'La rédaction',
-                role: 'Service culture',
-                date: '3 novembre 2026 à 14:15',
-                updated: 'Mis à jour le 3 novembre 2026 à 14:45',
-                isoDate: '2026-11-03T14:15:00',
-                readTime: '3 min de lecture',
-                views: '476 lectures',
-                source: 'Programme, organisateurs et artistes à citer dans l’article publié.',
-                tags: ['Culture', 'Arts', 'Agenda'],
-                body: [
-                    {type: 'p', text: 'La vie culturelle s’exprime à travers des événements, des œuvres et des rencontres. Cette page d’exemple illustre l’espace éditorial prévu pour présenter une actualité culturelle et fournir des informations pratiques aux lecteurs.'},
-                    {type: 'h2', text: 'Les rendez-vous à découvrir'},
-                    {type: 'p', text: 'Pour chaque proposition, la version publiée précisera le nom de l’événement, les artistes ou intervenants, le lieu, les dates, les horaires et les modalités d’accès vérifiés auprès des organisateurs.'},
-                    {type: 'quote', text: 'La culture se raconte aussi par les voix de celles et ceux qui créent, transmettent et font vivre les œuvres.'},
-                    {type: 'h2', text: 'Une scène en mouvement'},
-                    {type: 'p', text: 'Critiques, entretiens et annonces seront clairement identifiés. Les informations de billetterie et les crédits des images seront confirmés avant publication.'}
-                ],
-                related: ['sport-ivoirien', 'initiatives-citoyennes']
-            },
-            'sport-ivoirien': {
-                category: 'Sport',
-                title: 'Sport ivoirien : les performances à retenir cette semaine',
-                excerpt: 'Résultats, portraits et actualités des disciplines suivies par la rédaction.',
-                image: '../backend/storage/app/public/uploads/article_1793720102_9614.JPG',
-                alt: 'Image d’illustration d’un article de sport',
-                caption: 'Illustration. Vérifier la discipline, la rencontre et les personnes représentées.',
-                credit: 'Crédit photo à renseigner par la rédaction',
-                author: 'La rédaction',
-                role: 'Service sport',
-                date: '3 novembre 2026 à 11:10',
-                updated: 'Mis à jour le 3 novembre 2026 à 11:30',
-                isoDate: '2026-11-03T11:10:00',
-                readTime: '3 min de lecture',
-                views: '713 lectures',
-                source: 'Résultats et déclarations à confirmer auprès des organisateurs ou fédérations.',
-                tags: ['Sport', 'Résultats', 'Côte d’Ivoire'],
-                body: [
-                    {type: 'p', text: 'Résultats, parcours et rendez-vous sportifs nourrissent l’actualité de la semaine. Les informations de cette page de démonstration devront être remplacées par des résultats confirmés et des propos attribués.'},
-                    {type: 'h2', text: 'Les faits marquants'},
-                    {type: 'p', text: 'La rédaction indiquera la compétition, la date, le lieu, les équipes ou athlètes concernés et le résultat vérifié. Les règles de la discipline et les enjeux de la rencontre seront expliqués aux lecteurs.'},
-                    {type: 'quote', text: 'Un compte rendu sportif distingue le résultat officiel, les réactions et l’analyse.'},
-                    {type: 'h2', text: 'La suite du calendrier'},
-                    {type: 'p', text: 'Les prochaines rencontres et les horaires seront publiés après confirmation des organisateurs.'}
-                ],
-                related: ['scene-culturelle', 'actualite-internationale']
-            },
-            'actualite-internationale': {
-                category: 'International',
-                title: 'L’actualité du monde et ses répercussions en Afrique',
-                excerpt: 'Les événements internationaux expliqués et mis en perspective.',
-                image: '../backend/storage/app/public/uploads/article_1793720104_4199.jpg',
-                alt: 'Image d’illustration d’un article international',
-                caption: 'Illustration. Décrire le lieu et l’événement réellement représentés.',
-                credit: 'Crédit photo à renseigner par la rédaction',
-                author: 'La rédaction',
-                role: 'Service international',
-                date: '3 novembre 2026 à 09:40',
-                updated: 'Mis à jour le 3 novembre 2026 à 10:00',
-                isoDate: '2026-11-03T09:40:00',
-                readTime: '5 min de lecture',
-                views: '905 lectures',
-                source: 'Sources primaires et agences à identifier et recouper dans la version finale.',
-                tags: ['International', 'Afrique', 'Décryptage'],
-                body: [
-                    {type: 'p', text: 'Un événement international mérite d’être expliqué et replacé dans son contexte. Ce modèle de publication réserve une place aux faits établis, à leur chronologie et aux conséquences qui peuvent être documentées pour les lecteurs africains.'},
-                    {type: 'h2', text: 'Comprendre les faits'},
-                    {type: 'p', text: 'La version définitive précisera où et quand les événements se sont produits, qui en sont les principaux acteurs et quelles sources indépendantes permettent de confirmer les informations.'},
-                    {type: 'quote', text: 'Les faits confirmés, les déclarations et les analyses doivent rester clairement distingués.'},
-                    {type: 'h2', text: 'Les conséquences pour la région'},
-                    {type: 'p', text: 'Toute conséquence évoquée pour l’Afrique ou la Côte d’Ivoire sera explicitée et appuyée par des éléments vérifiables, des spécialistes identifiés ou des documents de référence.'}
-                ],
-                related: ['entreprendre-autrement', 'vie-publique']
-            }
-        };
-
-        function escapeHtml(value) {
-            return String(value).replace(/[&<>"']/g, (character) => ({
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#39;'
-            })[character]);
-        }
-
-        function renderArticle(slug) {
-            const article = articles[slug];
-            if (!article) {
-                homeView.hidden = false;
-                articleView.hidden = true;
-                document.title = "Le Patriote — Maquette du site d'actualité";
-                return;
-            }
-
-            const paragraphs = article.body.map((block) => {
-                const text = escapeHtml(block.text);
-                if (block.type === 'h2') return `<h2>${text}</h2>`;
-                if (block.type === 'quote') return `<blockquote>${text}</blockquote>`;
-                return `<p>${text}</p>`;
-            }).join('');
-            const related = article.related.map((relatedSlug) => {
-                const item = articles[relatedSlug];
-                return `<article class="related-item"><a href="#article/${encodeURIComponent(relatedSlug)}">${escapeHtml(item.title)}</a><div class="meta">${escapeHtml(item.category)} · ${escapeHtml(item.readTime)}</div></article>`;
-            }).join('');
-
-            articleView.innerHTML = `
-                <a class="back-link" href="#actualites">← Retour aux actualités</a>
-                <header class="article-header">
-                    <a class="tag" href="#actualites">${escapeHtml(article.category)}</a>
-                    <h1>${escapeHtml(article.title)}</h1>
-                    <p class="article-deck">${escapeHtml(article.excerpt)}</p>
-                    <div class="article-byline">
-                        <div class="author-avatar" aria-hidden="true">${escapeHtml(article.author.slice(0, 1))}</div>
-                        <div class="author-details"><strong>${escapeHtml(article.author)}</strong><span>${escapeHtml(article.role)}</span></div>
-                        <div class="article-date"><time datetime="${escapeHtml(article.isoDate)}">${escapeHtml(article.date)}</time><br>${escapeHtml(article.updated)}</div>
-                    </div>
-                    <div class="meta" style="margin-top:12px">${escapeHtml(article.readTime)} · ${escapeHtml(article.views)}</div>
-                </header>
-                <figure class="article-cover">
-                    <img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.alt)}">
-                    <figcaption>${escapeHtml(article.caption)} · ${escapeHtml(article.credit)}</figcaption>
-                </figure>
-                <div class="article-columns">
-                    <div>
-                        <div class="article-body">${paragraphs}</div>
-                        <div class="article-context"><strong>Sources et vérification</strong><br>${escapeHtml(article.source)}</div>
-                        <div class="article-tags" aria-label="Mots-clés">${article.tags.map((tag) => `<span class="article-tag">#${escapeHtml(tag)}</span>`).join('')}</div>
-                    </div>
-                    <aside class="article-tools" aria-label="Partager cet article">
-                        <h2>Partager l’article</h2>
-                        <div class="share-actions">
-                            <a class="share-link" data-network="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
-                            <a class="share-link" data-network="facebook" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
-                            <button type="button" id="copy-article-link">Copier le lien</button>
-                        </div>
-                        <p class="share-status" id="share-status" role="status"></p>
-                    </aside>
-                </div>
-                <section class="related-section" aria-labelledby="related-title">
-                    <div class="section-title"><h2 id="related-title">À lire aussi</h2></div>
-                    <div class="related-list">${related}</div>
-                </section>
-                <section class="comments-placeholder" aria-label="Commentaires">
-                    <strong>Commentaires</strong><br>Les commentaires pourront être activés après validation des règles de modération par la rédaction.
-                </section>`;
-
-            const pageUrl = encodeURIComponent(window.location.href);
-            const articleTitle = encodeURIComponent(article.title);
-            articleView.querySelector('[data-network="whatsapp"]').href = `https://wa.me/?text=${articleTitle}%20${pageUrl}`;
-            articleView.querySelector('[data-network="facebook"]').href = `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
-            homeView.hidden = true;
-            articleView.hidden = false;
-            document.title = `${article.title} — Le Patriote`;
-        }
-
-        function syncPageWithHash() {
-            const match = window.location.hash.match(/^#article\/([^/]+)$/);
-            if (match) {
-                renderArticle(decodeURIComponent(match[1]));
-            } else {
-                homeView.hidden = false;
-                articleView.hidden = true;
-                document.title = "Le Patriote — Maquette du site d'actualité";
-            }
-            window.scrollTo({top: 0, behavior: 'instant'});
-        }
-
-        function updateCards() {
-            const query = (searchInput?.value || '').trim().toLocaleLowerCase('fr');
-            let visible = 0;
-            cards.forEach((card) => {
-                const matchesCategory = activeFilter === 'all' || card.dataset.category === activeFilter;
-                const matchesSearch = !query || card.textContent.toLocaleLowerCase('fr').includes(query);
-                card.hidden = !(matchesCategory && matchesSearch);
-                if (!card.hidden) visible += 1;
-            });
-            noResult.style.display = visible ? 'none' : 'block';
-        }
-
-        filterLinks.forEach((link) => {
-            link.addEventListener('click', (event) => {
-                event.preventDefault();
-                activeFilter = link.dataset.filter || 'all';
-                document.querySelectorAll('.rubric').forEach((rubric) => {
-                    rubric.classList.toggle('selected', rubric.dataset.filter === activeFilter);
-                });
-                updateCards();
-                if (link.closest('.nav')) {
-                    document.getElementById('primary-nav').classList.remove('open');
-                    document.getElementById('menu-toggle').setAttribute('aria-expanded', 'false');
-                }
-                document.getElementById('actualites').scrollIntoView({ behavior: 'smooth' });
-            });
-        });
-
-        document.getElementById('search-form').addEventListener('submit', (event) => {
-            event.preventDefault();
-            updateCards();
-            document.getElementById('actualites').scrollIntoView({ behavior: 'smooth' });
-        });
-        searchInput.addEventListener('input', updateCards);
-        document.getElementById('menu-toggle').addEventListener('click', (event) => {
-            const nav = document.getElementById('primary-nav');
-            const open = nav.classList.toggle('open');
-            event.currentTarget.setAttribute('aria-expanded', String(open));
-        });
-        document.getElementById('newsletter-form').addEventListener('submit', (event) => {
-            event.preventDefault();
-            document.getElementById('newsletter-message').style.display = 'block';
-            event.currentTarget.reset();
-        });
-        articleView.addEventListener('click', async (event) => {
-            if (event.target.id !== 'copy-article-link') return;
-            const status = document.getElementById('share-status');
-            try {
-                await navigator.clipboard.writeText(window.location.href);
-                status.textContent = 'Lien copié.';
-            } catch {
-                status.textContent = 'Copie indisponible dans cet aperçu. Vous pouvez copier l’adresse depuis la barre du navigateur.';
-            }
-        });
-        window.addEventListener('hashchange', syncPageWithHash);
-        document.getElementById('year').textContent = new Date().getFullYear();
-        document.getElementById('today').textContent = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
-        syncPageWithHash();
-    </script>
+<main class="w">
+<div>
+<section class="sec rev"><h2>Économie <a href="#">Tout voir</a></h2>
+<div class="grid">
+<a class="card" href="#"><div class="img"><div style="background:linear-gradient(160deg,#c9a46a,#5b4a32)"></div></div><span class="k">Commerce</span><h3>Les exportations progressent au troisième trimestre</h3><p>Résumé court de l’article en deux lignes maximum.</p><div class="meta">Il y a 2 h</div></a>
+<a class="card" href="#"><div class="img"><div style="background:linear-gradient(160deg,#6c7a89,#2b3138)"></div></div><span class="k">Finance</span><h3>Microcrédit : de nouveaux programmes pour les PME</h3><p>Résumé court de l’article en deux lignes maximum.</p><div class="meta">Il y a 5 h</div></a>
+<a class="card" href="#"><div class="img"><div style="background:linear-gradient(160deg,#0a7a3f,#10311f)"></div></div><span class="k">Agriculture</span><h3>Campagne agricole : les premiers résultats</h3><p>Résumé court de l’article en deux lignes maximum.</p><div class="meta">Hier</div></a>
+</div></section>
+<section class="sec rev"><h2>Pronostics du week-end <a href="#">Tous les pronostics</a></h2>
+<div class="pg">
+<div class="pm"><div class="pt"><span>Togo</span><small>Sam. 21 nov.<br>17 h 00</small><span>Bénin</span></div><div class="pb"><i class="a" style="--w:45%"></i><i class="d" style="--w:28%"></i><i class="b" style="--w:27%"></i></div><div class="pl"><span>45 %</span><span>Nul 28 %</span><span>27 %</span></div><div class="pf">Forme <i></i><i></i><i class="n"></i><i></i><i class="l"></i></div><button class="btn out">Voir l’analyse</button></div>
+<div class="pm"><div class="pt"><span>Ghana</span><small>Sam. 21 nov.<br>19 h 30</small><span>Nigeria</span></div><div class="pb"><i class="a" style="--w:38%"></i><i class="d" style="--w:30%"></i><i class="b" style="--w:32%"></i></div><div class="pl"><span>38 %</span><span>Nul 30 %</span><span>32 %</span></div><div class="pf">Forme <i></i><i class="n"></i><i></i><i class="l"></i><i></i></div><button class="btn out">Voir l’analyse</button></div>
+<div class="pm"><div class="pt"><span>Sénégal</span><small>Dim. 22 nov.<br>16 h 00</small><span>Côte d’Ivoire</span></div><div class="pb"><i class="a" style="--w:41%"></i><i class="d" style="--w:29%"></i><i class="b" style="--w:30%"></i></div><div class="pl"><span>41 %</span><span>Nul 29 %</span><span>30 %</span></div><div class="pf">Forme <i></i><i></i><i></i><i class="n"></i><i class="l"></i></div><button class="btn out">Voir l’analyse</button></div>
+</div>
+<div class="rel"><div class="donut"><span><div>68 %<small>réussite</small></div></span></div><div><div class="hb"><div><span>Football</span><span>72 %</span></div><span class="tr"><i style="--w:72%"></i></span></div><div class="hb"><div><span>Basketball</span><span>64 %</span></div><span class="tr"><i style="--w:64%"></i></span></div><div class="hb"><div><span>Athlétisme</span><span>58 %</span></div><span class="tr"><i style="--w:58%"></i></span></div></div></div>
+</section>
+<section class="sec rev" id="offres"><h2>Offres et opportunités <a href="#">Toutes les offres</a></h2>
+<div class="chips"><button class="chip on" data-f="all">Toutes</button><button class="chip" data-f="emploi">Emploi</button><button class="chip" data-f="bourse">Bourses</button><button class="chip" data-f="appel">Appels d’offres</button></div>
+<div class="ol">
+<article class="of" data-t="emploi"><div class="oh"><span class="ty">Emploi</span><span class="nw">Nouveau</span></div><h3>Responsable commercial</h3><p class="org">Entreprise partenaire · Lomé</p><div class="dl"><span>CDI</span><span>Avant le 30 nov. 2026</span></div><button class="btn out">Postuler</button></article>
+<article class="of" data-t="emploi"><div class="oh"><span class="ty">Emploi</span></div><h3>Comptable confirmé(e)</h3><p class="org">Cabinet d’audit · Lomé</p><div class="dl"><span>CDD 12 mois</span><span>Avant le 5 déc. 2026</span></div><button class="btn out">Postuler</button></article>
+<article class="of" data-t="bourse"><div class="oh"><span class="ty b">Bourse</span><span class="nw">Nouveau</span></div><h3>Bourse d’études de master à l’étranger</h3><p class="org">Programme international</p><div class="dl"><span>Master</span><span>Avant le 15 janv. 2027</span></div><button class="btn out">Voir les conditions</button></article>
+<article class="of" data-t="appel"><div class="oh"><span class="ty a">Appel d’offres</span></div><h3>Fourniture de matériel informatique</h3><p class="org">Institution publique · Togo</p><div class="dl"><span>Marché public</span><span>Avant le 12 déc. 2026</span></div><button class="btn out">Consulter le dossier</button></article>
+<article class="of" data-t="emploi"><div class="oh"><span class="ty">Emploi</span></div><h3>Journaliste reporter</h3><p class="org">Média partenaire · Kara</p><div class="dl"><span>CDI</span><span>Avant le 10 déc. 2026</span></div><button class="btn out">Postuler</button></article>
+<article class="of" data-t="bourse"><div class="oh"><span class="ty b">Bourse</span></div><h3>Aide aux jeunes entrepreneurs</h3><p class="org">Fondation partenaire</p><div class="dl"><span>Financement</span><span>Avant le 20 déc. 2026</span></div><button class="btn out">Voir les conditions</button></article>
+</div>
+<div class="cta"><div><b>Vous recrutez ou vous lancez un appel d’offres ?</b><p>Publiez votre annonce et touchez nos lecteurs.</p></div><button class="btn">Publier une offre</button></div>
+</section>
+<section class="sec rev"><h2>Dernières actualités <a href="#">Tout voir</a></h2>
+<a class="row" href="#"><div class="img"><div style="background:linear-gradient(135deg,#3b5b7a,#16202b)"></div></div><div><span class="k" style="color:var(--red);font-weight:700;font-size:12px;text-transform:uppercase">Santé</span><h3>Campagne de vaccination : les centres ouverts cette semaine</h3><div class="meta">Il y a 1 jour · Rédaction</div></div></a>
+<a class="row" href="#"><div class="img"><div style="background:linear-gradient(135deg,#8a6d3b,#2f2412)"></div></div><div><span class="k" style="color:var(--red);font-weight:700;font-size:12px;text-transform:uppercase">Culture</span><h3>Festival de musique : le programme complet est publié</h3><div class="meta">Il y a 1 jour · Rédaction</div></div></a>
+<a class="row" href="#"><div class="img"><div style="background:linear-gradient(135deg,#0a7a3f,#06301a)"></div></div><div><span class="k" style="color:var(--red);font-weight:700;font-size:12px;text-transform:uppercase">Sport</span><h3>Football : le groupe national dévoile sa liste</h3><div class="meta">Il y a 2 jours · Rédaction</div></div></a>
+</section></div>
+<aside>
+<div class="box rev"><h4>Les plus lus</h4><div class="tabs"><button class="on">Populaires</button><button>Récents</button><span class="ind"></span></div>
+<div class="pane on"><a href="#"><b>1</b><span>Ce que change la nouvelle loi de finances</span></a><a href="#"><b>2</b><span>Transport : les nouveaux horaires à Lomé</span></a><a href="#"><b>3</b><span>Entrepreneuriat : 5 conseils pour démarrer</span></a></div>
+<div class="pane"><a href="#"><b>•</b><span>Dernier article publié ce matin</span></a><a href="#"><b>•</b><span>Un autre article récent de la rédaction</span></a></div></div>
+<div class="box rev"><h4>Newsletter</h4><div class="nl"><p>Recevez l’essentiel de l’actualité chaque matin.</p><input type="email" placeholder="Votre adresse e-mail" aria-label="E-mail"><button class="btn">S’abonner</button></div></div>
+<div class="pub rev">Espace publicitaire<br>300×250</div>
+</aside>
+</main>
+<footer><div class="w cols"><div><span class="flogo"><img src="data:image/webp;base64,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" alt="Le Patriote" onerror="this.parentNode.classList.add('nologo')"><span class="wm logo">Le <b>Patriote</b><i>.</i></span></span>L’essentiel de l’info, du Togo au monde.<br>Média d’information indépendant, basé à Lomé.</div><div><h5>Rubriques</h5><a href="#">Politique</a><a href="#">Économie</a><a href="#">Sport</a></div><div><h5>Le journal</h5><a href="#">À propos</a><a href="#">Contact</a><a href="#">Publicité</a></div><div><h5>Suivez-nous</h5><a href="#">Facebook</a><a href="#">WhatsApp</a><a href="#">YouTube</a></div></div><div class="c">Pronostics donnés à titre indicatif, sans garantie de résultat. Données d’exemple.<br>© 2026 Le Patriote. Tous droits réservés.</div></footer>
+<button id="up" aria-label="Retour en haut">↑</button>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const t=$$('.tabs button'),p=$$('.pane');
+t.forEach((b,i)=>b.onclick=()=>{t.forEach(x=>x.classList.remove('on'));p.forEach(x=>x.classList.remove('on'));b.classList.add('on');p[i].classList.add('on');$('.ind').style.transform='translateX('+i*100+'%)'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rev').forEach((e,i)=>{e.style.transitionDelay=(i%3)*.08+'s';io.observe(e)});
+addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+'%';$('#up').classList.toggle('s',h.scrollTop>300)});
+$('#up').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$$('.chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');const f=c.dataset.f;$$('.of').forEach(o=>{const s=f==='all'||o.dataset.t===f;o.hidden=!s;if(s){o.style.animation='none';o.offsetWidth;o.style.animation=''}})});
+const eye='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',heart='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+const V=[2340,1860,975,4120,1630,2890],L=[128,94,41,212,77,160];
+$$('.card,.row>div:last-child').forEach((el,i)=>{const d=document.createElement('div');d.className='st';d.innerHTML=`<span class="vw">${eye} ${V[i].toLocaleString('fr-FR')} vues</span><button type="button" class="lk" aria-pressed="false" aria-label="J’aime">${heart}<b>${L[i]}</b></button>`;el.appendChild(d);const b=$('.lk',d),n=$('b',b);let on=false,c=L[i];b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();on=!on;c+=on?1:-1;n.textContent=c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})});
+$$('.btn').forEach(b=>b.addEventListener('click',e=>{const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rp';s.style.left=e.clientX-r.left-15+'px';s.style.top=e.clientY-r.top-15+'px';b.appendChild(s);setTimeout(()=>s.remove(),600)}));
+</script>
 </body>
 </html>

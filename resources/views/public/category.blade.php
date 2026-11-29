@@ -1,10 +1,31 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ str_replace("_", "-", app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ $category->description ?: 'Toute l’actualité ' . $category->name . ' du Patriote.' }}">
-    <title>{{ $category->name }} - Le Patriote</title>
+    @php
+        $seoTitle = $category->name.' — '.config('site.name');
+        $seoDescription = $category->description ?: 'Toute l’actualité '.$category->name.' sur '.config('site.name').'.';
+        $seoJsonLd = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'CollectionPage',
+                    'name' => $seoTitle,
+                    'description' => $seoDescription,
+                    'url' => url()->current(),
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Accueil', 'item' => route('home')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => $category->name, 'item' => url()->current()],
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    @include('public.partials.seo')
     <style>
         @include('public.partials.chrome-styles')
         :root {
@@ -41,42 +62,28 @@
         body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
         a { color: inherit; }
         .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
-        .topbar { background: var(--navy-deep); color: #dfe4df; font-size: 12px; }
-        .topbar-inner { min-height: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-        .topbar a, .topbar button { color: white; text-decoration: none; }
-        .topbar form { display: inline; }
-        .topbar button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
-        .masthead { background: var(--white); }
-        .masthead-inner { min-height: 94px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-        .brand img { display: block; width: auto; max-width: 240px; height: 72px; object-fit: contain; }
-        .brand-text { color: var(--navy); font: 700 34px var(--serif); text-decoration: none; }
-        .masthead-note { color: var(--muted); font: italic 15px var(--serif); }
-        .category-nav { position: sticky; top: 0; z-index: 4; background: linear-gradient(180deg, #1d2b24, var(--navy)); box-shadow: 0 6px 20px #0f2a1c26; }
-        .category-nav-inner { min-height: 47px; display: flex; align-items: center; gap: 25px; overflow-x: auto; scrollbar-width: thin; }
-        .category-nav a { flex: 0 0 auto; color: #f0ece1; font-family: var(--serif); font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
-        .category-nav a:hover, .category-nav a.active { color: #3cb878; }
         main { padding: 28px 0 52px; }
         .back-link { display: inline-block; margin-bottom: 20px; color: var(--navy); font-size: 12px; font-weight: 700; text-decoration: none; }
         .back-link:hover { color: var(--red); }
-        .category-heading { margin-bottom: 30px; padding: 26px 30px; border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; background: #ffffff; box-shadow: 0 2px 10px #153e350c; }
+        .category-heading { margin-bottom: 30px; padding: 26px 30px; border-left: 4px solid var(--green); border-radius: 20px; background: rgba(255,255,255,.74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: var(--sh, 0 10px 30px rgba(16,32,24,.07)); }
         .category-heading p { margin: 0 0 8px; color: var(--red); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
         .category-heading h1 { margin: 0; color: var(--navy); font: 700 clamp(32px, 5vw, 46px) var(--serif); letter-spacing: -.01em; }
         .category-heading .description { max-width: 760px; margin: 10px 0 0; color: #6b756f; font-size: 14px; line-height: 1.6; }
         .article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-        .article-card { overflow: hidden; background: #ffffff; border-radius: 20px; box-shadow: 0 1px 2px #16201a10, 0 2px 8px #16201a08; transition: box-shadow .25s, transform .25s; }
-        .article-card:hover { box-shadow: 0 10px 30px #16201a1c; transform: translateY(-3px); }
-        .article-image { display: block; height: 195px; overflow: hidden; background: linear-gradient(135deg, #e4e8e5, #b9c1bc); }
+        .article-card { overflow: hidden; border: 1px solid rgba(16,32,24,.07); border-radius: 20px; padding: 12px; background: rgba(255,255,255,.74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: var(--sh, 0 10px 30px rgba(16,32,24,.07)); transition: transform .3s var(--ease), box-shadow .3s, border-color .3s; }
+        .article-card:hover { border-color: rgba(10,122,63,.35); box-shadow: 0 18px 40px rgba(10,122,63,.16); transform: translateY(-4px); }
+        .article-image { display: block; aspect-ratio: 16/10; overflow: hidden; border-radius: 14px; margin-bottom: 12px; background: linear-gradient(135deg, #e4e8e5, #b9c1bc); }
         .article-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
         .article-card:hover .article-image img { transform: scale(1.035); }
         .article-video-label { display: grid; width: 100%; height: 100%; place-items: center; background: linear-gradient(145deg, #223129, #0f2a1c); color: #fff; font-size: 15px; font-weight: 700; }
-        .article-content { padding: 16px 18px 19px; }
+        .article-content { padding: 4px 6px 6px; }
         .article-category { color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
         .article-content h2 { margin: 9px 0; color: var(--navy); font: 700 19px/1.3 var(--serif); }
         .article-content h2 a { text-decoration: none; }
         .article-content h2 a:hover { color: var(--red); }
         .excerpt { margin: 0 0 13px; color: #6b756f; font-size: 13px; line-height: 1.6; }
         .meta { color: var(--muted); font-size: 11px; }
-        .empty-state { padding: 30px; background: white; color: var(--muted); text-align: center; }
+        .empty-state { padding: 30px; border: 1px dashed var(--line); border-radius: 16px; background: var(--alt); color: var(--muted); text-align: center; }
         .pagination { display: flex; justify-content: center; margin-top: 30px; }
         .pagination nav { display: flex; justify-content: center; }
         .pagination nav > div { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -86,19 +93,12 @@
         }
         .pagination a:hover { border-color: var(--green); }
         .pagination span[aria-current] > span { border-color: var(--green); background: var(--green); color: white; }
-        .footer { margin-top: 10px; padding: 25px 0; background: var(--navy-deep); color: #d5ddd8; font-size: 12px; }
-        .footer p { margin: 0; }
         @media (max-width: 800px) { .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 540px) {
             .container { width: calc(100% - 28px); }
-            .masthead-inner { min-height: 78px; }
-            .brand img { max-width: 190px; height: 64px; }
-            .masthead-note { display: none; }
-            .category-nav-inner { min-height: 44px; gap: 20px; }
             main { padding-top: 20px; }
             .category-heading { padding: 19px; }
             .article-grid { grid-template-columns: 1fr; }
-            .article-image { height: 210px; }
         }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -108,8 +108,8 @@
 <body>
         @include('public.partials.header')
 
-    <main class="container">
-        <a href="{{ route('home') }}" class="back-link">← Retour à l’accueil</a>
+    <main class="container" id="contenu">
+        <a href="{{ route('home') }}" class="back-link"><span class="material-icons" aria-hidden="true" style="font-size:16px;vertical-align:-3px;">arrow_back</span> Retour à l’accueil</a>
         <header class="category-heading">
             <p>Rubrique</p>
             <h1>{{ $category->name }}</h1>
@@ -124,11 +124,11 @@
                     <article class="article-card">
                         <a class="article-image" href="{{ route('article.show', $article->slug) }}" aria-label="Lire : {{ $article->title }}">
                             @if($article->featured_image)
-                                <img src="{{ asset('storage/' . $article->featured_image) }}" alt="" loading="lazy">
+                                <img src="{{ asset('storage/' . $article->featured_image) }}" alt="" loading="lazy" decoding="async">
                             @elseif($galleryImage = $article->media->first(fn ($media) => $media->collection_name === 'gallery'))
-                                <img src="{{ $galleryImage->publicUrl() }}" alt="" loading="lazy">
+                                <img src="{{ $galleryImage->publicUrl() }}" alt="" loading="lazy" decoding="async">
                             @elseif($article->media->contains(fn ($media) => $media->collection_name === 'video'))
-                                <span class="article-video-label">▶ Vidéo</span>
+                                <span class="article-video-label"><span class="material-icons" aria-hidden="true" style="font-size:14px;vertical-align:-2px;">play_arrow</span> Vidéo</span>
                             @endif
                         </a>
                         <div class="article-content">

@@ -13,9 +13,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->web(append: HandleInertiaRequests::class);
+        $middleware->trustProxies(at: '*');
+        $middleware->web(append: [
+            \App\Http\Middleware\SetLocale::class,
+            HandleInertiaRequests::class,
+        ]);
         $middleware->alias([
             'editor' => EnsureEditor::class,
+            'two-factor' => \App\Http\Middleware\RequireTwoFactor::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

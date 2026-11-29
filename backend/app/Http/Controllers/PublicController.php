@@ -2,16 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\TransactionalMail;
 use App\Models\Advertisement;
 use App\Models\Article;
 use App\Models\ArticleLike;
 use App\Models\BreakingNews;
 use App\Models\Category;
+use App\Models\ContactMessage;
 use App\Models\Country;
+use App\Models\FooterLink;
 use App\Models\JobOffer;
 use App\Models\Media;
+use App\Models\Pronostic;
 use App\Models\Setting;
+use App\Support\ModerationNotifier;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 
@@ -22,15 +28,25 @@ class PublicController extends Controller
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
             'country' => ['nullable', 'integer', 'exists:countries,id'],
+            'category' => ['nullable', 'integer', 'exists:categories,id'],
         ]);
         $search = trim($filters['q'] ?? '');
         $countryId = $filters['country'] ?? null;
+        $categoryId = $filters['category'] ?? null;
         $searchArticles = fn () => $this->publishedArticles()
             ->when($countryId, fn ($query) => $query->where('country_id', $countryId))
-            ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search) {
-                $query->where('title', 'like', "%{$search}%")
-                    ->orWhere('excerpt', 'like', "%{$search}%");
-            }));
+            ->when($categoryId, fn ($query) => $query->where('category_id', $categoryId))
+            ->when($search !== '', function ($query) use ($search) {
+                if (\Illuminate\Support\Facades\DB::connection()->getDriverName() === 'mysql') {
+                    $query->whereRaw('MATCH(title, excerpt, content) AGAINST (? IN NATURAL LANGUAGE MODE)', [$search]);
+                } else {
+                    $query->where(function ($query) use ($search) {
+                        $query->where('title', 'like', "%{$search}%")
+                            ->orWhere('excerpt', 'like', "%{$search}%")
+                            ->orWhere('content', 'like', "%{$search}%");
+                    });
+                }
+            });
 
         $heroArticles = $searchArticles()
             ->with(['category', 'author', 'country', 'media'])
@@ -86,6 +102,34 @@ class PublicController extends Controller
             );
         }
 
+        $sectionCategoryIds = $this->publishedArticles()
+            ->whereNotNull('category_id')
+            ->distinct()
+            ->pluck('category_id');
+
+        $categorySections = Category::active()
+            ->whereIn('id', $sectionCategoryIds)
+            ->orderBy('order')
+            ->orderBy('name')
+            ->take(2)
+            ->get()
+            ->map(function (Category $sectionCategory) {
+                $articles = $this->publishedArticles()
+                    ->with(['category', 'media'])
+                    ->where('category_id', $sectionCategory->id)
+                    ->latest()
+                    ->take(3)
+                    ->get();
+
+                return [
+                    'name' => $sectionCategory->name,
+                    'url' => route('category.show', $sectionCategory->slug),
+                    'articles' => $articles,
+                ];
+            })
+            ->filter(fn (array $section) => $section['articles']->isNotEmpty())
+            ->values();
+
         $breakingItems = BreakingNews::query()
             ->where('is_active', true)
             ->orderBy('sort_order')
@@ -94,6 +138,8 @@ class PublicController extends Controller
             ->get(['id', 'text', 'url']);
 
         $categories = Category::active()
+            ->whereNull('parent_id')
+            ->with(['children' => fn ($query) => $query->where('is_active', true)->orderBy('order')->orderBy('name')])
             ->orderBy('order')
             ->orderBy('name')
             ->get();
@@ -109,7 +155,12 @@ class PublicController extends Controller
                 'placement' => $advertisement->placement,
             ]);
         $articleIds = $heroArticles->modelKeys();
-        $articleIds = array_merge($articleIds, $relatedArticles->pluck('id')->all(), $latestArticles->pluck('id')->all());
+        $articleIds = array_merge(
+            $articleIds,
+            $relatedArticles->pluck('id')->all(),
+            $latestArticles->pluck('id')->all(),
+            $categorySections->flatMap(fn (array $section) => $section['articles']->modelKeys())->all()
+        );
         $visitorToken = ArticleLike::visitorToken();
         $likedArticleIds = ArticleLike::query()
             ->where('visitor_token', $visitorToken)
@@ -118,24 +169,110 @@ class PublicController extends Controller
             ->map(fn ($id) => (int) $id)
             ->all();
 
+        $jobOffers = JobOffer::active()
+            ->orderByRaw('deadline IS NULL')
+            ->orderBy('deadline')
+            ->latest()
+            ->take(6)
+            ->get()
+            ->map(fn (JobOffer $offer) => [
+                'id' => $offer->id,
+                'title' => $offer->title,
+                'type' => $offer->job_type,
+                'typeLabel' => $offer->typeLabel(),
+                'group' => in_array($offer->job_type, ['bourse', 'appel'], true) ? $offer->job_type : 'emploi',
+                'company' => $offer->company,
+                'location' => $offer->location,
+                'contract' => $offer->contract_type,
+                'deadline' => $offer->deadline?->format('d/m/Y'),
+                'isNew' => $offer->created_at->gte(now()->subDays(7)),
+                'url' => route('jobs.show', $offer->slug),
+            ]);
+
+        $pronostics = Pronostic::upcoming()
+            ->orderBy('match_at')
+            ->take(3)
+            ->get()
+            ->map(fn (Pronostic $pronostic) => [
+                'id' => $pronostic->id,
+                'homeTeam' => $pronostic->home_team,
+                'awayTeam' => $pronostic->away_team,
+                'sport' => $pronostic->sport,
+                'matchAt' => $pronostic->match_at->toIso8601String(),
+                'homePct' => (int) $pronostic->home_pct,
+                'drawPct' => (int) $pronostic->draw_pct,
+                'awayPct' => (int) $pronostic->away_pct,
+                'homeForm' => $pronostic->formDots($pronostic->home_form),
+                'awayForm' => $pronostic->formDots($pronostic->away_form),
+                'analysisUrl' => $pronostic->analysis_url,
+            ]);
+
+        $decidedPronostics = Pronostic::decided()->get(['sport', 'is_correct']);
+        $pronosticStats = null;
+        if ($decidedPronostics->isNotEmpty()) {
+            $won = $decidedPronostics->filter->is_correct->count();
+            $pronosticStats = [
+                'overall' => (int) round($won / $decidedPronostics->count() * 100),
+                'sports' => $decidedPronostics
+                    ->groupBy('sport')
+                    ->map(fn ($group, $sport) => [
+                        'name' => $sport,
+                        'rate' => (int) round($group->filter->is_correct->count() / $group->count() * 100),
+                    ])
+                    ->sortByDesc('rate')
+                    ->take(3)
+                    ->values(),
+            ];
+        }
+
         return Inertia::render('Welcome', [
             'heroArticles' => $heroArticles->map(fn (Article $article) => $this->articleForFrontend($article, $likedArticleIds)),
             'relatedArticles' => $relatedArticles->map(fn (Article $article) => $this->articleForFrontend($article, $likedArticleIds)),
             'latestArticles' => $latestArticles->map(fn (Article $article) => $this->articleForFrontend($article, $likedArticleIds)),
+            'categorySections' => $categorySections->map(fn (array $section) => [
+                'name' => $section['name'],
+                'url' => $section['url'],
+                'articles' => $section['articles']->map(fn (Article $article) => $this->articleForFrontend($article, $likedArticleIds)),
+            ]),
+            'jobOffers' => $jobOffers,
+            'pronostics' => $pronostics,
+            'pronosticStats' => $pronosticStats,
             'breakingItems' => $breakingItems,
             'breakingLabel' => Setting::get('breaking_news_label', 'LE FIL INFO'),
+            'footerLinks' => FooterLink::active()->ordered()->get(['label', 'url', 'icon', 'opens_new_tab']),
+            'socialLinks' => collect([
+                'social_facebook', 'social_x', 'social_youtube', 'social_instagram',
+                'social_tiktok', 'social_whatsapp', 'social_linkedin',
+            ])->map(fn ($key) => \App\Models\Setting::get($key))->filter()->values(),
             'categories' => $categories->map(fn (Category $category) => [
                 'id' => $category->id,
                 'name' => $category->name,
                 'url' => route('category.show', $category->slug),
+                'children' => $category->children->map(fn (Category $child) => [
+                    'id' => $child->id,
+                    'name' => $child->name,
+                    'url' => route('category.show', $child->slug),
+                ])->values(),
             ]),
             'countries' => $countries->map(fn (Country $country) => [
                 'id' => $country->id,
                 'name' => $country->name,
             ]),
             'selectedCountry' => $countryId ? (int) $countryId : null,
+            'selectedCategory' => $categoryId ? (int) $categoryId : null,
             'advertisements' => $advertisements,
             'search' => $search,
+            'analytics' => array_filter([
+                'ga_id' => \App\Models\Setting::get('analytics_ga_id') ?: config('analytics.ga_id'),
+                'matomo_url' => \App\Models\Setting::get('analytics_matomo_url') ?: config('analytics.matomo_url'),
+                'matomo_id' => \App\Models\Setting::get('analytics_matomo_id') ?: config('analytics.matomo_id'),
+            ]),
+            'seo' => [
+                'name' => config('site.name'),
+                'description' => config('site.description'),
+                'image' => asset(config('site.image')),
+                'url' => route('home'),
+            ],
             'csrfToken' => csrf_token(),
             'homeUrl' => route('home'),
             'newsletterUrl' => route('newsletter.subscribe'),
@@ -151,7 +288,7 @@ class PublicController extends Controller
         ]);
     }
 
-    public function show($slug)
+    public function show(Request $request, $slug)
     {
         $article = $this->publishedArticles()
             ->where('slug', $slug)
@@ -160,9 +297,12 @@ class PublicController extends Controller
                 'author',
                 'tags',
                 'media',
-                'comments' => fn ($query) => $query->approved()->latest(),
+                'comments' => fn ($query) => $query->approved()->whereNull('parent_id')->latest()
+                    ->with(['replies' => fn ($reply) => $reply->approved()->oldest()->with('user:id,name,role')]),
             ])
             ->firstOrFail();
+
+        $this->countUniqueView($request, 'article', $article->id, fn () => $article->increment('views_count'));
 
         $relatedArticles = $this->publishedArticles()
             ->with(['category', 'media'])
@@ -231,12 +371,156 @@ class PublicController extends Controller
         ]);
     }
 
-    public function jobShow($slug)
+    public function feed()
     {
-        $offer = JobOffer::where('slug', $slug)->firstOrFail();
-        abort_unless($offer->is_active, 404);
+        $articles = $this->publishedArticles()
+            ->with('category')
+            ->latest('published_at')
+            ->take(30)
+            ->get();
 
-        $offer->increment('views_count');
+        $items = $articles->map(function (Article $article) {
+            $url = route('article.show', $article->slug);
+            $description = \Illuminate\Support\Str::limit(strip_tags($article->excerpt ?: $article->content), 300);
+
+            return '<item>'
+                .'<title><![CDATA['.$article->title.']]></title>'
+                .'<link>'.$url.'</link>'
+                .'<guid isPermaLink="true">'.$url.'</guid>'
+                .'<pubDate>'.$article->published_at->toRfc2822String().'</pubDate>'
+                .($article->category ? '<category><![CDATA['.$article->category->name.']]></category>' : '')
+                .'<description><![CDATA['.$description.']]></description>'
+                .'</item>';
+        })->implode('');
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>'
+            .'<rss version="2.0"><channel>'
+            .'<title><![CDATA['.config('site.name').']]></title>'
+            .'<link>'.route('home').'</link>'
+            .'<description><![CDATA['.config('site.description').']]></description>'
+            .'<language>fr</language>'
+            .$items
+            .'</channel></rss>';
+
+        return response($xml, 200, ['Content-Type' => 'application/rss+xml; charset=UTF-8']);
+    }
+
+    public function sitemap()
+    {
+        $entries = collect([
+            ['loc' => route('home'), 'lastmod' => null],
+            ['loc' => route('jobs.index'), 'lastmod' => null],
+        ])
+            ->merge(Category::active()->get(['slug', 'updated_at'])->map(fn ($c) => [
+                'loc' => route('category.show', $c->slug),
+                'lastmod' => $c->updated_at?->toDateString(),
+            ]))
+            ->merge($this->publishedArticles()->get(['slug', 'updated_at'])->map(fn ($a) => [
+                'loc' => route('article.show', $a->slug),
+                'lastmod' => $a->updated_at?->toDateString(),
+            ]))
+            ->merge(JobOffer::active()->get(['slug', 'updated_at'])->map(fn ($o) => [
+                'loc' => route('jobs.show', $o->slug),
+                'lastmod' => $o->updated_at?->toDateString(),
+            ]));
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>'
+            .'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            .$entries->unique('loc')->map(fn ($e) => '<url><loc>'.e($e['loc']).'</loc>'
+                .($e['lastmod'] ? '<lastmod>'.$e['lastmod'].'</lastmod>' : '').'</url>')->implode('')
+            .'</urlset>';
+
+        return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+    }
+
+    public function legal(string $page)
+    {
+        abort_unless(in_array($page, ['mentions-legales', 'confidentialite', 'cgu'], true), 404);
+
+        return view('public.legal', [
+            'page' => $page,
+            'legalInfo' => [
+                'publisher' => Setting::get('legal_publisher'),
+                'director' => Setting::get('legal_director'),
+                'address' => Setting::get('legal_address'),
+                'host' => Setting::get('legal_host'),
+                'email' => Setting::get('legal_email'),
+            ],
+        ]);
+    }
+
+    public function contact()
+    {
+        return view('public.contact');
+    }
+
+    public function contactStore(Request $request)
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:160'],
+            'subject' => ['required', 'string', 'max:160'],
+            'message' => ['required', 'string', 'max:5000'],
+        ]);
+
+        $message = ContactMessage::create($data);
+
+        ModerationNotifier::alert('message', $data['name'].' — '.$data['subject'], $data['message']);
+
+        return back()->with('success', 'Votre message a bien été envoyé à la rédaction. Nous vous répondrons rapidement.');
+    }
+
+    public function jobSubmitForm()
+    {
+        return view('public.job-submit', [
+            'types' => JobOffer::TYPES,
+        ]);
+    }
+
+    public function jobSubmit(Request $request)
+    {
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:200'],
+            'company' => ['required', 'string', 'max:160'],
+            'location' => ['nullable', 'string', 'max:120'],
+            'job_type' => ['required', 'in:'.implode(',', array_keys(JobOffer::TYPES))],
+            'contract_type' => ['nullable', 'string', 'max:60'],
+            'description' => ['required', 'string', 'max:20000'],
+            'contact_email' => ['required', 'email', 'max:160'],
+            'contact_url' => ['nullable', 'url', 'max:2048'],
+            'deadline' => ['nullable', 'date', 'after_or_equal:today'],
+        ]);
+
+        $offer = JobOffer::create($data + [
+            'status' => 'pending',
+            'is_active' => true,
+        ]);
+
+        ModerationNotifier::alert('offer', $offer->title.' — '.$offer->company, $offer->description);
+
+        try {
+            Mail::to($offer->contact_email)->send(new TransactionalMail(
+                heading: 'Nous avons bien reçu votre offre',
+                lines: [
+                    'Bonjour,',
+                    'Votre offre « '.$offer->title.' » ('.$offer->company.') a été transmise à la rédaction de '.config('site.name').' pour vérification.',
+                    'Elle sera publiée sur la page Emplois & Stages après validation. Vous serez informé si des précisions sont nécessaires.',
+                ],
+                actionUrl: route('jobs.index'),
+                actionText: 'Voir les offres',
+            ));
+        } catch (\Throwable) {
+            // La soumission reste valide même si l'e-mail ne part pas.
+        }
+
+        return redirect()->route('jobs.index')->with('success', 'Votre offre a bien été envoyée. Elle sera publiée après validation par la rédaction.');
+    }
+
+    public function jobShow(Request $request, $slug)
+    {
+        $offer = JobOffer::active()->where('slug', $slug)->firstOrFail();
+
+        $this->countUniqueView($request, 'job', $offer->id, fn () => $offer->increment('views_count'));
 
         $categories = Category::active()
             ->orderBy('order')
@@ -251,6 +535,26 @@ class PublicController extends Controller
             ->get();
 
         return view('public.job', compact('offer', 'categories', 'relatedOffers'));
+    }
+
+    private function countUniqueView(Request $request, string $type, int $id, callable $increment): void
+    {
+        if (preg_match('/bot|crawl|spider|slurp|facebookexternal|whatsapp|telegram|preview|monitor/i', (string) $request->userAgent())) {
+            return;
+        }
+
+        $user = $request->user();
+        if ($user && $user->isAuthor()) {
+            return;
+        }
+
+        $key = "viewed_{$type}_{$id}";
+        if ($request->session()->get($key)) {
+            return;
+        }
+
+        $request->session()->put($key, true);
+        $increment();
     }
 
     private function publishedArticles()

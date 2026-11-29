@@ -12,6 +12,13 @@ class JobOffer extends Model
         'stage' => 'Stage',
         'alternance' => 'Alternance',
         'benevolat' => 'Bénévolat',
+        'bourse' => 'Bourse',
+        'appel' => 'Appel d’offres',
+    ];
+
+    public const STATUSES = [
+        'pending' => 'En attente',
+        'published' => 'Publiée',
     ];
 
     protected $fillable = [
@@ -20,11 +27,13 @@ class JobOffer extends Model
         'company',
         'location',
         'job_type',
+        'contract_type',
         'description',
         'contact_email',
         'contact_url',
         'deadline',
         'is_active',
+        'status',
         'views_count',
     ];
 
@@ -45,6 +54,7 @@ class JobOffer extends Model
     public function scopeActive($query)
     {
         return $query->where('is_active', true)
+            ->where('status', 'published')
             ->where(fn ($q) => $q->whereNull('deadline')->orWhere('deadline', '>=', now()->toDateString()));
     }
 

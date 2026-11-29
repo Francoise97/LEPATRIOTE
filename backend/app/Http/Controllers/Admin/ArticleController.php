@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\Country;
@@ -16,13 +17,20 @@ use Illuminate\Validation\ValidationException;
 
 class ArticleController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $articles = Article::with(['category', 'author', 'country'])
+            ->when($request->filled('q'), fn ($query) => $query->where('title', 'like', '%'.$request->string('q')->limit(100).'%'))
+            ->when($request->filled('status') && in_array($request->status, ['draft', 'published', 'scheduled'], true), fn ($query) => $query->where('status', $request->status))
             ->latest()
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
-        return view('admin.articles.index', compact('articles'));
+        return view('admin.articles.index', [
+            'articles' => $articles,
+            'q' => $request->string('q')->toString(),
+            'statusFilter' => $request->string('status')->toString(),
+        ]);
     }
 
     public function create()
@@ -40,7 +48,7 @@ class ArticleController extends Controller
 
         $imagePath = null;
         if ($request->hasFile('featured_image')) {
-            $imagePath = $request->file('featured_image')->store('uploads', 'public');
+            $imagePath = $this->storeOptimizedImage($request->file('featured_image'));
         }
 
         $article = Article::create([
@@ -56,7 +64,11 @@ class ArticleController extends Controller
             'is_featured' => $validated['is_featured'] ?? false,
             'is_breaking' => $validated['is_breaking'] ?? false,
             'status' => $validated['status'],
-            'published_at' => $validated['status'] === 'published' ? now() : null,
+            'published_at' => match ($validated['status']) {
+                'published' => now(),
+                'scheduled' => $validated['scheduled_for'] ?? now()->addHour(),
+                default => null,
+            },
         ]);
 
         if (isset($validated['tags'])) {
@@ -64,6 +76,7 @@ class ArticleController extends Controller
         }
 
         $this->storeAttachments($article, $validated);
+        ActivityLog::record('article.create', 'Article créé : '.$article->title);
 
         return redirect()->route('admin.articles.index')->with('success', 'Article créé avec succès');
     }
@@ -109,7 +122,7 @@ class ArticleController extends Controller
             if ($imagePath) {
                 Storage::disk('public')->delete($imagePath);
             }
-            $imagePath = $request->file('featured_image')->store('uploads', 'public');
+            $imagePath = $this->storeOptimizedImage($request->file('featured_image'));
         }
 
         $article->update([
@@ -124,7 +137,11 @@ class ArticleController extends Controller
             'is_featured' => $validated['is_featured'] ?? false,
             'is_breaking' => $validated['is_breaking'] ?? false,
             'status' => $validated['status'],
-            'published_at' => $validated['status'] === 'published' && ! $article->published_at ? now() : $article->published_at,
+            'published_at' => match ($validated['status']) {
+                'published' => $article->published_at ?? now(),
+                'scheduled' => $validated['scheduled_for'] ?? $article->published_at ?? now()->addHour(),
+                default => null,
+            },
         ]);
 
         if (isset($validated['tags'])) {
@@ -132,8 +149,35 @@ class ArticleController extends Controller
         }
 
         $this->storeAttachments($article, $validated);
+        ActivityLog::record('article.update', 'Article modifié : '.$article->title);
 
         return redirect()->route('admin.articles.index')->with('success', 'Article mis à jour avec succès');
+    }
+
+    public function duplicate(Article $article)
+    {
+        $copy = $article->replicate();
+        $copy->title = $article->title.' (copie)';
+        $copy->slug = \Str::slug($copy->title).'-'.\Str::lower(\Str::random(6));
+        $copy->status = 'draft';
+        $copy->published_at = null;
+        $copy->is_featured = false;
+        $copy->is_breaking = false;
+        $copy->views_count = 0;
+        $copy->likes_count = 0;
+        $copy->save();
+
+        $copy->tags()->sync($article->tags->pluck('id'));
+
+        foreach ($article->media as $media) {
+            $mediaCopy = $media->replicate();
+            $mediaCopy->article_id = $copy->id;
+            $mediaCopy->save();
+        }
+
+        ActivityLog::record('article.duplicate', 'Article dupliqué : '.$article->title);
+
+        return redirect()->route('admin.articles.edit', $copy)->with('success', 'Article dupliqué en brouillon.');
     }
 
     public function destroy(Article $article)
@@ -148,6 +192,7 @@ class ArticleController extends Controller
         }
         $article->media()->delete();
         $article->delete();
+        ActivityLog::record('article.delete', 'Article supprimé : '.$article->title);
 
         return redirect()->route('admin.articles.index')->with('success', 'Article supprimé avec succès');
     }
@@ -172,7 +217,8 @@ class ArticleController extends Controller
             'documents.*' => ['file', 'mimes:pdf', 'max:10240'],
             'is_featured' => ['boolean'],
             'is_breaking' => ['boolean'],
-            'status' => ['required', 'in:draft,published'],
+            'status' => ['required', 'in:draft,published,scheduled'],
+            'scheduled_for' => ['nullable', 'date'],
             'tags' => ['sometimes', 'array'],
             'tags.*' => ['exists:tags,id'],
         ]);
@@ -239,6 +285,7 @@ class ArticleController extends Controller
     private function storeUploadedMedia(Article $article, UploadedFile $file, string $collection): void
     {
         $path = $file->store('uploads/'.$collection, 'public');
+        $this->compressStoredImage($path);
 
         $article->media()->create([
             'file_name' => $file->getClientOriginalName(),
@@ -247,5 +294,27 @@ class ArticleController extends Controller
             'file_size' => $file->getSize() ?: 0,
             'collection_name' => $collection,
         ]);
+    }
+
+    private function storeOptimizedImage(UploadedFile $file): string
+    {
+        $path = $file->store('uploads', 'public');
+        $this->compressStoredImage($path);
+
+        return $path;
+    }
+
+    private function compressStoredImage(string $path): void
+    {
+        $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+        if (! in_array($ext, ['jpg', 'jpeg', 'png'])) {
+            return;
+        }
+
+        $disk = Storage::disk('public');
+        $optimized = \App\Support\ImageOptimizer::compress($disk->get($path), $ext === 'png' ? 'png' : 'jpg');
+        if ($optimized !== null) {
+            $disk->put($path, $optimized);
+        }
     }
 }

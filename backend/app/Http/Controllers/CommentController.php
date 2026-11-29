@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Comment;
 use App\Models\Article;
+use App\Support\ModerationNotifier;
 use Illuminate\Http\Request;
 
 class CommentController extends Controller
@@ -25,6 +26,8 @@ class CommentController extends Controller
             'content' => $validated['content'],
             'status' => 'pending',
         ]);
+
+        ModerationNotifier::alert('comment', $validated['author_name'].' sur « '.$article->title.' »', $validated['content']);
 
         return redirect()->back()->with('success', 'Votre commentaire a été soumis et sera modéré.');
     }

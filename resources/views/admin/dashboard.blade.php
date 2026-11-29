@@ -95,6 +95,20 @@
             <p>Voici le point sur les contenus de votre espace éditorial.</p>
         </section>
 
+        @php $moderationTotal = $stats['pending_comments'] + $stats['pending_offers'] + $stats['unread_messages']; @endphp
+        @if($moderationTotal > 0)
+        <a href="{{ route('admin.moderation.index') }}" style="display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 1px solid #f0d9a8; border-radius: 12px; background: #fdf6e3; color: #6b5200; text-decoration: none;">
+            <span class="material-icons" aria-hidden="true" style="font-size:22px;color:#b45309;">warning</span>
+            <span style="font-size: 13px; font-weight: 650;">
+                {{ $moderationTotal }} élément{{ $moderationTotal > 1 ? 's' : '' }} en attente de modération
+                — {{ $stats['pending_comments'] }} commentaire{{ $stats['pending_comments'] > 1 ? 's' : '' }},
+                {{ $stats['pending_offers'] }} offre{{ $stats['pending_offers'] > 1 ? 's' : '' }},
+                {{ $stats['unread_messages'] }} message{{ $stats['unread_messages'] > 1 ? 's' : '' }} non lu{{ $stats['unread_messages'] > 1 ? 's' : '' }}.
+                Ouvrir la modération →
+            </span>
+        </a>
+        @endif
+
         <section class="stats-grid" aria-label="Statistiques éditoriales">
             <article class="stat-card">
                 <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h7M9 11h7"/></svg></span>
@@ -168,6 +182,45 @@
                     </a>
                 </div>
             </aside>
+        </section>
+
+        <section class="dashboard-columns">
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>Articles les plus lus</h2>
+                </div>
+                <div class="article-list">
+                    @forelse($topArticles as $i => $article)
+                        <a class="article-row" href="{{ route('admin.articles.edit', $article) }}">
+                            <div>
+                                <div class="article-title">{{ $i + 1 }}. {{ $article->title }}</div>
+                            </div>
+                            <span style="font-size:13px;font-weight:700;color:#0a7a3f;white-space:nowrap;">{{ number_format($article->views_count) }} vues</span>
+                        </a>
+                    @empty
+                        <p class="empty-list">Aucune statistique pour le moment.</p>
+                    @endforelse
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>Activité récente</h2>
+                </div>
+                <div class="article-list">
+                    @forelse($activities as $activity)
+                        <div class="article-row" style="cursor:default;">
+                            <div>
+                                <div class="article-title" style="font-size:13px;font-weight:600;">{{ $activity->description }}</div>
+                                <div class="article-meta">{{ $activity->user?->name ?? 'Système' }}</div>
+                            </div>
+                            <time class="article-date" datetime="{{ $activity->created_at->toIso8601String() }}">{{ $activity->created_at->format('d/m H:i') }}</time>
+                        </div>
+                    @empty
+                        <p class="empty-list">Aucune activité enregistrée.</p>
+                    @endforelse
+                </div>
+            </div>
         </section>
     </div>
 @endsection

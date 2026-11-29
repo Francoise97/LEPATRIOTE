@@ -2,7 +2,23 @@
 
 @section('content')
 <h1>Articles</h1>
-<a href="/admin/articles/create" style="display: inline-block; background: #223129; color: white; padding: 12px 24px; text-decoration: none; margin-bottom: 24px; border-radius: 6px;">Créer un article</a>
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:20px;">
+    <a href="/admin/articles/create" style="display: inline-block; background: #223129; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px;">Créer un article</a>
+    <form method="GET" action="/admin/articles" style="display:flex;gap:8px;flex:1;min-width:260px;">
+        <input type="search" name="q" value="{{ $q }}" placeholder="Rechercher par titre…  ( / )" style="flex:1;padding:10px 12px;border:1px solid #d4d0c8;border-radius:6px;">
+        <select name="status" style="padding:10px;border:1px solid #d4d0c8;border-radius:6px;">
+            <option value="">Tous les statuts</option>
+            <option value="draft" @selected($statusFilter === 'draft')>Brouillon</option>
+            <option value="published" @selected($statusFilter === 'published')>Publié</option>
+            <option value="scheduled" @selected($statusFilter === 'scheduled')>Programmé</option>
+        </select>
+        <button type="submit" style="padding:10px 18px;background:#223129;color:#fff;border:0;border-radius:6px;cursor:pointer;">Filtrer</button>
+    </form>
+</div>
+
+@if($q || $statusFilter)
+    <p style="color:#6b756f;font-size:13px;margin-top:-12px;">{{ $articles->total() }} résultat(s){{ $q ? ' pour « '.$q.' »' : '' }} — <a href="/admin/articles">réinitialiser</a></p>
+@endif
 
 <table style="width: 100%; border-collapse: collapse; background: white;">
     <thead>
@@ -10,9 +26,9 @@
             <th style="padding: 12px; text-align: left;">Image</th>
             <th style="padding: 12px; text-align: left;">Titre</th>
             <th style="padding: 12px; text-align: left;">Catégorie</th>
-            <th style="padding: 12px; text-align: left;">Pays</th>
-            <th style="padding: 12px; text-align: left;">Source</th>
+            <th style="padding: 12px; text-align: left;">Auteur</th>
             <th style="padding: 12px; text-align: left;">Statut</th>
+            <th style="padding: 12px; text-align: left;">Vues</th>
             <th style="padding: 12px; text-align: left;">Actions</th>
         </tr>
     </thead>
@@ -26,26 +42,38 @@
                 <span style="color: #7d948a;">-</span>
                 @endif
             </td>
-            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $article->title }}</td>
+            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5; font-weight:600;">{{ $article->title }}</td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $article->category->name ?? '-' }}</td>
-            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $article->country?->name ?? '-' }}</td>
+            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $article->author?->name ?? '—' }}</td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">
-                @if($article->source_url)
-                    <a href="{{ $article->source_url }}" target="_blank" rel="noopener noreferrer" style="color:#223129;">Voir</a>
-                @else
-                    -
+                @php
+                    $statusMeta = [
+                        'published' => ['Publié', '#e8f4ec', '#1d6b3a'],
+                        'draft' => ['Brouillon', '#f1f2f0', '#6b756f'],
+                        'scheduled' => ['Programmé', '#fdf0d5', '#8a5a00'],
+                    ][$article->status] ?? [$article->status, '#f1f2f0', '#6b756f'];
+                @endphp
+                <span style="background:{{ $statusMeta[1] }};color:{{ $statusMeta[2] }};padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;">{{ $statusMeta[0] }}</span>
+                @if($article->status === 'scheduled' && $article->published_at)
+                    <br><small style="color:#8a5a00;">{{ $article->published_at->format('d/m/Y H:i') }}</small>
                 @endif
             </td>
-            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $article->status }}</td>
-            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">
-                <a href="/admin/articles/{{ $article->id }}/edit" style="color: #223129;">Modifier</a>
+            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ number_format($article->views_count) }}</td>
+            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5; white-space:nowrap;">
+                <a href="/admin/articles/{{ $article->id }}/edit" style="color: #223129; margin-right: 14px;">Modifier</a>
+                <form method="POST" action="/admin/articles/{{ $article->id }}/duplicate" style="display:inline;">
+                    @csrf
+                    <button type="submit" style="background:none;border:0;color:#0a7a3f;cursor:pointer;font-size:13px;padding:0;">Dupliquer</button>
+                </form>
             </td>
         </tr>
         @empty
         <tr>
-            <td colspan="7" style="padding: 24px; text-align: center;">Aucun article pour le moment</td>
+            <td colspan="7" style="padding: 24px; text-align: center;">Aucun article{{ $q ? ' pour cette recherche' : ' pour le moment' }}</td>
         </tr>
         @endforelse
     </tbody>
 </table>
+
+<div style="margin-top: 16px;">{{ $articles->links() }}</div>
 @endsection

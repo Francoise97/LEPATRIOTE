@@ -15,9 +15,7 @@ class RssImportTest extends TestCase
     public function test_rss_feeds_are_scheduled_hourly(): void
     {
         $this->artisan('schedule:list')
-            ->expectsOutputToContain('0 * * * *  php artisan rss:import https://www.togofirst.com/feed')
-            ->expectsOutputToContain('0 * * * *  php artisan rss:import https://www.republicoftogo.com/feed')
-            ->expectsOutputToContain('0 * * * *  php artisan rss:import https://www.lemonde.fr/rss/une.xml')
+            ->expectsOutputToContain('rss-import-all-sources')
             ->assertExitCode(0);
     }
 

@@ -1,0 +1,110 @@
+@extends('admin.layout')
+
+@section('title', 'Intégrations & API')
+
+@section('content')
+<div style="max-width:760px;">
+    <h1 style="margin:0 0 8px;color:#16201a;">Intégrations &amp; services externes</h1>
+    <p style="margin:0 0 24px;color:#6b756f;">
+        Toutes les clés et adresses de services tiers se configurent ici — plus besoin de toucher aux fichiers <code>.env</code>.
+    </p>
+
+    @if(session('success'))
+        <div style="padding:12px 16px;margin-bottom:16px;background:#e8f4ec;color:#1d6b3a;border-radius:8px;">{{ session('success') }}</div>
+    @endif
+    @if($errors->any())
+        <div role="alert" style="padding:12px 16px;margin-bottom:16px;background:#fdecee;color:#a21826;border-radius:8px;">
+            @foreach($errors->all() as $error)<div>{{ $error }}</div>@endforeach
+        </div>
+    @endif
+
+    <form method="POST" action="{{ route('admin.integrations.update') }}" style="display:grid;gap:22px;">
+        @csrf
+        @method('PUT')
+
+        <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:22px;background:#fff;display:grid;gap:14px;">
+            <legend style="padding:0 8px;font-weight:700;color:#16201a;">Analytics &amp; mesure d’audience</legend>
+            <p style="margin:0;font-size:13px;color:#6b756f;">Laissez vide pour désactiver. Un seul outil peut être actif à la fois (Google Analytics prioritaire).</p>
+
+            <div>
+                <label for="analytics_ga_id" style="display:block;margin-bottom:7px;font-weight:600;">Google Analytics 4 — ID de mesure</label>
+                <input id="analytics_ga_id" name="analytics_ga_id" value="{{ old('analytics_ga_id', $settings['analytics_ga_id']) }}" placeholder="G-XXXXXXXXXX" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                <small style="display:block;margin-top:6px;color:#6b756f;">analytics.google.com → Admin → Flux de données → ID de mesure.</small>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+                <div>
+                    <label for="analytics_matomo_url" style="display:block;margin-bottom:7px;font-weight:600;">Matomo — URL</label>
+                    <input id="analytics_matomo_url" name="analytics_matomo_url" type="url" value="{{ old('analytics_matomo_url', $settings['analytics_matomo_url']) }}" placeholder="https://stats.mondomaine.com" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                </div>
+                <div>
+                    <label for="analytics_matomo_id" style="display:block;margin-bottom:7px;font-weight:600;">Matomo — ID site</label>
+                    <input id="analytics_matomo_id" name="analytics_matomo_id" value="{{ old('analytics_matomo_id', $settings['analytics_matomo_id']) }}" placeholder="1" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:22px;background:#fff;display:grid;gap:14px;">
+            <legend style="padding:0 8px;font-weight:700;color:#16201a;">Intelligence artificielle</legend>
+            <p style="margin:0;font-size:13px;color:#6b756f;">
+                Pour la génération automatique de newsletters et de résumés. La clé est stockée chiffrée en base et n'est jamais affichée.
+            </p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+                <div>
+                    <label for="ai_provider" style="display:block;margin-bottom:7px;font-weight:600;">Fournisseur</label>
+                    <select id="ai_provider" name="ai_provider" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                        <option value="" @selected(old('ai_provider', $settings['ai_provider']) === '')>— Non configuré —</option>
+                        <option value="openai" @selected(old('ai_provider', $settings['ai_provider']) === 'openai')>OpenAI (GPT)</option>
+                        <option value="mistral" @selected(old('ai_provider', $settings['ai_provider']) === 'mistral')>Mistral AI</option>
+                        <option value="anthropic" @selected(old('ai_provider', $settings['ai_provider']) === 'anthropic')>Anthropic (Claude)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="ai_model" style="display:block;margin-bottom:7px;font-weight:600;">Modèle</label>
+                    <input id="ai_model" name="ai_model" value="{{ old('ai_model', $settings['ai_model']) }}" placeholder="ex. mistral-small-latest, gpt-4o-mini" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                </div>
+            </div>
+            <div>
+                <label for="ai_api_key" style="display:block;margin-bottom:7px;font-weight:600;">Clé API</label>
+                <input id="ai_api_key" name="ai_api_key" type="password" value="" autocomplete="off"
+                       placeholder="{{ $settings['ai_api_key_set'] ? '•••••••• (enregistrée — laisser vide pour ne pas changer)' : 'sk-… ou clé Mistral' }}"
+                       style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                @if($settings['ai_api_key_set'])
+                    <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:#6b756f;">
+                        <input type="checkbox" name="ai_api_key_clear" value="1"> Supprimer la clé enregistrée
+                    </label>
+                @endif
+            </div>
+        </fieldset>
+
+        <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:22px;background:#fff;display:grid;gap:14px;">
+            <legend style="padding:0 8px;font-weight:700;color:#16201a;">Réseaux sociaux</legend>
+            <p style="margin:0;font-size:13px;color:#6b756f;">
+                Ces URLs alimentent les balises <code>sameAs</code> du site (SEO) et peuvent être affichées via
+                <a href="{{ route('admin.footer-links.index') }}">Liens du footer</a>.
+            </p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                @foreach($socialNetworks as $key => $label)
+                    <div>
+                        <label for="{{ $key }}" style="display:block;margin-bottom:7px;font-weight:600;">{{ $label }}</label>
+                        <input id="{{ $key }}" name="{{ $key }}" type="url" value="{{ old($key, $settings[$key]) }}" placeholder="https://…" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                    </div>
+                @endforeach
+            </div>
+        </fieldset>
+
+        <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:22px;background:#fff;display:grid;gap:10px;">
+            <legend style="padding:0 8px;font-weight:700;color:#16201a;">Autres services</legend>
+            <p style="margin:0;font-size:13px;color:#6b756f;">
+                <strong>Brevo</strong> (e-mails, clé SMTP + clé API) →
+                <a href="{{ route('admin.emails.edit') }}">page E-mails (SMTP)</a>.
+                <strong>Liens du footer</strong> → <a href="{{ route('admin.footer-links.index') }}">page dédiée</a>.
+            </p>
+        </fieldset>
+
+        <div>
+            <button type="submit" style="background:#16201a;color:#fff;border:0;padding:12px 26px;border-radius:6px;font-weight:700;cursor:pointer;">Enregistrer</button>
+        </div>
+    </form>
+</div>
+@endsection

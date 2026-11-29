@@ -49,6 +49,31 @@
                 <input id="accent_color" type="color" name="accent_color" value="{{ old('accent_color', $settings['accent_color']) }}" style="width:100%;height:44px;padding:4px;border:1px solid #d5ddd8;">
             </div>
         </div>
+        <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:20px;display:grid;gap:16px;">
+            <legend style="padding:0 8px;font-weight:700;color:#16201a;">Informations légales (page Mentions légales)</legend>
+            <div>
+                <label for="legal_publisher" style="display:block;margin-bottom:7px;font-weight:600;">Éditeur / personne morale</label>
+                <input id="legal_publisher" name="legal_publisher" maxlength="255" value="{{ old('legal_publisher', $settings['legal_publisher']) }}" placeholder="Ex : Le Patriote SARL, Ouaga — Togo" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+            </div>
+            <div>
+                <label for="legal_director" style="display:block;margin-bottom:7px;font-weight:600;">Directeur de la publication</label>
+                <input id="legal_director" name="legal_director" maxlength="255" value="{{ old('legal_director', $settings['legal_director']) }}" placeholder="Nom et qualité (ex : M. X, Rédacteur en chef)" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+            </div>
+            <div>
+                <label for="legal_address" style="display:block;margin-bottom:7px;font-weight:600;">Adresse postale</label>
+                <input id="legal_address" name="legal_address" maxlength="500" value="{{ old('legal_address', $settings['legal_address']) }}" placeholder="Quartier, ville, pays" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+                <div>
+                    <label for="legal_host" style="display:block;margin-bottom:7px;font-weight:600;">Hébergeur</label>
+                    <input id="legal_host" name="legal_host" maxlength="255" value="{{ old('legal_host', $settings['legal_host']) }}" placeholder="Ex : OVH, nom + adresse" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                </div>
+                <div>
+                    <label for="legal_email" style="display:block;margin-bottom:7px;font-weight:600;">E-mail de contact légal</label>
+                    <input id="legal_email" name="legal_email" type="email" maxlength="255" value="{{ old('legal_email', $settings['legal_email']) }}" placeholder="contact@domaine.com" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                </div>
+            </div>
+        </fieldset>
         <button type="submit" style="width:fit-content;padding:12px 20px;border:0;border-radius:6px;background:#16201a;color:#fff;font-weight:700;cursor:pointer;">Enregistrer l’apparence</button>
     </form>
 </div>

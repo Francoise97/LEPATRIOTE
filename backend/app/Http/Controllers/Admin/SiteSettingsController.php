@@ -20,6 +20,11 @@ class SiteSettingsController extends Controller
                 'primary_color' => Setting::get('primary_color', '#102b4e'),
                 'accent_color' => Setting::get('accent_color', '#a51d35'),
                 'logo' => Setting::get('logo'),
+                'legal_publisher' => Setting::get('legal_publisher'),
+                'legal_director' => Setting::get('legal_director'),
+                'legal_address' => Setting::get('legal_address'),
+                'legal_host' => Setting::get('legal_host'),
+                'legal_email' => Setting::get('legal_email'),
             ],
         ]);
     }
@@ -34,12 +39,21 @@ class SiteSettingsController extends Controller
             'primary_color' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'accent_color' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'logo' => ['nullable', 'image', 'max:4096'],
+            'legal_publisher' => ['nullable', 'string', 'max:255'],
+            'legal_director' => ['nullable', 'string', 'max:255'],
+            'legal_address' => ['nullable', 'string', 'max:500'],
+            'legal_host' => ['nullable', 'string', 'max:255'],
+            'legal_email' => ['nullable', 'email', 'max:255'],
         ]);
 
         Setting::set('brand_slogan', $validated['brand_slogan']);
         Setting::set('brand_font', $validated['brand_font']);
         Setting::set('primary_color', $validated['primary_color']);
         Setting::set('accent_color', $validated['accent_color']);
+
+        foreach (['legal_publisher', 'legal_director', 'legal_address', 'legal_host', 'legal_email'] as $key) {
+            Setting::set($key, (string) ($validated[$key] ?? ''), 'string', 'legal');
+        }
 
         if ($request->hasFile('logo')) {
             $oldLogo = Setting::get('logo');

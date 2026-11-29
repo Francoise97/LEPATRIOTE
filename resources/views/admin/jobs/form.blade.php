@@ -21,7 +21,7 @@
         @error('company')<p style="color: #c8202f; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
     </div>
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
         <div>
             <label for="job_type" style="display: block; margin-bottom: 6px; font-weight: 600;">Type</label>
             <select id="job_type" name="job_type" required style="width: 100%; padding: 10px; border: 1px solid #d4d0c8; border-radius: 6px;">
@@ -30,6 +30,12 @@
                 @endforeach
             </select>
             @error('job_type')<p style="color: #c8202f; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
+        </div>
+        <div>
+            <label for="contract_type" style="display: block; margin-bottom: 6px; font-weight: 600;">Contrat</label>
+            <input type="text" id="contract_type" name="contract_type" value="{{ old('contract_type', $offer->contract_type) }}" placeholder="CDI, CDD, Stage…"
+                   style="width: 100%; padding: 10px; border: 1px solid #d4d0c8; border-radius: 6px;">
+            @error('contract_type')<p style="color: #c8202f; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
         </div>
         <div>
             <label for="location" style="display: block; margin-bottom: 6px; font-weight: 600;">Lieu</label>
@@ -67,6 +73,17 @@
         <input type="date" id="deadline" name="deadline" value="{{ old('deadline', $offer->deadline?->format('Y-m-d')) }}"
                style="padding: 10px; border: 1px solid #d4d0c8; border-radius: 6px;">
         @error('deadline')<p style="color: #c8202f; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <label for="status" style="display: block; margin-bottom: 6px; font-weight: 600;">Statut de publication</label>
+        <select id="status" name="status" style="width: 100%; padding: 10px; border: 1px solid #d4d0c8; border-radius: 6px;">
+            @foreach($statuses as $value => $label)
+                <option value="{{ $value }}" @selected(old('status', $offer->status ?: 'published') === $value)>{{ $label }}</option>
+            @endforeach
+        </select>
+        @error('status')<p style="color: #c8202f; font-size: 13px; margin-top: 4px;">{{ $message }}</p>@enderror
+        <p style="color: #6b756f; font-size: 13px; margin-top: 4px;">Les offres soumises par les recruteurs arrivent avec le statut « En attente ».</p>
     </div>
 
     <div style="margin-bottom: 20px;">

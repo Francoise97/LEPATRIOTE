@@ -68,6 +68,10 @@ class ImportRssFeed extends Command
             }
         }
 
+        if (! $fallbackCategory && $source?->category_id) {
+            $fallbackCategory = Category::active()->find($source->category_id);
+        }
+
         $author = User::query()
             ->where('is_active', true)
             ->whereIn('role', ['admin', 'editor'])
@@ -250,6 +254,13 @@ class ImportRssFeed extends Command
 
             if (! $extension) {
                 return null;
+            }
+
+            if (in_array($extension, ['jpg', 'png'])) {
+                $optimized = \App\Support\ImageOptimizer::compress($data, $extension);
+                if ($optimized !== null) {
+                    $data = $optimized;
+                }
             }
 
             $filename = 'uploads/rss/'.Str::random(20).'.'.$extension;

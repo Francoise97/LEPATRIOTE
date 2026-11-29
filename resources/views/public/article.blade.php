@@ -1,17 +1,44 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ str_replace("_", "-", app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ $article->meta_description ?: \Illuminate\Support\Str::limit(strip_tags($article->excerpt ?: $article->content), 160) }}">
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="{{ $article->meta_title ?: $article->title }}">
-    <meta property="og:description" content="{{ $article->meta_description ?: \Illuminate\Support\Str::limit(strip_tags($article->excerpt ?: $article->content), 160) }}">
-    @if($article->featured_image)
-        <meta property="og:image" content="{{ asset('storage/' . $article->featured_image) }}">
-    @endif
-    <meta property="og:url" content="{{ url()->current() }}">
-    <title>{{ $article->meta_title ?: $article->title }} - Le Patriote</title>
+    @php
+        $seoTitle = ($article->meta_title ?: $article->title).' — '.config('site.name');
+        $seoDescription = $article->meta_description ?: \Illuminate\Support\Str::limit(strip_tags($article->excerpt ?: $article->content), 160);
+        $seoType = 'article';
+        $seoImage = $article->featured_image ? 'storage/'.$article->featured_image : null;
+        $seoPublished = $article->published_at?->toIso8601String();
+        $seoJsonLd = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'NewsArticle',
+                    'headline' => $article->title,
+                    'description' => $seoDescription,
+                    'image' => $seoImage ? [asset($seoImage)] : [asset(config('site.image'))],
+                    'datePublished' => $article->published_at?->toIso8601String(),
+                    'dateModified' => $article->updated_at?->toIso8601String(),
+                    'author' => ['@type' => 'Person', 'name' => $article->author?->name ?? 'La rédaction'],
+                    'publisher' => [
+                        '@type' => 'Organization',
+                        'name' => config('site.name'),
+                        'logo' => ['@type' => 'ImageObject', 'url' => asset('images/logo.png')],
+                    ],
+                    'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => url()->current()],
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => array_values(array_filter([
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Accueil', 'item' => route('home')],
+                        $article->category ? ['@type' => 'ListItem', 'position' => 2, 'name' => $article->category->name, 'item' => route('category.show', $article->category->slug)] : null,
+                        ['@type' => 'ListItem', 'position' => $article->category ? 3 : 2, 'name' => \Illuminate\Support\Str::limit($article->title, 60), 'item' => url()->current()],
+                    ])),
+                ],
+            ],
+        ];
+    @endphp
+    @include('public.partials.seo')
     <style>
         @include('public.partials.chrome-styles')
         :root {
@@ -48,20 +75,6 @@
         body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
         a { color: inherit; }
         .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-        .topbar { background: var(--navy-deep); color: #dfe4df; font-size: 12px; }
-        .topbar-inner { min-height: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-        .topbar a, .topbar button { color: #fff; text-decoration: none; }
-        .topbar form { display: inline; }
-        .topbar button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
-        .masthead { background: var(--white); }
-        .masthead-inner { min-height: 94px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-        .brand img { display: block; width: auto; max-width: 240px; height: 72px; object-fit: contain; }
-        .brand-text { color: var(--navy); font: 700 34px var(--serif); text-decoration: none; }
-        .masthead-note { color: var(--muted); font: italic 15px var(--serif); }
-        .category-nav { position: sticky; top: 0; z-index: 4; background: linear-gradient(180deg, #1d2b24, var(--navy)); box-shadow: 0 6px 20px #0f2a1c26; }
-        .category-nav ul { min-height: 47px; display: flex; align-items: center; gap: 25px; margin: 0; padding: 0; overflow-x: auto; list-style: none; scrollbar-width: thin; }
-        .category-nav a { color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
-        .category-nav a:hover, .category-nav a.active { color: #3cb878; }
         main { padding: 30px 0 50px; }
         .back-link { display: inline-block; margin-bottom: 22px; color: var(--navy); font-size: 13px; font-weight: 700; text-decoration: none; }
         .back-link:hover { color: var(--red); }
@@ -76,7 +89,7 @@
         .author-details strong, .author-details span { display: block; }
         .author-details strong { color: var(--navy); font-size: 13px; }
         .author-details span, .published-date, .article-stats { margin-top: 5px; color: var(--muted); font-size: 11px; }
-        .featured-image { margin: 0 0 30px; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md, 0 8px 30px #16201a18); }
+        .featured-image { margin: 0 0 30px; background: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: var(--sh, 0 10px 30px rgba(16,32,24,.07)); }
         .featured-image img { display: block; width: 100%; max-height: 570px; object-fit: cover; }
         .featured-image figcaption { padding: 10px 13px; color: var(--muted); font-size: 11px; line-height: 1.5; }
         .article-media { margin: 0 0 28px; }
@@ -85,6 +98,15 @@
         .article-gallery figure { margin: 0; background: var(--white); }
         .article-gallery img { display: block; width: 100%; max-height: 360px; object-fit: cover; }
         .article-gallery figcaption { padding: 9px 11px; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+        .gallery-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+        .gallery-zoom img { transition: transform .3s var(--ease, ease); }
+        .gallery-zoom:hover img, .gallery-zoom:focus-visible img { transform: scale(1.04); }
+        .lightbox { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: rgba(6,14,10,.92); padding: 24px; }
+        .lightbox[hidden] { display: none; }
+        .lightbox img { max-width: min(1100px, 94vw); max-height: 86vh; border-radius: 12px; box-shadow: 0 24px 80px rgba(0,0,0,.5); }
+        .lightbox figcaption { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #cfe3d6; font-size: 13px; }
+        .lightbox-close { position: absolute; top: 14px; right: 18px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+        .lightbox-close:hover { background: rgba(255,255,255,.28); }
         .article-video { width: 100%; max-height: 570px; aspect-ratio: 16 / 9; background: #000; }
         .article-document-list { margin: 0; padding: 0; list-style: none; }
         .article-document-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -97,43 +119,42 @@
         .article-content h3 { font-size: 22px; }
         .article-content img, .article-content video { max-width: 100%; height: auto; }
         .article-content blockquote { margin: 25px 0; padding: 8px 0 8px 18px; border-left: 4px solid var(--red); color: var(--navy); font-size: 21px; font-style: italic; }
-        .share-box { position: sticky; top: 68px; padding: 20px; background: #ffffff; border-top: 3px solid var(--gold); border-radius: 0 10px 10px 0; box-shadow: 0 2px 10px #153e350c; }
+        .share-box { position: sticky; top: 68px; padding: 20px; background: rgba(255,255,255,.74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(16,32,24,.07); border-top: 3px solid var(--green); border-radius: 20px; box-shadow: var(--sh, 0 10px 30px rgba(16,32,24,.07)); }
         .share-box h2 { margin: 0 0 13px; color: var(--navy); font: 700 19px var(--serif); }
         .share-actions { display: grid; gap: 8px; }
         .share-actions a, .share-actions button { padding: 10px; border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 12px; text-align: left; text-decoration: none; cursor: pointer; }
         .share-actions a:hover, .share-actions button:hover { border-color: var(--red); color: var(--red); }
         .share-status { min-height: 16px; margin: 8px 0 0; color: var(--muted); font-size: 11px; }
         .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
-        .article-tag { padding: 7px 10px; background: #e4e8e5; color: var(--navy); font-size: 11px; text-decoration: none; }
+        .article-tag { padding: 7px 12px; background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 700; text-decoration: none; border-radius: 999px; }
         .related-section, .comments-section { margin-top: 38px; }
         .section-heading { margin: 0 0 16px; border-bottom: 1px solid var(--line); }
         .section-heading h2 { display: inline-block; margin: 0; padding: 0 0 10px; border-bottom: 3px solid var(--gold); color: var(--navy); font: 700 24px var(--serif); }
         .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
-        .related-card { padding: 18px; background: #ffffff; border-radius: 20px; box-shadow: 0 2px 10px #153e350c; transition: box-shadow .2s, transform .2s; }
-        .related-card:hover { box-shadow: 0 8px 24px #16201a18; transform: translateY(-2px); }
+        .related-card { padding: 18px; background: rgba(255,255,255,.74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(16,32,24,.07); border-radius: 20px; box-shadow: var(--sh, 0 10px 30px rgba(16,32,24,.07)); transition: box-shadow .2s, transform .2s, border-color .2s; }
+        .related-card:hover { border-color: rgba(10,122,63,.35); box-shadow: 0 18px 40px rgba(10,122,63,.16); transform: translateY(-2px); }
         .related-category { color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
         .related-card h3 { margin: 9px 0; color: var(--navy); font: 700 17px/1.35 var(--serif); }
         .related-card h3 a { text-decoration: none; }
         .related-card h3 a:hover { color: var(--red); }
-        .comments-section { padding: 24px; background: #ffffff; border-radius: 12px; box-shadow: 0 2px 12px #16201a0d; }
-        .comment { margin: 16px 0; padding: 17px 19px; background: #f6f8f6; border-radius: 8px; border-left: 3px solid var(--gold); }
+        .comments-section { padding: 24px; background: rgba(255,255,255,.74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(16,32,24,.07); border-radius: 20px; box-shadow: var(--sh, 0 10px 30px rgba(16,32,24,.07)); }
+        .comment { margin: 16px 0; padding: 17px 19px; background: var(--alt); border-radius: 12px; border-left: 3px solid var(--green); }
         .comment-author { color: var(--navy); font-weight: 700; }
         .comment-date { margin: 4px 0 10px; color: var(--muted); font-size: 11px; }
         .comment-content { line-height: 1.6; overflow-wrap: anywhere; }
+        .comment-reply { margin: 12px 0 0 22px; border-left-color: var(--red); background: rgba(200,32,47,.05); }
+        .comment-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: var(--green); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; vertical-align: 1px; }
         .comments-empty { color: var(--muted); font-size: 13px; }
         .comment-form { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
         .comment-form h3 { margin: 0 0 14px; color: var(--navy); font: 700 19px var(--serif); }
         .comment-form label { display: block; margin: 12px 0 5px; color: var(--ink); font-size: 12px; font-weight: 700; }
-        .comment-form input, .comment-form textarea { width: 100%; padding: 11px; border: 1px solid #ccc8be; border-radius: 0; font: inherit; }
+        .comment-form input, .comment-form textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: var(--bg); color: var(--text); }
+        .comment-form input:focus, .comment-form textarea:focus { outline: 0; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
         .comment-form textarea { resize: vertical; }
-        .comment-form button { margin-top: 12px; padding: 11px 18px; border: 0; background: var(--red); color: #fff; font-weight: 700; cursor: pointer; }
+        .comment-form button { margin-top: 12px; padding: 11px 22px; border: 0; background: linear-gradient(135deg,#d92b3a,#b81a28); color: #fff; font-weight: 700; cursor: pointer; border-radius: 999px; box-shadow: 0 6px 16px rgba(200,32,47,.28); }
+        .comment-form button:hover { background: linear-gradient(135deg,#e03545,#a21826); }
         .form-error { margin-top: 5px; color: #c8202f; font-size: 12px; }
-        footer { margin-top: 20px; padding: 25px 0; background: var(--navy-deep); color: #d5ddd8; font-size: 12px; }
-        footer p { margin: 0; }
         @media (max-width: 760px) {
-            .masthead-inner { min-height: 78px; }
-            .masthead-note { display: none; }
-            .category-nav ul { gap: 20px; }
             .article-layout { grid-template-columns: 1fr; gap: 12px; }
             .share-box { position: static; grid-row: 1; }
             .share-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -141,7 +162,6 @@
         }
         @media (max-width: 520px) {
             .container { width: calc(100% - 28px); }
-            .brand img { max-width: 190px; height: 64px; }
             main { padding-top: 20px; }
             .article-header h1 { font-size: 34px; }
             .article-excerpt { font-size: 17px; }
@@ -159,8 +179,8 @@
 <body>
         @include('public.partials.header')
 
-    <main class="container">
-        <a href="{{ $article->category ? route('category.show', $article->category->slug) : route('home') }}" class="back-link">← Retour {{ $article->category ? 'à la rubrique ' . $article->category->name : 'aux actualités' }}</a>
+    <main class="container" id="contenu">
+        <a href="{{ $article->category ? route('category.show', $article->category->slug) : route('home') }}" class="back-link"><span class="material-icons" aria-hidden="true" style="font-size:16px;vertical-align:-3px;">arrow_back</span> Retour {{ $article->category ? 'à la rubrique ' . $article->category->name : 'aux actualités' }}</a>
 
         <article>
             <header class="article-header">
@@ -218,7 +238,9 @@
                     <div class="article-gallery">
                         @foreach($galleryImages as $image)
                             <figure>
-                                <img src="{{ $image->publicUrl() }}" alt="{{ $image->file_name }}" loading="lazy">
+                                <button type="button" class="gallery-zoom" data-full="{{ $image->publicUrl() }}" data-label="{{ $image->file_name }}" aria-label="Agrandir : {{ $image->file_name }}">
+                                    <img src="{{ $image->publicUrl() }}" alt="{{ $image->file_name }}" loading="lazy" decoding="async">
+                                </button>
                                 <figcaption>{{ $image->file_name }}</figcaption>
                             </figure>
                         @endforeach
@@ -234,7 +256,7 @@
                                 class="article-video"
                                 src="{{ $video->videoEmbedUrl() }}"
                                 title="Vidéo : {{ $article->title }}"
-                                loading="lazy"
+                                loading="lazy" decoding="async"
                                 allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 referrerpolicy="strict-origin-when-cross-origin"
                                 allowfullscreen
@@ -288,6 +310,8 @@
                     <div class="share-actions">
                         <a href="https://wa.me/?text={{ urlencode($article->title . ' ' . url()->current()) }}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
                         <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+                        <a href="https://twitter.com/intent/tweet?url={{ urlencode(url()->current()) }}&text={{ urlencode($article->title) }}" target="_blank" rel="noopener noreferrer">X ↗</a>
+                        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode(url()->current()) }}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
                         <button type="button" id="copy-article-link">Copier le lien</button>
                     </div>
                     <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
@@ -313,13 +337,30 @@
         @endif
 
         <section class="comments-section" aria-labelledby="comments-heading">
-            <div class="section-heading"><h2 id="comments-heading">Commentaires ({{ $article->comments->count() }})</h2></div>
+            <div class="section-heading"><h2 id="comments-heading">Commentaires ({{ $article->comments()->approved()->count() }})</h2></div>
 
             @forelse($article->comments as $comment)
                 <article class="comment">
-                    <div class="comment-author">{{ $comment->author_name ?: 'Lecteur' }}</div>
+                    <div class="comment-author">
+                        {{ $comment->author_name ?: 'Lecteur' }}
+                        @if($comment->user && in_array($comment->user->role, ['admin', 'editor'], true))
+                            <span class="comment-badge">La rédaction</span>
+                        @endif
+                    </div>
                     <time class="comment-date" datetime="{{ $comment->created_at->toIso8601String() }}">{{ $comment->created_at->translatedFormat('d F Y à H:i') }}</time>
                     <div class="comment-content">{{ $comment->content }}</div>
+                    @foreach($comment->replies as $reply)
+                        <article class="comment comment-reply">
+                            <div class="comment-author">
+                                {{ $reply->author_name ?: 'Lecteur' }}
+                                @if($reply->user && in_array($reply->user->role, ['admin', 'editor'], true))
+                                    <span class="comment-badge">La rédaction</span>
+                                @endif
+                            </div>
+                            <time class="comment-date" datetime="{{ $reply->created_at->toIso8601String() }}">{{ $reply->created_at->translatedFormat('d F Y à H:i') }}</time>
+                            <div class="comment-content">{{ $reply->content }}</div>
+                        </article>
+                    @endforeach
                 </article>
             @empty
                 <p class="comments-empty">Aucun commentaire pour le moment. Votre réaction sera soumise à modération avant publication.</p>
@@ -353,7 +394,53 @@
         @include('public.partials.footer')
 
 
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Visionneuse photo">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer la visionneuse">×</button>
+        <figure style="margin:0;position:relative">
+            <img id="lightbox-img" src="" alt="">
+            <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+    </div>
     <script>
+        (function () {
+            var box = document.getElementById('lightbox');
+            var img = document.getElementById('lightbox-img');
+            var caption = document.getElementById('lightbox-caption');
+            var closeBtn = document.getElementById('lightbox-close');
+            if (!box) return;
+            var lastFocus = null;
+            function open(url, label) {
+                lastFocus = document.activeElement;
+                img.src = url;
+                img.alt = label || '';
+                caption.textContent = label || '';
+                box.hidden = false;
+                document.body.style.overflow = 'hidden';
+                closeBtn.focus();
+            }
+            function close() {
+                box.hidden = true;
+                img.removeAttribute('src');
+                document.body.style.overflow = '';
+                if (lastFocus) lastFocus.focus();
+            }
+            document.querySelectorAll('.gallery-zoom').forEach(function (btn) {
+                btn.addEventListener('click', function () { open(btn.dataset.full, btn.dataset.label); });
+            });
+            closeBtn.addEventListener('click', close);
+            box.addEventListener('click', function (e) { if (e.target === box) close(); });
+            box.addEventListener('keydown', function (e) {
+                if (e.key !== 'Tab') return;
+                var focusables = box.querySelectorAll('button, [href], img');
+                if (!focusables.length) return;
+                var first = focusables[0], last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !box.hidden) close();
+            });
+        })();
         document.getElementById('copy-article-link').addEventListener('click', async () => {
             const status = document.getElementById('share-status');
             try {

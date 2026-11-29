@@ -74,6 +74,7 @@
     <div style="margin-bottom: 16px;">
         <label style="display: block; margin-bottom: 8px; font-weight: 600;" for="content">Texte complet de l’article</label>
         <textarea id="content" name="content" rows="14" required style="width: 100%; padding: 8px; border: 1px solid #d4d0c8; border-radius: 4px;">{{ old('content') }}</textarea>
+        <small id="word-count" style="color:#6b756f;">0 mot · 0 caractère</small>
         <small>Publiez uniquement un texte rédigé par votre rédaction ou que vous êtes autorisé à republier.</small>
     </div>
 
@@ -89,10 +90,15 @@
 
     <div style="margin-bottom: 16px;">
         <label style="display: block; margin-bottom: 8px; font-weight: 600;">Statut</label>
-        <select name="status" style="width: 100%; padding: 8px; border: 1px solid #d4d0c8; border-radius: 4px;">
+        <select name="status" id="status-select" style="width: 100%; padding: 8px; border: 1px solid #d4d0c8; border-radius: 4px;">
             <option value="draft">Brouillon</option>
             <option value="published">Publié</option>
+            <option value="scheduled">Programmé</option>
         </select>
+        <div id="scheduled-wrap" style="display:none;margin-top:10px;">
+            <label for="scheduled_for" style="display:block;margin-bottom:6px;font-weight:600;font-size:13px;">Date et heure de publication</label>
+            <input type="datetime-local" id="scheduled_for" name="scheduled_for" value="{{ old('scheduled_for') }}" style="width:100%;padding:8px;border:1px solid #d4d0c8;border-radius:4px;">
+        </div>
     </div>
 
     <div style="display:flex;flex-wrap:wrap;gap:20px;margin-bottom:20px;">
@@ -102,4 +108,27 @@
 
     <button type="submit" style="background: #223129; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">Créer</button>
 </form>
+<script>
+(function () {
+    var content = document.getElementById('content');
+    var counter = document.getElementById('word-count');
+    var statusSel = document.getElementById('status-select');
+    var schedWrap = document.getElementById('scheduled-wrap');
+    function updateCount() {
+        var text = content.value.trim();
+        var words = text ? text.split(/\s+/).length : 0;
+        counter.textContent = words + ' mot' + (words > 1 ? 's' : '') + ' · ' + content.value.length + ' caractère' + (content.value.length > 1 ? 's' : '');
+    }
+    function toggleSchedule() { schedWrap.style.display = statusSel.value === 'scheduled' ? 'block' : 'none'; }
+    content.addEventListener('input', updateCount);
+    statusSel.addEventListener('change', toggleSchedule);
+    updateCount(); toggleSchedule();
+    document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+            e.preventDefault();
+            content.closest('form').requestSubmit();
+        }
+    });
+})();
+</script>
 @endsection

@@ -83,7 +83,8 @@ LEPATRIOTE/
 │   ├── js/Pages/             #   Composants React (accueil, admin)
 │   ├── views/                #   Vues Blade (public, auth, admin)
 │   └── css/                  #   Feuille de style globale
-├── public/ (backend)         # Assets compilés, images, fonts
+├── logo.png                  # Logo officiel du projet
+├── backup_lepatriote.sql     # Dump de la base de données (migration prod)
 ├── DEPLOIEMENT.md            # Checklist de mise en ligne
 ├── JOURNAL_PROJET.md         # Historique complet des travaux
 └── README.md
@@ -115,13 +116,20 @@ Le site est accessible sur `http://127.0.0.1:8000` et l'admin sur `/admin`.
 ## Commandes utiles
 
 ```bash
-php artisan test                        # Suite de tests (58 tests)
-php artisan images:optimize             # Optimise les images existantes
-php artisan newsletter:ai-draft "sujet" # Brouillon newsletter par IA
+php artisan test                            # Suite de tests
+php artisan rss:import                      # Import de toutes les sources actives
+php artisan rss:import "https://flux/rss"   # Import d'un flux précis
+php artisan articles:publish-scheduled      # Publie les articles programmés
+php artisan moderation:digest               # Digest quotidien de modération
+php artisan comments:purge-rejected         # Purge des commentaires refusés (>30 j)
+php artisan images:optimize [--dry-run]     # Optimise les images existantes
+php artisan backup:database                 # Sauvegarde de la base
+php artisan newsletter:ai-draft "sujet"     # Brouillon newsletter par IA
+php artisan newsletter:brevo-sync           # Synchronise les contacts Brevo
 php artisan newsletter:brevo-send "Objet" --body="..." --dry-run
-php artisan rss:import                  # Import manuel des flux RSS
-php artisan schedule:run                # Tâches planifiées
-php artisan view:clear                  # Recompiler les vues Blade
+php artisan admin:promote email@exemple.com # Donne le rôle admin à un compte
+php artisan schedule:run                    # Exécute les tâches planifiées
+php artisan view:clear                      # Recompile les vues Blade
 ```
 
 ## Configuration
@@ -135,6 +143,12 @@ Tout se gère **sans toucher au code** depuis l'admin :
 | Logo, couleurs, polices, mentions légales | Apparence |
 | Liens du footer | Liens du footer |
 | Flux RSS | Sources |
+
+## État du projet
+
+- ✅ **Développement terminé** : site public, back-office, newsletter, SEO, performances, mode sombre, tests automatisés
+- ✅ **Configuration 100 % admin** : aucune clé API ni réglage ne nécessite de modifier le code
+- ⏳ **En attente** : déploiement en production (voir `DEPLOIEMENT.md`), clés réelles (Brevo, analytics, IA optionnelle), mentions légales, soumission du sitemap
 
 ## Déploiement
 

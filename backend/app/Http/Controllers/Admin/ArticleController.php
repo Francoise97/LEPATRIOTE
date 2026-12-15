@@ -63,6 +63,7 @@ class ArticleController extends Controller
             'featured_image' => $imagePath,
             'is_featured' => $validated['is_featured'] ?? false,
             'is_breaking' => $validated['is_breaking'] ?? false,
+            'article_type' => $validated['article_type'] ?? 'news',
             'status' => $validated['status'],
             'published_at' => match ($validated['status']) {
                 'published' => now(),
@@ -136,6 +137,7 @@ class ArticleController extends Controller
             'featured_image' => $imagePath,
             'is_featured' => $validated['is_featured'] ?? false,
             'is_breaking' => $validated['is_breaking'] ?? false,
+            'article_type' => $validated['article_type'] ?? 'news',
             'status' => $validated['status'],
             'published_at' => match ($validated['status']) {
                 'published' => $article->published_at ?? now(),
@@ -217,6 +219,7 @@ class ArticleController extends Controller
             'documents.*' => ['file', 'mimes:pdf', 'max:10240'],
             'is_featured' => ['boolean'],
             'is_breaking' => ['boolean'],
+            'article_type' => ['nullable', 'in:news,opinion'],
             'status' => ['required', 'in:draft,published,scheduled'],
             'scheduled_for' => ['nullable', 'date'],
             'tags' => ['sometimes', 'array'],

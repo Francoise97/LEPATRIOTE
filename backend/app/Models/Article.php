@@ -22,6 +22,7 @@ class Article extends Model
         'status',
         'is_featured',
         'is_breaking',
+        'article_type',
         'views_count',
         'likes_count',
         'reading_time',
@@ -36,6 +37,11 @@ class Article extends Model
         'is_breaking' => 'boolean',
         'published_at' => 'datetime',
     ];
+
+    public function isOpinion(): bool
+    {
+        return $this->article_type === 'opinion';
+    }
 
     public function category()
     {

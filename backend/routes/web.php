@@ -31,6 +31,7 @@ Route::get('/article/{slug}', [PublicController::class, 'show'])->name('article.
 Route::post('/article/{slug}/comment', [CommentController::class, 'store'])->name('article.comment');
 Route::post('/article/{article}/like', [ArticleLikeController::class, 'toggle'])->middleware('throttle:30,1')->name('article.like');
 Route::get('/category/{slug}', [PublicController::class, 'category'])->name('category.show');
+Route::get('/rubriques', [PublicController::class, 'rubriques'])->name('rubriques');
 Route::get('/emplois', [PublicController::class, 'jobs'])->name('jobs.index');
 Route::get('/emplois/soumettre', [PublicController::class, 'jobSubmitForm'])->name('jobs.submit');
 Route::post('/emplois/soumettre', [PublicController::class, 'jobSubmit'])->name('jobs.submit.store');

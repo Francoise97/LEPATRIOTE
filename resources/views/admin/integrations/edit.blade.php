@@ -78,6 +78,33 @@
         </fieldset>
 
         <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:22px;background:#fff;display:grid;gap:14px;">
+            <legend style="padding:0 8px;font-weight:700;color:#16201a;">Protection anti-spam — Google reCAPTCHA</legend>
+            <p style="margin:0;font-size:13px;color:#6b756f;">
+                Case à cocher « Je ne suis pas un robot » sur le formulaire de contact. Créez les clés gratuites sur
+                <a href="https://www.google.com/recaptcha/admin" target="_blank" rel="noopener">google.com/recaptcha</a>
+                (type <strong>Case à cocher v2</strong>) en y ajoutant le domaine du site.
+                Laissez la clé de site vide pour désactiver la protection.
+            </p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+                <div>
+                    <label for="recaptcha_site_key" style="display:block;margin-bottom:7px;font-weight:600;">Clé de site (publique)</label>
+                    <input id="recaptcha_site_key" name="recaptcha_site_key" value="{{ old('recaptcha_site_key', $settings['recaptcha_site_key']) }}" placeholder="6L…" autocomplete="off" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                </div>
+                <div>
+                    <label for="recaptcha_secret_key" style="display:block;margin-bottom:7px;font-weight:600;">Clé secrète</label>
+                    <input id="recaptcha_secret_key" name="recaptcha_secret_key" type="password" value="" autocomplete="off"
+                           placeholder="{{ $settings['recaptcha_secret_key_set'] ? '•••••••• (enregistrée — laisser vide pour ne pas changer)' : '6L…' }}"
+                           style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                    @if($settings['recaptcha_secret_key_set'])
+                        <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:#6b756f;">
+                            <input type="checkbox" name="recaptcha_secret_key_clear" value="1"> Supprimer la clé enregistrée
+                        </label>
+                    @endif
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:22px;background:#fff;display:grid;gap:14px;">
             <legend style="padding:0 8px;font-weight:700;color:#16201a;">Réseaux sociaux</legend>
             <p style="margin:0;font-size:13px;color:#6b756f;">
                 Ces URLs alimentent les balises <code>sameAs</code> du site (SEO) et peuvent être affichées via

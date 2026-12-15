@@ -118,6 +118,7 @@ function ArticleCard({ article, csrfToken }) {
                 ) : (
                     <span className="k">{article.category}</span>
                 )}
+                {article.type === 'opinion' && <span className="opinion-badge">Pointe de vue</span>}
                 <h3><a href={article.url}>{article.title}</a></h3>
                 <p>{article.excerpt}</p>
                 <div className="st">
@@ -141,6 +142,7 @@ function SideStory({ article, index }) {
             <span className="side-shade" />
             <div className="txt">
                 <span className="tag">{article.category}</span>
+                {article.type === 'opinion' && <span className="opinion-badge">Pointe de vue</span>}
                 <h3>{article.title}</h3>
             </div>
             <span className="side-mark">Le Patriote</span>
@@ -233,6 +235,7 @@ export default function Welcome({
     siteAppearance = {},
     footerLinks = [],
     socialLinks = [],
+    contactInfo = {},
 }) {
     const [activeSlide, setActiveSlide] = useState(0);
     const [activeAdSlide, setActiveAdSlide] = useState(0);
@@ -541,7 +544,7 @@ export default function Welcome({
                         <button type="button" className="burger" aria-label={ui['common.menu'] || 'Menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}><span className="mi" aria-hidden="true">menu</span></button>
                         <ul className={menuOpen ? 'open' : ''}>
                             <li className="on"><Link href={homeUrl}>{ui['nav.home'] || 'Accueil'}</Link></li>
-                            {categories.map((category) => (
+                            {categories.slice(0, 5).map((category) => (
                                 <li key={category.id} className={category.children?.length ? 'has-dd' : ''}>
                                     <a href={category.url}>{category.name}</a>
                                     {category.children?.length > 0 && (
@@ -567,6 +570,34 @@ export default function Welcome({
                                     )}
                                 </li>
                             ))}
+                            {categories.length > 5 && (
+                                <li className="has-dd">
+                                    <a href="/rubriques">Autres</a>
+                                    <div className="dd">
+                                        {categories.slice(5).map((category) => (
+                                            <React.Fragment key={category.id}>
+                                                <a href={category.url}>{category.name}</a>
+                                                {category.children?.map((child) => (
+                                                    <a key={child.id} href={child.url} style={{ paddingLeft: 22 }}>— {child.name}</a>
+                                                ))}
+                                            </React.Fragment>
+                                        ))}
+                                        <a href="/rubriques" style={{ fontWeight: 700, borderTop: '1px solid rgba(255,255,255,.15)', marginTop: 4, paddingTop: 8 }}>Toutes les rubriques →</a>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        className="dd-caret"
+                                        aria-label="Autres rubriques"
+                                        aria-expanded="false"
+                                        onClick={(event) => {
+                                            event.preventDefault();
+                                            const item = event.currentTarget.closest('li');
+                                            const open = item.classList.toggle('open');
+                                            event.currentTarget.setAttribute('aria-expanded', open);
+                                        }}
+                                    ><span className="mi" aria-hidden="true">expand_more</span></button>
+                                </li>
+                            )}
                             <li><a href="/emplois">{ui['nav.jobs'] || 'Emplois & Stages'}</a></li>
                         </ul>
                     </div>
@@ -626,6 +657,7 @@ export default function Welcome({
                                 ) : (
                                     <span className="tag">{hero.category}</span>
                                 )}
+                                {hero.type === 'opinion' && <span className="opinion-badge">Pointe de vue</span>}
                                 <h1><a href={hero.url}>{hero.title}</a></h1>
                                 <p>{hero.excerpt}</p>
                                 <div className="big-bottom">
@@ -769,6 +801,7 @@ export default function Welcome({
                                         </div>
                                         <div>
                                             <span className="k">{article.category}</span>
+                                            {article.type === 'opinion' && <span className="opinion-badge">Pointe de vue</span>}
                                             <h3>{article.title}</h3>
                                             <div className="meta"><EyeIcon /> {new Intl.NumberFormat('fr-FR').format(article.views)} vues · {formatDate(article.publishedAt)}</div>
                                         </div>
@@ -861,9 +894,10 @@ export default function Welcome({
                             {categories.slice(0, 6).map((category) => (
                                 <a key={category.id} href={category.url}>{category.name}</a>
                             ))}
+                            <a href="/rubriques" style={{ fontWeight: 700 }}>Toutes les rubriques →</a>
                         </div>
                         <div>
-                            <h5>{ui['footer.site'] || 'Le site'}</h5>
+                            <h5>{ui['footer.site'] || 'Liens rapides'}</h5>
                             <a href={homeUrl}>{ui['nav.home'] || 'Accueil'}</a>
                             <a href="/emplois">{ui['nav.jobs'] || 'Emplois & Stages'}</a>
                             <a href="#newsletter">{ui['nav.newsletter'] || 'Newsletter'}</a>
@@ -882,6 +916,8 @@ export default function Welcome({
                             <h5>{ui['footer.contact'] || 'Contact'}</h5>
                             <a href="/contact">{ui['footer.contact_page'] || 'Contactez la rédaction'}</a>
                             <a href="/emplois/soumettre">{ui['footer.publish_offer'] || 'Publier une offre'}</a>
+                            {contactInfo?.phone && <a href={`tel:${contactInfo.phone.replace(/[^+\d]/g, '')}`}>{contactInfo.phone}</a>}
+                            {contactInfo?.email && <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>}
                         </div>
                         <div>
                             <h5>{ui['footer.legal'] || 'Légal'}</h5>

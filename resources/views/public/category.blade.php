@@ -78,11 +78,17 @@
         .article-video-label { display: grid; width: 100%; height: 100%; place-items: center; background: linear-gradient(145deg, #223129, #0f2a1c); color: #fff; font-size: 15px; font-weight: 700; }
         .article-content { padding: 4px 6px 6px; }
         .article-category { color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+        .opinion-badge { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #b45309; color: #fff; font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: 1px; }
         .article-content h2 { margin: 9px 0; color: var(--navy); font: 700 19px/1.3 var(--serif); }
         .article-content h2 a { text-decoration: none; }
         .article-content h2 a:hover { color: var(--red); }
         .excerpt { margin: 0 0 13px; color: #6b756f; font-size: 13px; line-height: 1.6; }
         .meta { color: var(--muted); font-size: 11px; }
+        .sort-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 22px; }
+        .sort-bar .sort-label { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
+        .sort-bar a.sort-opt { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--navy); font-size: 12px; font-weight: 600; text-decoration: none; transition: border-color .2s, background .2s; }
+        .sort-bar a.sort-opt:hover { border-color: var(--green); }
+        .sort-bar a.sort-opt.on { border-color: var(--green); background: var(--green); color: white; }
         .empty-state { padding: 30px; border: 1px dashed var(--line); border-radius: 16px; background: var(--alt); color: var(--muted); text-align: center; }
         .pagination { display: flex; justify-content: center; margin-top: 30px; }
         .pagination nav { display: flex; justify-content: center; }
@@ -119,6 +125,15 @@
         </header>
 
         @if($articles->isNotEmpty())
+        <div class="sort-bar" role="navigation" aria-label="Trier les articles">
+            <span class="sort-label">Trier par</span>
+            <a class="sort-opt {{ $sort === 'recent' ? 'on' : '' }}" href="{{ route('category.show', ['slug' => $category->slug, 'sort' => 'recent']) }}">Plus récents</a>
+            <a class="sort-opt {{ $sort === 'views' ? 'on' : '' }}" href="{{ route('category.show', ['slug' => $category->slug, 'sort' => 'views']) }}">Plus lus</a>
+            <a class="sort-opt {{ $sort === 'oldest' ? 'on' : '' }}" href="{{ route('category.show', ['slug' => $category->slug, 'sort' => 'oldest']) }}">Plus anciens</a>
+        </div>
+        @endif
+
+        @if($articles->isNotEmpty())
             <section class="article-grid" aria-label="Articles de la rubrique {{ $category->name }}">
                 @foreach($articles as $article)
                     <article class="article-card">
@@ -133,6 +148,7 @@
                         </a>
                         <div class="article-content">
                             <a class="article-category" href="{{ route('category.show', $category->slug) }}">{{ $category->name }}</a>
+                            @if($article->isOpinion())<span class="opinion-badge">Pointe de vue</span>@endif
                             <h2><a href="{{ route('article.show', $article->slug) }}">{{ $article->title }}</a></h2>
                             @if($article->excerpt)
                                 <p class="excerpt">{{ $article->excerpt }}</p>

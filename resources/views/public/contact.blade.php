@@ -34,7 +34,7 @@
         main { padding: 28px 0 52px; }
         .back-link { display: inline-block; margin-bottom: 20px; color: var(--navy); font-size: 12px; font-weight: 700; text-decoration: none; }
         .back-link:hover { color: var(--red); }
-        .page-heading { margin-bottom: 26px; padding: 26px 30px; border-left: 4px solid var(--green); border-radius: 20px; background: rgba(255,255,255,.74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 10px 30px rgba(16,32,24,.07); }
+        .page-heading { margin-bottom: 26px; padding: 26px 30px; border-radius: 20px; background: rgba(255,255,255,.74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 10px 30px rgba(16,32,24,.07); }
         .page-heading p { margin: 0 0 8px; color: var(--red); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
         .page-heading h1 { margin: 0; color: var(--navy); font: 700 clamp(30px, 5vw, 42px) var(--serif); }
         .page-heading p.desc { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
@@ -45,6 +45,8 @@
         .info-card p, .info-card li { color: #3a453e; font-size: 14px; line-height: 1.7; }
         .info-card ul { margin: 0; padding-left: 18px; }
         .info-card a { color: var(--green); font-weight: 600; }
+        .map-frame { display: block; width: 100%; height: 260px; margin-top: 18px; border: 0; border-radius: 14px; }
+        .map-title { margin: 18px 0 0; color: var(--navy); font: 700 15px var(--serif); }
         .field { margin-bottom: 16px; }
         .field label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; }
         .field label .req { color: var(--red); }
@@ -78,12 +80,35 @@
         <div class="contact-grid">
             <aside class="info-card">
                 <h2>La rédaction</h2>
+                @if($contactInfo['address'] || $contactInfo['phone'] || $contactInfo['email'] || $contactInfo['hours'])
+                    <ul>
+                        @if($contactInfo['address'])
+                            <li>
+                                <strong>Adresse :</strong> {{ $contactInfo['address'] }}
+                                <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($contactInfo['address']) }}" target="_blank" rel="noopener" style="font-size:12px;">Itinéraire ↗</a>
+                            </li>
+                        @endif
+                        @if($contactInfo['phone'])
+                            <li><strong>Téléphone :</strong> <a href="tel:{{ preg_replace('/[^+\d]/', '', $contactInfo['phone']) }}">{{ $contactInfo['phone'] }}</a></li>
+                        @endif
+                        @if($contactInfo['email'])
+                            <li><strong>E-mail :</strong> <a href="mailto:{{ $contactInfo['email'] }}">{{ $contactInfo['email'] }}</a></li>
+                        @endif
+                        @if($contactInfo['hours'])
+                            <li><strong>Horaires :</strong> {{ $contactInfo['hours'] }}</li>
+                        @endif
+                    </ul>
+                @endif
                 <ul>
                     <li><strong>Actualités &amp; corrections :</strong> via le formulaire ci-contre, en précisant l’article concerné.</li>
                     <li><strong>Droit de réponse :</strong> disponible pour toute personne citée dans un article.</li>
                     <li><strong>Offres d’emploi :</strong> utilisez le <a href="{{ route('jobs.submit') }}">formulaire dédié</a>.</li>
                     <li><strong>Publicité :</strong> nos espaces sont gérés par la régie — indiquez « Publicité » dans le sujet.</li>
                 </ul>
+                @if($contactInfo['address'])
+                    <h2 class="map-title">Nous trouver</h2>
+                    <iframe class="map-frame" src="https://maps.google.com/maps?q={{ urlencode($contactInfo['address']) }}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte — {{ $contactInfo['address'] }}" allowfullscreen></iframe>
+                @endif
             </aside>
 
             <form class="contact-form" method="POST" action="{{ route('contact.store') }}">
@@ -108,6 +133,12 @@
                     <textarea id="message" name="message" maxlength="5000" required>{{ old('message') }}</textarea>
                     @error('message')<p class="form-error">{{ $message }}</p>@enderror
                 </div>
+                @if($recaptchaSiteKey)
+                    <div class="field">
+                        <div class="g-recaptcha" data-sitekey="{{ $recaptchaSiteKey }}"></div>
+                        @error('g-recaptcha-response')<p class="form-error">{{ $message }}</p>@enderror
+                    </div>
+                @endif
                 <button type="submit" class="submit-btn">Envoyer le message</button>
             </form>
         </div>
@@ -115,5 +146,8 @@
 
         @include('public.partials.footer')
 
+@if($recaptchaSiteKey)
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+@endif
 </body>
 </html>

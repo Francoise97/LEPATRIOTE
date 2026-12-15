@@ -80,6 +80,7 @@
         .back-link:hover { color: var(--red); }
         .article-header { max-width: 850px; margin: 0 auto 24px; }
         .eyebrow { display: inline-block; padding: 7px 12px; background: var(--red); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-decoration: none; text-transform: uppercase; box-shadow: 0 3px 10px #a2182644; }
+        .opinion-badge { display: inline-block; margin-left: 8px; padding: 7px 12px; background: #b45309; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; vertical-align: middle; }
         .article-header h1 { margin: 14px 0 12px; color: var(--navy); font: 700 clamp(32px, 5vw, 52px)/1.08 var(--serif); }
         .article-excerpt { margin: 0 0 22px; color: #6b756f; font: 19px/1.55 var(--serif); }
         .article-byline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 15px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -188,6 +189,9 @@
                     <a class="eyebrow" href="{{ route('category.show', $article->category->slug) }}">{{ $article->category->name }}</a>
                 @else
                     <span class="eyebrow">Actualité</span>
+                @endif
+                @if($article->isOpinion())
+                    <span class="opinion-badge">Pointe de vue</span>
                 @endif
                 <h1>{{ $article->title }}</h1>
                 @if($article->excerpt)

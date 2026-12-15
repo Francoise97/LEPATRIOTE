@@ -118,6 +118,14 @@
         </div>
     </div>
 
+    <div style="margin-bottom: 16px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Type d’article</label>
+        <select name="article_type" style="width: 100%; padding: 8px; border: 1px solid #d4d0c8; border-radius: 4px;">
+            <option value="news" {{ old('article_type', $article->article_type) === 'news' ? 'selected' : '' }}>Actualité</option>
+            <option value="opinion" {{ old('article_type', $article->article_type) === 'opinion' ? 'selected' : '' }}>Pointe de vue / Tribun</option>
+        </select>
+    </div>
+
     <div style="display:flex;flex-wrap:wrap;gap:20px;margin-bottom:20px;">
         <label><input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $article->is_featured))> Mettre à la une</label>
         <label><input type="checkbox" name="is_breaking" value="1" @checked(old('is_breaking', $article->is_breaking))> Afficher dans le bandeau défilant</label>

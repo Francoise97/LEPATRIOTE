@@ -74,6 +74,28 @@
                 </div>
             </div>
         </fieldset>
+        <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:20px;display:grid;gap:16px;">
+            <legend style="padding:0 8px;font-weight:700;color:#16201a;">Coordonnées — affichées sur la page Contact</legend>
+            <div>
+                <label for="contact_address" style="display:block;margin-bottom:7px;font-weight:600;">Adresse / localisation</label>
+                <input id="contact_address" name="contact_address" maxlength="500" value="{{ old('contact_address', $settings['contact_address']) }}" placeholder="Ex : Rue de la Paix, Lomé — Togo" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+                <div>
+                    <label for="contact_phone" style="display:block;margin-bottom:7px;font-weight:600;">Téléphone</label>
+                    <input id="contact_phone" name="contact_phone" maxlength="60" value="{{ old('contact_phone', $settings['contact_phone']) }}" placeholder="+228 00 00 00 00" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                </div>
+                <div>
+                    <label for="contact_email" style="display:block;margin-bottom:7px;font-weight:600;">E-mail de contact</label>
+                    <input id="contact_email" name="contact_email" type="email" maxlength="255" value="{{ old('contact_email', $settings['contact_email']) }}" placeholder="contact@domaine.com" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                </div>
+            </div>
+            <div>
+                <label for="contact_hours" style="display:block;margin-bottom:7px;font-weight:600;">Horaires d’ouverture</label>
+                <input id="contact_hours" name="contact_hours" maxlength="160" value="{{ old('contact_hours', $settings['contact_hours']) }}" placeholder="Ex : Lun–Ven, 8h–18h" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+            </div>
+            <small style="color:#6b756f;">Les champs vides n’apparaissent pas sur la page Contact.</small>
+        </fieldset>
         <button type="submit" style="width:fit-content;padding:12px 20px;border:0;border-radius:6px;background:#16201a;color:#fff;font-weight:700;cursor:pointer;">Enregistrer l’apparence</button>
     </form>
 </div>

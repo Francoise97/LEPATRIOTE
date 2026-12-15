@@ -16,9 +16,10 @@
             @foreach($footerCategories as $footerCategory)
                 <a href="{{ route('category.show', $footerCategory->slug) }}">{{ $footerCategory->name }}</a>
             @endforeach
+            <a href="{{ route('rubriques') }}" style="font-weight:700;color:var(--green-dark, #075c30);">Toutes les rubriques →</a>
         </div>
         <div>
-            <h5>{{ $ui['footer.site'] ?? 'Le site' }}</h5>
+            <h5>{{ $ui['footer.site'] ?? 'Liens rapides' }}</h5>
             <a href="{{ route('home') }}">{{ $ui['nav.home'] ?? 'Accueil' }}</a>
             <a href="{{ route('jobs.index') }}">{{ $ui['nav.jobs'] ?? 'Emplois & Stages' }}</a>
             <a href="{{ route('home') }}#newsletter">{{ $ui['nav.newsletter'] ?? 'Newsletter' }}</a>
@@ -38,6 +39,14 @@
             <h5>{{ $ui['footer.contact'] ?? 'Contact' }}</h5>
             <a href="{{ route('contact') }}">{{ $ui['footer.contact_page'] ?? 'Contactez la rédaction' }}</a>
             <a href="{{ route('jobs.submit') }}">{{ $ui['footer.publish_offer'] ?? 'Publier une offre' }}</a>
+            @php($footerPhone = \App\Models\Setting::get('contact_phone'))
+            @php($footerEmail = \App\Models\Setting::get('contact_email'))
+            @if($footerPhone)
+                <a href="tel:{{ preg_replace('/[^+\d]/', '', $footerPhone) }}">{{ $footerPhone }}</a>
+            @endif
+            @if($footerEmail)
+                <a href="mailto:{{ $footerEmail }}">{{ $footerEmail }}</a>
+            @endif
         </div>
         <div>
             <h5>{{ $ui['footer.legal'] ?? 'Légal' }}</h5>

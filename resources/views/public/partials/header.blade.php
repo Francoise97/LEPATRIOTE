@@ -40,7 +40,14 @@
     <div class="w">
         <ul>
             <li class="{{ request()->routeIs('home') ? 'on' : '' }}"><a href="{{ route('home') }}">{{ $ui['nav.home'] ?? 'Accueil' }}</a></li>
-            @foreach($publicCategories as $navCategory)
+            @php
+                $navMainCategories = $publicCategories->take(5);
+                $navOtherCategories = $publicCategories->skip(5);
+                $otherSlugs = $navOtherCategories->pluck('slug')
+                    ->merge($navOtherCategories->flatMap(fn ($c) => $c->children->pluck('slug')));
+                $isOtherCurrent = request()->routeIs('category.show') && $otherSlugs->contains(request()->route('slug'));
+            @endphp
+            @foreach($navMainCategories as $navCategory)
                 @php($isCurrent = request()->routeIs('category.show') && request()->route('slug') === $navCategory->slug)
                 <li class="{{ $isCurrent ? 'on' : '' }}{{ $navCategory->children->isNotEmpty() ? ' has-dd' : '' }}">
                     <a href="{{ route('category.show', $navCategory->slug) }}">{{ $navCategory->name }}</a>
@@ -54,6 +61,22 @@
                     @endif
                 </li>
             @endforeach
+            @if($navOtherCategories->isNotEmpty())
+                <li class="has-dd {{ $isOtherCurrent ? 'on' : '' }}">
+                    <a href="{{ route('rubriques') }}">Autres</a>
+                    <div class="dd">
+                        @foreach($navOtherCategories as $otherCategory)
+                            <a href="{{ route('category.show', $otherCategory->slug) }}">{{ $otherCategory->name }}</a>
+                            @foreach($otherCategory->children as $childCategory)
+                                <a href="{{ route('category.show', $childCategory->slug) }}" style="padding-left:22px;">— {{ $childCategory->name }}</a>
+                            @endforeach
+                        @endforeach
+                        <a href="{{ route('rubriques') }}" style="font-weight:700;border-top:1px solid var(--line, #e4e8e5);margin-top:4px;padding-top:8px;">Toutes les rubriques →</a>
+                    </div>
+                    <button type="button" class="dd-caret" aria-label="Autres rubriques" aria-expanded="false"><span class="material-icons" aria-hidden="true">expand_more</span></button>
+                </li>
+            @endif
+            <li class="{{ request()->routeIs('rubriques') ? 'on' : '' }}"><a href="{{ route('rubriques') }}">Rubriques</a></li>
             <li class="{{ request()->routeIs('jobs.*') ? 'on' : '' }}"><a href="{{ route('jobs.index') }}">{{ $ui['nav.jobs'] ?? 'Emplois & Stages' }}</a></li>
         </ul>
     </div>

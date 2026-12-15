@@ -156,6 +156,13 @@
                 @error('deadline')<p class="form-error">{{ $message }}</p>@enderror
             </div>
 
+            @if($recaptchaSiteKey)
+                <div class="field">
+                    <div class="g-recaptcha" data-sitekey="{{ $recaptchaSiteKey }}"></div>
+                    @error('g-recaptcha-response')<p class="form-error">{{ $message }}</p>@enderror
+                </div>
+            @endif
+
             <div class="submit-row">
                 <button type="submit" class="submit-btn">Envoyer à la rédaction</button>
                 <span class="submit-note">Votre offre sera publiée après vérification. Comptez quelques jours ouvrés.</span>
@@ -165,5 +172,8 @@
 
         @include('public.partials.footer')
 
+@if($recaptchaSiteKey)
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+@endif
 </body>
 </html>

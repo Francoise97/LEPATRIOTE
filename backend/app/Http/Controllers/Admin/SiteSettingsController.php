@@ -25,6 +25,10 @@ class SiteSettingsController extends Controller
                 'legal_address' => Setting::get('legal_address'),
                 'legal_host' => Setting::get('legal_host'),
                 'legal_email' => Setting::get('legal_email'),
+                'contact_address' => Setting::get('contact_address'),
+                'contact_phone' => Setting::get('contact_phone'),
+                'contact_email' => Setting::get('contact_email'),
+                'contact_hours' => Setting::get('contact_hours'),
             ],
         ]);
     }
@@ -44,6 +48,10 @@ class SiteSettingsController extends Controller
             'legal_address' => ['nullable', 'string', 'max:500'],
             'legal_host' => ['nullable', 'string', 'max:255'],
             'legal_email' => ['nullable', 'email', 'max:255'],
+            'contact_address' => ['nullable', 'string', 'max:500'],
+            'contact_phone' => ['nullable', 'string', 'max:60'],
+            'contact_email' => ['nullable', 'email', 'max:255'],
+            'contact_hours' => ['nullable', 'string', 'max:160'],
         ]);
 
         Setting::set('brand_slogan', $validated['brand_slogan']);
@@ -53,6 +61,10 @@ class SiteSettingsController extends Controller
 
         foreach (['legal_publisher', 'legal_director', 'legal_address', 'legal_host', 'legal_email'] as $key) {
             Setting::set($key, (string) ($validated[$key] ?? ''), 'string', 'legal');
+        }
+
+        foreach (['contact_address', 'contact_phone', 'contact_email', 'contact_hours'] as $key) {
+            Setting::set($key, (string) ($validated[$key] ?? ''), 'string', 'contact');
         }
 
         if ($request->hasFile('logo')) {

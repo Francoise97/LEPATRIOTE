@@ -240,6 +240,10 @@ class PublicController extends Controller
             'breakingItems' => $breakingItems,
             'breakingLabel' => Setting::get('breaking_news_label', 'LE FIL INFO'),
             'footerLinks' => FooterLink::active()->ordered()->get(['label', 'url', 'icon', 'opens_new_tab']),
+            'contactInfo' => [
+                'phone' => Setting::get('contact_phone'),
+                'email' => Setting::get('contact_email'),
+            ],
             'socialLinks' => collect([
                 'social_facebook', 'social_x', 'social_youtube', 'social_instagram',
                 'social_tiktok', 'social_whatsapp', 'social_linkedin',
@@ -329,21 +333,55 @@ class PublicController extends Controller
         return view('public.article', compact('article', 'relatedArticles', 'categories', 'countries', 'readingTime'));
     }
 
-    public function category($slug)
+    public function category(Request $request, $slug)
     {
         $category = Category::active()->where('slug', $slug)->firstOrFail();
+        $sort = $request->query('sort', 'recent');
+        $sort = in_array($sort, ['recent', 'views', 'oldest'], true) ? $sort : 'recent';
+
         $articles = $this->publishedArticles()
             ->with(['category', 'author', 'media'])
             ->where('category_id', $category->id)
-            ->latest()
-            ->paginate(10);
+            ->when($sort === 'views', fn ($query) => $query->orderByDesc('views_count')->latest())
+            ->when($sort === 'oldest', fn ($query) => $query->oldest())
+            ->when($sort === 'recent', fn ($query) => $query->latest())
+            ->paginate(10)
+            ->withQueryString();
 
         $categories = Category::active()
             ->orderBy('order')
             ->orderBy('name')
             ->get();
 
-        return view('public.category', compact('category', 'articles', 'categories'));
+        return view('public.category', compact('category', 'articles', 'categories', 'sort'));
+    }
+
+    public function rubriques()
+    {
+        $publishedCount = fn ($query) => $query
+            ->where('status', 'published')
+            ->where('published_at', '<=', now());
+
+        $categories = Category::active()
+            ->whereNull('parent_id')
+            ->with([
+                'children' => fn ($query) => $query->where('is_active', true)
+                    ->orderBy('order')
+                    ->orderBy('name')
+                    ->withCount(['articles' => $publishedCount]),
+            ])
+            ->withCount(['articles' => $publishedCount])
+            ->orderBy('order')
+            ->orderBy('name')
+            ->get()
+            ->map(function (Category $category) {
+                $category->total_articles_count = $category->articles_count
+                    + $category->children->sum('articles_count');
+
+                return $category;
+            });
+
+        return view('public.rubriques', compact('categories'));
     }
 
     public function jobs(Request $request)
@@ -451,7 +489,15 @@ class PublicController extends Controller
 
     public function contact()
     {
-        return view('public.contact');
+        return view('public.contact', [
+            'recaptchaSiteKey' => Setting::get('recaptcha_site_key'),
+            'contactInfo' => [
+                'address' => Setting::get('contact_address'),
+                'phone' => Setting::get('contact_phone'),
+                'email' => Setting::get('contact_email'),
+                'hours' => Setting::get('contact_hours'),
+            ],
+        ]);
     }
 
     public function contactStore(Request $request)
@@ -462,6 +508,10 @@ class PublicController extends Controller
             'subject' => ['required', 'string', 'max:160'],
             'message' => ['required', 'string', 'max:5000'],
         ]);
+
+        if ($recaptchaError = $this->verifyRecaptcha($request)) {
+            return $recaptchaError;
+        }
 
         $message = ContactMessage::create($data);
 
@@ -474,6 +524,7 @@ class PublicController extends Controller
     {
         return view('public.job-submit', [
             'types' => JobOffer::TYPES,
+            'recaptchaSiteKey' => Setting::get('recaptcha_site_key'),
         ]);
     }
 
@@ -490,6 +541,10 @@ class PublicController extends Controller
             'contact_url' => ['nullable', 'url', 'max:2048'],
             'deadline' => ['nullable', 'date', 'after_or_equal:today'],
         ]);
+
+        if ($recaptchaError = $this->verifyRecaptcha($request)) {
+            return $recaptchaError;
+        }
 
         $offer = JobOffer::create($data + [
             'status' => 'pending',
@@ -535,6 +590,27 @@ class PublicController extends Controller
             ->get();
 
         return view('public.job', compact('offer', 'categories', 'relatedOffers'));
+    }
+
+    private function verifyRecaptcha(Request $request)
+    {
+        if (! Setting::get('recaptcha_site_key')) {
+            return null;
+        }
+
+        $request->validate(['g-recaptcha-response' => ['required', 'string']]);
+
+        $verify = \Illuminate\Support\Facades\Http::asForm()->timeout(10)->post('https://www.google.com/recaptcha/api/siteverify', [
+            'secret' => Setting::get('recaptcha_secret_key'),
+            'response' => $request->input('g-recaptcha-response'),
+            'remoteip' => $request->ip(),
+        ]);
+
+        if ($verify->json('success')) {
+            return null;
+        }
+
+        return back()->withErrors(['g-recaptcha-response' => 'La vérification anti-spam a échoué. Veuillez réessayer.'])->withInput();
     }
 
     private function countUniqueView(Request $request, string $type, int $id, callable $increment): void
@@ -596,6 +672,7 @@ class PublicController extends Controller
             'videos' => $videos,
             'category' => $article->category?->name ?? 'Actualité',
             'categoryUrl' => $article->category ? route('category.show', $article->category->slug) : null,
+            'type' => $article->article_type ?? 'news',
             'country' => $article->country?->name,
             'url' => route('article.show', $article->slug),
             'likeUrl' => route('article.like', $article),

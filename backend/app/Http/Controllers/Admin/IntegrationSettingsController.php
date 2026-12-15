@@ -23,10 +23,11 @@ class IntegrationSettingsController extends Controller
         $this->ensureAdministrator();
 
         $settings = [];
-        foreach (['analytics_ga_id', 'analytics_matomo_url', 'analytics_matomo_id', 'ai_provider', 'ai_model', ...array_keys(self::SOCIAL_NETWORKS)] as $key) {
+        foreach (['analytics_ga_id', 'analytics_matomo_url', 'analytics_matomo_id', 'ai_provider', 'ai_model', 'recaptcha_site_key', 'recaptcha_secret_key', ...array_keys(self::SOCIAL_NETWORKS)] as $key) {
             $settings[$key] = Setting::get($key);
         }
         $settings['ai_api_key_set'] = ! empty(Setting::get('ai_api_key'));
+        $settings['recaptcha_secret_key_set'] = ! empty(Setting::get('recaptcha_secret_key'));
 
         return view('admin.integrations.edit', [
             'settings' => $settings,
@@ -45,15 +46,22 @@ class IntegrationSettingsController extends Controller
             'ai_provider' => ['nullable', 'in:openai,mistral,anthropic,none'],
             'ai_model' => ['nullable', 'string', 'max:80'],
             'ai_api_key' => ['nullable', 'string', 'max:255'],
+            'recaptcha_site_key' => ['nullable', 'string', 'max:100'],
+            'recaptcha_secret_key' => ['nullable', 'string', 'max:255'],
         ]);
 
-        foreach (['analytics_ga_id', 'analytics_matomo_url', 'analytics_matomo_id', 'ai_provider', 'ai_model'] as $key) {
+        foreach (['analytics_ga_id', 'analytics_matomo_url', 'analytics_matomo_id', 'ai_provider', 'ai_model', 'recaptcha_site_key'] as $key) {
             Setting::set($key, (string) ($validated[$key] ?? ''), 'string', 'integrations');
         }
         if (! empty($validated['ai_api_key'])) {
             Setting::set('ai_api_key', $validated['ai_api_key'], 'string', 'integrations');
         } elseif ($request->boolean('ai_api_key_clear')) {
             Setting::set('ai_api_key', '', 'string', 'integrations');
+        }
+        if (! empty($validated['recaptcha_secret_key'])) {
+            Setting::set('recaptcha_secret_key', $validated['recaptcha_secret_key'], 'string', 'integrations');
+        } elseif ($request->boolean('recaptcha_secret_key_clear')) {
+            Setting::set('recaptcha_secret_key', '', 'string', 'integrations');
         }
 
         foreach (self::SOCIAL_NETWORKS as $key => $label) {

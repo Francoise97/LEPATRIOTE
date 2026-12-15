@@ -156,6 +156,8 @@ La mise en ligne complète (hébergeur, domaine, HTTPS, base de données, cron, 
 
 L'historique détaillé des travaux réalisés est dans **[JOURNAL_PROJET.md](JOURNAL_PROJET.md)**.
 
+Le manuel d'utilisation complet (rédaction, modération, configuration, dépannage) est dans **[GUIDE_UTILISATION.md](GUIDE_UTILISATION.md)**.
+
 ---
 
 <div align="center">

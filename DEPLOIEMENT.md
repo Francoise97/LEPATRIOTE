@@ -2,6 +2,40 @@
 
 > À suivre avant et pendant la mise en production. Chaque point est obligatoire sauf mention contraire.
 
+## 0. Déploiement via Coolify (VPS Hostinger)
+
+Le projet contient un `Dockerfile` multi-étages (Node pour les assets Vite + PHP 8.4/Apache) et `docker-entrypoint.sh` (migrations auto + caches au démarrage). Étapes dans Coolify :
+
+1. **New Project** → *Public Repository* → `Francoise97/LEPATRIOTE` → build pack **Dockerfile** (chemin `Dockerfile` à la racine).
+2. **Base de données** : ajouter un service **MariaDB** (ou MySQL) dans le même projet → récupérer `DB_HOST` (nom du service), `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`.
+3. **Variables d'environnement** de l'application :
+   ```
+   APP_NAME="Le Patriote"
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_KEY=base64:…            # générer une clé (voir ci-dessous)
+   APP_URL=https://lepatriote.tg   # ou l'URL du service Coolify
+   ADMIN_PATH=chemin-secret-unique
+   DB_CONNECTION=mysql
+   DB_HOST=<nom-du-service-mariadb>
+   DB_PORT=3306
+   DB_DATABASE=<base>
+   DB_USERNAME=<user>
+   DB_PASSWORD=<mdp>
+   SESSION_DRIVER=database
+   SESSION_SECURE_COOKIE=true
+   CACHE_STORE=database
+   QUEUE_CONNECTION=database
+   SITE_NAME="Le Patriote"
+   ```
+   Générer `APP_KEY` : `php artisan key:generate --show` en local, ou `php -r "echo 'base64:'.base64_encode(random_bytes(32));"`.
+4. **Domaine** : onglet *Domains* → ajouter le domaine → Coolify fournit le HTTPS (Let's Encrypt) automatiquement.
+5. **Stockage persistant** : *Persistent Storage* → monter `backend/storage/app/public` (images uploadées) et idéalement `backend/storage/app` entier pour ne pas perdre les fichiers au redéploiement.
+6. **Tâches planifiées** : *Scheduled Tasks* → commande `php artisan schedule:run`, fréquence `* * * * *` (RSS, publications programmées, backups, modération).
+7. **Redéployer** : chaque push sur `main` → *Redeploy* dans Coolify (ou activer le webhook GitHub auto-deploy).
+
+Le conteneur exécute automatiquement `migrate --force`, `storage:link`, `config:cache`, `route:cache`, `view:cache` au démarrage (`docker-entrypoint.sh`).
+
 ## État actuel du projet (17/12/2026)
 
 - **Base de données locale** : MariaDB/MySQL (XAMPP, base `lepatriote`).

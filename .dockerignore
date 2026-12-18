@@ -1,0 +1,31 @@
+# Dépendances et artefacts reconstruits dans l'image
+**/node_modules
+**/vendor
+**/.env
+**/.env.*
+!.env.example
+
+# Artefacts Laravel régénérés au runtime
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/app/public/*
+backend/bootstrap/cache/*.php
+backend/public/storage
+backend/public/hot
+backend/public/build
+
+# Tests et docs non nécessaires à l'image
+docs
+*.md
+!README.md
+
+# Git / OS / éditeur
+.git
+.gitignore
+.vscode
+.idea
+*.log
+.DS_Store
+Thumbs.db

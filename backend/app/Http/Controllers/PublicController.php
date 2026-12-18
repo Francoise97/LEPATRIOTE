@@ -15,6 +15,7 @@ use App\Models\JobOffer;
 use App\Models\Media;
 use App\Models\Pronostic;
 use App\Models\Setting;
+use App\Services\SportsScoreService;
 use App\Support\ModerationNotifier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -236,6 +237,7 @@ class PublicController extends Controller
             ]),
             'jobOffers' => $jobOffers,
             'pronostics' => $pronostics,
+            'liveScores' => app(SportsScoreService::class)->liveSummary(),
             'pronosticStats' => $pronosticStats,
             'breakingItems' => $breakingItems,
             'breakingLabel' => Setting::get('breaking_news_label', 'LE FIL INFO'),
@@ -384,6 +386,19 @@ class PublicController extends Controller
         return view('public.rubriques', compact('categories'));
     }
 
+    public function scores(SportsScoreService $scores)
+    {
+        $data = $scores->today();
+
+        return view('public.scores', [
+            'groups' => $data['groups'],
+            'liveCount' => $data['liveCount'],
+            'updatedAt' => $data['updatedAt'] ?? null,
+            'enabled' => $scores->enabled(),
+            'error' => $data['error'] ?? false,
+        ]);
+    }
+
     public function jobs(Request $request)
     {
         $type = $request->query('type');
@@ -469,6 +484,30 @@ class PublicController extends Controller
             .'</urlset>';
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+    }
+
+    public function robots()
+    {
+        return response(
+            "User-agent: *\nDisallow:\n\nSitemap: ".route('sitemap')."\n",
+            200,
+            ['Content-Type' => 'text/plain; charset=UTF-8']
+        );
+    }
+
+    public function legalMentions()
+    {
+        return $this->legal('mentions-legales');
+    }
+
+    public function legalConfidentialite()
+    {
+        return $this->legal('confidentialite');
+    }
+
+    public function legalCgu()
+    {
+        return $this->legal('cgu');
     }
 
     public function legal(string $page)

@@ -28,6 +28,7 @@ class IntegrationSettingsController extends Controller
         }
         $settings['ai_api_key_set'] = ! empty(Setting::get('ai_api_key'));
         $settings['recaptcha_secret_key_set'] = ! empty(Setting::get('recaptcha_secret_key'));
+        $settings['sports_api_key_set'] = ! empty(Setting::get('sports_api_key'));
 
         return view('admin.integrations.edit', [
             'settings' => $settings,
@@ -48,6 +49,7 @@ class IntegrationSettingsController extends Controller
             'ai_api_key' => ['nullable', 'string', 'max:255'],
             'recaptcha_site_key' => ['nullable', 'string', 'max:100'],
             'recaptcha_secret_key' => ['nullable', 'string', 'max:255'],
+            'sports_api_key' => ['nullable', 'string', 'max:255'],
         ]);
 
         foreach (['analytics_ga_id', 'analytics_matomo_url', 'analytics_matomo_id', 'ai_provider', 'ai_model', 'recaptcha_site_key'] as $key) {
@@ -62,6 +64,14 @@ class IntegrationSettingsController extends Controller
             Setting::set('recaptcha_secret_key', $validated['recaptcha_secret_key'], 'string', 'integrations');
         } elseif ($request->boolean('recaptcha_secret_key_clear')) {
             Setting::set('recaptcha_secret_key', '', 'string', 'integrations');
+        }
+        if (! empty($validated['sports_api_key'])) {
+            Setting::set('sports_api_key', $validated['sports_api_key'], 'string', 'integrations');
+        } elseif ($request->boolean('sports_api_key_clear')) {
+            Setting::set('sports_api_key', '', 'string', 'integrations');
+        }
+        if ($request->has('sports_api_key_clear') || ! empty($validated['sports_api_key'])) {
+            \Illuminate\Support\Facades\Cache::forget('sports_scores_today');
         }
 
         foreach (self::SOCIAL_NETWORKS as $key => $label) {

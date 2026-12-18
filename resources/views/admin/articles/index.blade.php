@@ -3,8 +3,8 @@
 @section('content')
 <h1>Articles</h1>
 <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:20px;">
-    <a href="/admin/articles/create" style="display: inline-block; background: #223129; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px;">Créer un article</a>
-    <form method="GET" action="/admin/articles" style="display:flex;gap:8px;flex:1;min-width:260px;">
+    <a href="/{{ config('app.admin_path') }}/articles/create" style="display: inline-block; background: #223129; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px;">Créer un article</a>
+    <form method="GET" action="/{{ config('app.admin_path') }}/articles" style="display:flex;gap:8px;flex:1;min-width:260px;">
         <input type="search" name="q" value="{{ $q }}" placeholder="Rechercher par titre…  ( / )" style="flex:1;padding:10px 12px;border:1px solid #d4d0c8;border-radius:6px;">
         <select name="status" style="padding:10px;border:1px solid #d4d0c8;border-radius:6px;">
             <option value="">Tous les statuts</option>
@@ -17,7 +17,7 @@
 </div>
 
 @if($q || $statusFilter)
-    <p style="color:#6b756f;font-size:13px;margin-top:-12px;">{{ $articles->total() }} résultat(s){{ $q ? ' pour « '.$q.' »' : '' }} — <a href="/admin/articles">réinitialiser</a></p>
+    <p style="color:#6b756f;font-size:13px;margin-top:-12px;">{{ $articles->total() }} résultat(s){{ $q ? ' pour « '.$q.' »' : '' }} — <a href="/{{ config('app.admin_path') }}/articles">réinitialiser</a></p>
 @endif
 
 <table style="width: 100%; border-collapse: collapse; background: white;">
@@ -60,8 +60,8 @@
             </td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ number_format($article->views_count) }}</td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5; white-space:nowrap;">
-                <a href="/admin/articles/{{ $article->id }}/edit" style="color: #223129; margin-right: 14px;">Modifier</a>
-                <form method="POST" action="/admin/articles/{{ $article->id }}/duplicate" style="display:inline;">
+                <a href="/{{ config('app.admin_path') }}/articles/{{ $article->id }}/edit" style="color: #223129; margin-right: 14px;">Modifier</a>
+                <form method="POST" action="/{{ config('app.admin_path') }}/articles/{{ $article->id }}/duplicate" style="display:inline;">
                     @csrf
                     <button type="submit" style="background:none;border:0;color:#0a7a3f;cursor:pointer;font-size:13px;padding:0;">Dupliquer</button>
                 </form>

@@ -39,6 +39,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'locale' => app()->getLocale(),
             'ui' => config('ui.'.app()->getLocale(), config('ui.fr')),
+            'adminPath' => '/'.config('app.admin_path', 'admin'),
         ];
     }
 }

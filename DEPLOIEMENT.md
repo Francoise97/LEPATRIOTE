@@ -2,15 +2,16 @@
 
 > À suivre avant et pendant la mise en production. Chaque point est obligatoire sauf mention contraire.
 
-## État actuel du projet (21/11/2026)
+## État actuel du projet (17/12/2026)
 
-- **Base de données locale** : basculée sur **MariaDB/MySQL** (XAMPP, base `lepatriote`). Le fichier `.env.sqlite-backup` conserve la config SQLite.
-- Les données SQLite ont été copiées vers MySQL via `backend/scripts/copy-sqlite-to-mysql.php` (78 articles, catégories, users, sources RSS, etc.).
-- **Sécurité** : 2FA TOTP implémentée (`/profile` → « Double authentification »), login limité à 5 tentatives/minute, index FULLTEXT sur `articles(title, excerpt, content)` pour la recherche.
-- **Contenu** : 3 sources RSS actives (Le Monde, Togo First, Togo Actualité) importées en brouillon pour validation éditoriale.
-- **Fonctionnel** : galerie photos/vidéos sur les articles avec visionneuse, réponses de la rédaction aux commentaires, mode sombre, FR/EN, apercu multi-appareils dans l'admin.
-- **Newsletter** : double opt-in (confirmation par e-mail), désinscription par lien unique dans chaque envoi, page admin « E-mails (SMTP) » pour configurer Brevo/SMTP sans toucher `.env`, envoi de test intégré.
-- **Footer** : liens personnalisables (réseaux sociaux, partenaires) gérés dans Admin → « Liens du footer » (`footer_links` table).
+- **Base de données locale** : MariaDB/MySQL (XAMPP, base `lepatriote`).
+- **Sécurité** : 2FA TOTP, login limité à 5 tentatives/minute, index FULLTEXT, **reCAPTCHA** sur Contact + offres (clés dans admin → Intégrations), **bannière cookies** avec consentement avant chargement des analytics.
+- **Administration à URL secrète** : l'admin n'est plus sur `/admin` mais sur un chemin personnalisé via `ADMIN_PATH` (ex. `/espace-redaction`), accessible par le raccourci **Ctrl+Alt+A**. `/admin` renvoie une 404 animée.
+- **Pages d'erreur personnalisées** : 403, 404, 500, 503 animées aux couleurs du site.
+- **Scores en direct** : page `/scores` + bloc accueil, via API-Sports (clé gratuite dans admin → Intégrations, cache 15 min).
+- **Contenu** : types d'article « Pointe de vue », tri des rubriques (récent/plus vus/ancien), page `/rubriques`, **Centre d'aide** intégré à l'admin (`/espace-redaction/aide`), coordonnées + carte Google Maps sur `/contact`.
+- **Newsletter** : double opt-in, envois via Brevo (SMTP + clé API configurables dans l'admin).
+- **Automatisations** : imports RSS horaires, publication programmée, purge commentaires refusés (30 j), backups quotidiens.
 
 ## 1. Configuration `.env`
 
@@ -18,8 +19,9 @@
 - [ ] `APP_DEBUG=false` (obligatoire — sinon les erreurs exposent des données sensibles)
 - [ ] `APP_URL=https://votre-domaine` (l'URL publique réelle)
 - [ ] `APP_KEY` valide (`php artisan key:generate` si nouveau serveur)
-- [ ] `SITE_NAME=Le Patriote` et `SITE_DESCRIPTION` si besoin de personnaliser
-- [ ] `SITE_IMAGE` si le logo par défaut change
+- [ ] `SITE_NAME`, `SITE_DESCRIPTION`, `SITE_IMAGE` si besoin de personnaliser
+- [ ] **`ADMIN_PATH` = chemin secret personnalisé** (ex. `redaction-kossi-2026`) — ne jamais utiliser `admin` ou `espace-redaction` en production
+- [ ] `SESSION_SECURE_COOKIE=true` (HTTPS actif)
 
 ## 2. Base de données
 
@@ -40,7 +42,7 @@ Deux façons de configurer — **la page admin est recommandée** (modifiable sa
 
 ### Option A — Depuis l'admin (recommandé)
 
-1. Se connecter à `/admin` → menu **« E-mails (SMTP) »** (`/admin/emails`)
+1. Se connecter à l'URL secrète (`ADMIN_PATH`, ex. `/espace-redaction`) → menu **« E-mails (SMTP) »**
 2. Transport : `smtp`, puis remplir :
    - **Brevo** : hôte `smtp-relay.brevo.com`, port `587`, identifiant = email du compte Brevo, mot de passe = **clé SMTP** (dashboard Brevo → SMTP & API → onglet SMTP), chiffrement `TLS`
    - Ou tout autre SMTP (OVH, Gmail avec mot de passe d'application…)
@@ -58,16 +60,27 @@ Deux façons de configurer — **la page admin est recommandée** (modifiable sa
 - [ ] Compte Brevo créé (gratuit : 300 e-mails/jour)
 - [ ] Domaine ou adresse expéditrice **vérifié** (SPF/DKIM via les DNS indiqués dans Brevo)
 - [ ] Clé SMTP générée et collée dans l'admin
-- [ ] **Clé API Brevo** (`xkeysib-…`, onglet API) collée dans `/admin/emails` → active les commandes d'automatisation :
+- [ ] **Clé API Brevo** (`xkeysib-…`, onglet API) collée dans `ADMIN_PATH/e-mails` → active les commandes d'automatisation :
   - `php artisan newsletter:brevo-sync` — pousse les abonnés confirmés vers Brevo (option `--list=ID`)
   - `php artisan newsletter:brevo-send "Objet" --body="Texte"` — campagne API avec lien de désinscription (`--file=`, `--limit=`, `--dry-run`)
-- [ ] Test d'envoi réussi depuis `/admin/emails`
+- [ ] Test d'envoi réussi depuis `ADMIN_PATH/e-mails`
 
 ### Vérifications fonctionnelles
 
 - [ ] Soumettre une offre sur `/emplois/soumettre` → l'admin et le recruteur doivent recevoir un mail
 - [ ] S'inscrire à la newsletter → e-mail de **confirmation** reçu → cliquer « Confirmer » → e-mail de bienvenue
-- [ ] Envoyer une campagne depuis `/admin/newsletter` → le mail contient le lien « Se désinscrire » fonctionnel
+- [ ] Envoyer une campagne depuis `ADMIN_PATH/newsletter` → le mail contient le lien « Se désinscrire » fonctionnel
+
+## 3b. Services externes (à configurer dans l'admin après mise en ligne)
+
+Tout se règle dans **Admin → Intégrations & API** et **Apparence** — aucune clé dans `.env` requise :
+
+- [ ] **reCAPTCHA** (anti-spam Contact + offres) : clés « Case à cocher v2 » sur google.com/recaptcha (ajouter le domaine de prod)
+- [ ] **Scores en direct** : clé gratuite API-Football sur dashboard.api-football.com (100 req/jour)
+- [ ] **Coordonnées** : adresse/téléphone/e-mail/horaires dans Apparence → affichés sur `/contact` + footer + carte Maps
+- [ ] **Analytics** : GA4 ou Matomo — **chargés uniquement après consentement** (bannière cookies)
+- [ ] **Réseaux sociaux** : URLs dans Intégrations (SEO `sameAs`)
+- [ ] **Mentions légales** : remplir éditeur/directeur/hébergeur dans Apparence ou paramètres légaux
 
 ## 4. HTTPS
 
@@ -79,6 +92,7 @@ Deux façons de configurer — **la page admin est recommandée** (modifiable sa
 
 - [ ] Changer le mot de passe admin (`/profile` une fois connecté)
 - [ ] **Activer la 2FA** pour chaque compte admin/éditeur : `/profile` → « Configurer la 2FA » → scanner/entrer le secret dans Google Authenticator, Authy ou 1Password
+- [ ] **Note accès** : l'URL admin (`ADMIN_PATH`) n'est affichée nulle part — la communiquer uniquement aux comptes autorisés. Raccourci : `Ctrl+Alt+A` sur le site.
 - [ ] Vérifier les comptes : `php artisan tinker` → `App\Models\User::all(['name','email','role'])`
 - [ ] Supprimer les comptes de test
 
@@ -116,17 +130,22 @@ Deux façons de configurer — **la page admin est recommandée** (modifiable sa
 
 ## 11. Tests post-déploiement
 
-- [ ] Page d'accueil 200, articles, rubriques, `/emplois`, `/contact`, pages légales
+- [ ] Page d'accueil 200, articles, rubriques, `/rubriques`, `/scores`, `/emplois`, `/contact`, pages légales
+- [ ] **Bannière cookies** visible au premier chargement → accepter → analytics chargés ; refuser → aucun traceur
+- [ ] `/admin` → 404 animée ; `ADMIN_PATH` → login → dashboard
+- [ ] Centre d'aide admin accessible (`ADMIN_PATH/aide`)
+- [ ] `/scores` : avec clé API-Sports → matchs du jour ; sans clé → message discret
+- [ ] `/contact` : coordonnées + carte Maps visibles (si remplies dans Apparence)
 - [ ] Recherche avec mot-clé (FULLTEXT MySQL actif)
-- [ ] Soumission d'une offre → badge « En attente » dans `/admin/moderation` → publication
+- [ ] Soumission d'une offre → badge « En attente » dans `ADMIN_PATH/moderation` → publication
 - [ ] Réponse rédaction à un commentaire → visible en « La rédaction » sur l'article
-- [ ] 2FA : login → `/admin` → demande du code → accès après vérification
+- [ ] 2FA : login → URL secrète → demande du code → accès après vérification
 - [ ] Galerie photo article : clic → visionneuse plein écran
 - [ ] Mode sombre, sélecteur FR/EN, menu mobile, apercu admin multi-appareils
 - [ ] Page 404 personnalisée sur une URL inexistante
 - [ ] E-mail de confirmation newsletter reçu + inscription confirmée
-- [ ] E-mail de test SMTP envoyé depuis `/admin/emails`
-- [ ] Liens du footer : ajouter un lien test dans `/admin/footer-links` → visible dans le footer public
+- [ ] E-mail de test SMTP envoyé depuis `ADMIN_PATH/e-mails`
+- [ ] Liens du footer : ajouter un lien test dans `ADMIN_PATH/footer-links` → visible dans le footer public
 
 ## Fichiers utiles du projet
 
@@ -136,6 +155,10 @@ Deux façons de configurer — **la page admin est recommandée** (modifiable sa
 - Traductions interface : `backend/config/ui.php`
 - Backup : `backend/app/Console/Commands/BackupDatabase.php`
 - Copie SQLite→MySQL : `backend/scripts/copy-sqlite-to-mysql.php`
+- Pages d'erreur : `backend/resources/views/errors/` (403, 404, 500, 503)
+- Scores : `backend/app/Services/SportsScoreService.php`
+- Centre d'aide admin : `resources/views/admin/help.blade.php`
+- Bannière cookies : `resources/views/public/partials/cookie-banner.blade.php`
 - 2FA : `backend/app/Support/Totp.php`, `backend/app/Http/Middleware/RequireTwoFactor.php`, `resources/views/profile/two-factor.blade.php`
 - Modération : `backend/app/Http/Controllers/Admin/ModerationController.php`
 - E-mails : `resources/views/emails/transactional.blade.php`, `newsletter.blade.php`

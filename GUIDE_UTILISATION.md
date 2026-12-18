@@ -32,16 +32,17 @@
 **Le Patriote** est un site d'actualités complet composé de :
 
 - un **site public** en français (avec version anglaise) : actualités, rubriques, emplois, contact, newsletter ;
-- un **back-office** sur `/admin` : toute la rédaction, la modération et la configuration ;
-- des **automatisations** : import RSS, publication programmée, newsletter, sauvegardes.
+- un **back-office** à **URL secrète** : toute la rédaction, la modération et la configuration ;
+- des **automatisations** : import RSS, publication programmée, newsletter, sauvegardes ;
+- des **pages utilitaires** : `/rubriques`, `/scores`, `/emplois`, `/contact`, pages légales.
 
 ### Les 3 espaces de travail
 
 | Espace | URL | Qui |
 |---|---|---|
 | Site public | `/` | Tout le monde |
-| Administration | `/admin` | Rédacteurs et admins |
-| Pages utilitaires | `/rubriques`, `/emplois`, `/contact`, `/mentions-legales`… | Public |
+| Administration | **URL secrète** (ex. `/espace-redaction`, configurable via `ADMIN_PATH`) | Rédacteurs et admins |
+| Pages utilitaires | `/rubriques`, `/scores`, `/emplois`, `/contact`, `/mentions-legales`… | Public |
 
 ---
 
@@ -89,11 +90,21 @@
 
 ---
 
+## 2bis. Scores en direct et pages légales
+
+- **`/scores`** : tous les matchs de football du jour, toutes compétitions confondues, regroupés par championnat — en direct (minute), à venir (heure), terminés (score). L'accueil affiche un bloc « Scores en direct » quand des matchs sont en cours.
+- Activation : clé gratuite API-Football dans **Admin → Intégrations & API → Scores football** (100 req/jour, cache 15 min).
+- **Bannière cookies** : au premier chargement, le lecteur choisit « Tout accepter » ou « Refuser ». Le choix se change via le lien **Cookies** en bas de page. Les analytics (GA4/Matomo) ne se chargent qu'après consentement.
+- **Pages légales** : `/mentions-legales`, `/confidentialite` (politique complète : données, durées, sous-traitants, droits), `/cgu`.
+
 ## 3. Se connecter à l'administration
 
-1. Allez sur `/admin`
+> ⚠️ **L'URL de l'administration est secrète** : elle n'apparaît nulle part sur le site (ni footer, ni menu). L'ancienne adresse `/admin` renvoie une page 404. Demandez l'URL à l'administrateur — en production elle sera un chemin personnalisé (ex. `/redaction-…`).
+
+1. Allez sur l'URL secrète de l'admin
 2. Connectez-vous avec votre e-mail et mot de passe
 3. Si la **double authentification (2FA)** est activée sur votre compte, entrez le code à 6 chiffres de votre application (Google Authenticator, etc.)
+4. **Raccourci** : depuis n'importe quelle page du site public, `Ctrl`+`Alt`+`A` ouvre directement la page de connexion admin
 
 > L'admin est accessible uniquement aux comptes autorisés. Les visiteurs du site public ne voient pas l'admin.
 
@@ -101,7 +112,7 @@
 
 ## 4. Le tableau de bord admin
 
-Le tableau de bord (`/admin`) affiche en un coup d'œil :
+Le tableau de bord (`URL_secrète`) affiche en un coup d'œil :
 
 - **Contenu en attente** : articles brouillons, commentaires et offres à modérer
 - **Badge dans l'onglet navigateur** : le nombre d'éléments à modérer s'affiche sur l'onglet (ex. `(3) Admin`)
@@ -116,6 +127,10 @@ Le tableau de bord (`/admin`) affiche en un coup d'œil :
 | `M` | Modération |
 | `D` | Tableau de bord |
 | `Ctrl+S` | Enregistrer un brouillon |
+
+### Centre d'aide intégré
+
+Le menu **« Centre d'aide »** (icône `?` dans la barre latérale) ouvre 14 tutoriels pas à pas avec captures illustrées et flèches : rédaction, rubriques, modération, emplois, newsletter, pronostics, scores, paramètres, intégrations, utilisateurs, sources RSS, publicité, footer et dépannage.
 
 ---
 
@@ -160,14 +175,14 @@ Le tableau de bord (`/admin`) affiche en un coup d'œil :
 
 ## 6. Gérer les rubriques et les sources RSS
 
-### Rubriques (`/admin/categories`)
+### Rubriques (`URL_secr�te/categories`)
 
 - Créer, renommer, réorganiser les rubriques
 - **Sous-rubriques** : indiquez une rubrique parente (ex. Éducation dans Société)
 - Champ **ordre** pour choisir l'ordre d'affichage dans le menu
 - Case **active** pour masquer une rubrique sans la supprimer
 
-### Sources RSS (`/admin/sources`)
+### Sources RSS (`URL_secr�te/sources`)
 
 - Ajoutez un flux (URL RSS) avec : catégorie par défaut, pays, langue
 - Une source doit être **active ET vérifiée** pour être importée
@@ -208,7 +223,7 @@ Le tableau de bord (`/admin`) affiche en un coup d'œil :
 
 ## 9. Newsletter et e-mails
 
-### Page Newsletter (`/admin/newsletter`)
+### Page Newsletter (`URL_secr�te/newsletter`)
 
 - **Abonnés** : liste, statuts (confirmé / en attente / désinscrit), **export CSV**
 - **Envoyer une campagne** : objet + message → choix des destinataires → envoi via Brevo
@@ -219,7 +234,7 @@ Le tableau de bord (`/admin`) affiche en un coup d'œil :
 - `php artisan newsletter:brevo-sync` : importe les contacts/listes Brevo
 - `php artisan newsletter:brevo-send "Objet" --body="..." --dry-run` : campagne depuis la ligne de commande
 
-### E-mails transactionnels (`/admin/emails`)
+### E-mails transactionnels (`URL_secr�te/emails`)
 
 - Configuration SMTP (Brevo recommandé) : hôte, port, identifiant, clé SMTP, chiffrement, expéditeur
 - **Bouton de test** pour vérifier l'envoi
@@ -240,8 +255,8 @@ Le tableau de bord (`/admin`) affiche en un coup d'œil :
 
 ## 11. Publicités et breaking news
 
-- **Publicités** (`/admin/advertisements`) : bannières image + lien, position et ordre d'affichage, dates de diffusion
-- **Breaking news** (`/admin/breaking-news`) : textes du fil défilant + libellé (« FLASH INFO »…), ordre d'affichage, activation
+- **Publicités** (`URL_secr�te/advertisements`) : bannières image + lien, position et ordre d'affichage, dates de diffusion
+- **Breaking news** (`URL_secr�te/breaking-news`) : textes du fil défilant + libellé (« FLASH INFO »…), ordre d'affichage, activation
 
 ---
 
@@ -318,10 +333,10 @@ Commandes utiles en manuel : `php artisan schedule:run`, `php artisan backup:dat
 | Page blanche / erreur 500 après modif | `php artisan view:clear` dans `backend/` |
 | Styles ou JS cassés | `npm run build` **depuis `backend/`** |
 | Modifications invisibles | `Ctrl+Shift+R` (cache navigateur) |
-| E-mails non reçus | Vérifier `/admin/emails` + tester l'envoi |
+| E-mails non reçus | Vérifier `URL_secr�te/emails` + tester l'envoi |
 | Connexion impossible | Vérifier identifiants + 2FA ; `php artisan admin:promote` si besoin |
 | Images lourdes | `php artisan images:optimize` (déjà auto à l'upload) |
-| RSS ne s'importe pas | Vérifier que la source est active **et** vérifiée dans `/admin/sources` |
+| RSS ne s'importe pas | Vérifier que la source est active **et** vérifiée dans `URL_secr�te/sources` |
 
 ---
 

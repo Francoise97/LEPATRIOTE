@@ -26,12 +26,13 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PublicController::class, 'index'])->name('home');
 Route::get('/sitemap.xml', [PublicController::class, 'sitemap'])->name('sitemap');
 Route::get('/feed.xml', [PublicController::class, 'feed'])->name('feed');
-Route::get('/robots.txt', fn () => response("User-agent: *\nDisallow:\n\nSitemap: ".route('sitemap')."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']))->name('robots');
+Route::get('/robots.txt', [PublicController::class, 'robots'])->name('robots');
 Route::get('/article/{slug}', [PublicController::class, 'show'])->name('article.show');
 Route::post('/article/{slug}/comment', [CommentController::class, 'store'])->name('article.comment');
 Route::post('/article/{article}/like', [ArticleLikeController::class, 'toggle'])->middleware('throttle:30,1')->name('article.like');
 Route::get('/category/{slug}', [PublicController::class, 'category'])->name('category.show');
 Route::get('/rubriques', [PublicController::class, 'rubriques'])->name('rubriques');
+Route::get('/scores', [PublicController::class, 'scores'])->name('scores');
 Route::get('/emplois', [PublicController::class, 'jobs'])->name('jobs.index');
 Route::get('/emplois/soumettre', [PublicController::class, 'jobSubmitForm'])->name('jobs.submit');
 Route::post('/emplois/soumettre', [PublicController::class, 'jobSubmit'])->name('jobs.submit.store');
@@ -41,15 +42,21 @@ Route::get('/newsletter/confirm/{token}', [NewsletterController::class, 'confirm
 Route::get('/newsletter/unsubscribe/{token}', [NewsletterController::class, 'unsubscribe'])->name('newsletter.unsubscribe');
 Route::get('/contact', [PublicController::class, 'contact'])->name('contact');
 Route::post('/contact', [PublicController::class, 'contactStore'])->name('contact.store');
-Route::get('/mentions-legales', fn () => app(PublicController::class)->legal('mentions-legales'))->name('legal.mentions');
-Route::get('/confidentialite', fn () => app(PublicController::class)->legal('confidentialite'))->name('legal.confidentialite');
-Route::get('/cgu', fn () => app(PublicController::class)->legal('cgu'))->name('legal.cgu');
+Route::get('/mentions-legales', [PublicController::class, 'legalMentions'])->name('legal.mentions');
+Route::get('/confidentialite', [PublicController::class, 'legalConfidentialite'])->name('legal.confidentialite');
+Route::get('/cgu', [PublicController::class, 'legalCgu'])->name('legal.cgu');
 
-Route::get('/admin', [AdminController::class, 'index'])
+$adminPath = trim((string) config('app.admin_path', 'admin'), '/') ?: 'admin';
+
+Route::get('/'.$adminPath, [AdminController::class, 'index'])
     ->middleware(['auth', 'editor', 'two-factor'])
     ->name('dashboard');
 
-Route::prefix('admin')->name('admin.')->middleware(['auth', 'two-factor'])->group(function () {
+Route::get('/'.$adminPath.'/aide', [AdminController::class, 'help'])
+    ->middleware(['auth', 'editor', 'two-factor'])
+    ->name('admin.help');
+
+Route::prefix($adminPath)->name('admin.')->middleware(['auth', 'two-factor'])->group(function () {
     Route::get('/preview', SitePreviewController::class)->name('preview');
     Route::get('/settings', [SiteSettingsController::class, 'edit'])->name('settings.edit');
     Route::put('/settings', [SiteSettingsController::class, 'update'])->name('settings.update');

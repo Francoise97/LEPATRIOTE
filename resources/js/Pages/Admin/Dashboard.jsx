@@ -1,7 +1,8 @@
 import React from 'react';
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 
 export default function Dashboard() {
+    const { adminPath = '/espace-redaction' } = usePage().props;
     return (
         <div style={{ padding: '32px' }}>
             <h1 style={{ fontSize: '32px', marginBottom: '24px' }}>Tableau de bord Admin</h1>
@@ -25,7 +26,7 @@ export default function Dashboard() {
 
             <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
                 <h2 style={{ marginBottom: '16px' }}>Actions rapides</h2>
-                <Link href="/admin/articles/create" style={{ display: 'inline-block', backgroundColor: '#3b82f6', color: 'white', padding: '12px 24px', borderRadius: '6px', textDecoration: 'none' }}>
+                <Link href={`${adminPath}/articles/create`} style={{ display: 'inline-block', backgroundColor: '#3b82f6', color: 'white', padding: '12px 24px', borderRadius: '6px', textDecoration: 'none' }}>
                     Créer un article
                 </Link>
             </div>

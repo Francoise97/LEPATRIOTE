@@ -3,7 +3,7 @@
 @section('content')
 <h1>Pronostics</h1>
 <p style="color: #6b756f; margin-top: -12px;">Matchs et probabilités affichés sur la page d'accueil</p>
-<a href="/admin/pronostics/create" style="display: inline-block; background: #16201a; color: white; padding: 12px 24px; text-decoration: none; margin-bottom: 24px; border-radius: 6px;">Ajouter un pronostic</a>
+<a href="/{{ config('app.admin_path') }}/pronostics/create" style="display: inline-block; background: #16201a; color: white; padding: 12px 24px; text-decoration: none; margin-bottom: 24px; border-radius: 6px;">Ajouter un pronostic</a>
 
 <table style="width: 100%; border-collapse: collapse; background: white;">
     <thead>
@@ -30,8 +30,8 @@
                 @endif
             </td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">
-                <a href="/admin/pronostics/{{ $pronostic->id }}/edit" style="color: #16201a; margin-right: 16px;">Modifier</a>
-                <form method="POST" action="/admin/pronostics/{{ $pronostic->id }}" style="display: inline;">
+                <a href="/{{ config('app.admin_path') }}/pronostics/{{ $pronostic->id }}/edit" style="color: #16201a; margin-right: 16px;">Modifier</a>
+                <form method="POST" action="/{{ config('app.admin_path') }}/pronostics/{{ $pronostic->id }}" style="display: inline;">
                     @csrf
                     @method('DELETE')
                     <button type="submit" style="background: none; border: none; color: #c8202f; cursor: pointer;">Supprimer</button>

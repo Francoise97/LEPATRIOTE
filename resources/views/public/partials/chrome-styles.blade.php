@@ -75,9 +75,7 @@
         .dd-caret { display: none; }
         .dd a { display: block; padding: 10px 16px; font-size: 14px; color: var(--ink); text-decoration: none; }
         .dd a:hover { background: var(--green-soft); color: var(--green); }
-        .admin-lock { display: inline-flex; align-items: center; margin-left: 10px; color: #b8c4bc; opacity: .65; vertical-align: -2px; transition: opacity .25s, color .25s; }
-        .admin-lock:hover { opacity: 1; color: #fff; }
-        .admin-lock svg { width: 14px; height: 14px; }
+        /* admin access: hidden — secret URL + keyboard shortcut */
 
         /* Pied de page */
         .site-footer { position: relative; overflow: hidden; margin-top: 30px; background: linear-gradient(180deg,#0f2a1c,#0a1c13); color: #b8c4bc; font-size: 14px; border-radius: 32px 32px 0 0; }

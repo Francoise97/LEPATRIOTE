@@ -32,14 +32,18 @@
 - Articles avec compteur de vues, commentaires modérés et likes
 - Rubriques par catégorie avec pagination
 - Page **Emplois & Stages** : offres d'emploi, soumission d'offres par les recruteurs
-- Formulaire de **contact** avec réception en admin
+- Formulaire de **contact** avec réception en admin + **reCAPTCHA** anti-spam
+- **Scores en direct** : page `/scores` — tous les matchs du jour via API-Sports, toutes compétitions
+- **Pages d'erreur animées** (403, 404, 500, 503) + **bannière cookies** avec politique de confidentialité complète
 - **Newsletter** : inscription avec double opt-in, désinscription par lien unique
 - **SEO complet** : données structurées JSON-LD (NewsArticle, Breadcrumb, Organization), sitemap enrichi, Open Graph
 - **Mode sombre** automatique + **responsive** mobile/tablette/desktop
 - Partage multi-écrans intégré à l'admin (aperçu réaliste PC, tablette, smartphone)
 
-### ⚙️ Back-office admin (`/admin`)
-- **Rédaction** : CRUD articles avec éditeur riche, images optimisées, publication programmée, duplication, brouillons, raccourcis clavier, compteur de mots
+### ⚙️ Back-office admin (URL secrète via `ADMIN_PATH`)
+- **URL personnalisée** : l'admin n'est pas sur `/admin` — le chemin est défini par `ADMIN_PATH` dans `.env` (ex. `/espace-redaction`), accessible par le raccourci `Ctrl+Alt+A`
+- **Centre d'aide intégré** : 14 tutoriels illustrés avec flèches (rédaction, modération, intégrations, dépannage)
+- **Rédaction** : CRUD articles avec éditeur riche, images optimisées, publication programmée, duplication, brouillons, raccourcis clavier, compteur de mots, type « Pointe de vue »
 - **Modération unifiée** : commentaires, offres d'emploi et messages de contact sur une seule page — actions en masse, filtres, badge de notification dans l'onglet navigateur
 - **Sources RSS** : agrégation de flux externes (Le Monde, Togo First…) en brouillons, déduplication, mapping des catégories
 - **Newsletter** : abonnés, campagnes, exports CSV, génération de contenu par IA, synchronisation Brevo
@@ -111,7 +115,7 @@ php artisan storage:link
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Le site est accessible sur `http://127.0.0.1:8000` et l'admin sur `/admin`.
+Le site est accessible sur `http://127.0.0.1:8000` et l'admin sur le chemin défini par `ADMIN_PATH` (ex. `/espace-redaction`) — aucun lien public ne mène à l'admin.
 
 ## Commandes utiles
 

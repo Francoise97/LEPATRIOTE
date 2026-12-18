@@ -3,7 +3,7 @@
 @section('content')
 <h1>Créer une catégorie</h1>
 
-<form method="POST" action="/admin/categories" style="background: white; padding: 24px; border-radius: 8px;">
+<form method="POST" action="/{{ config('app.admin_path') }}/categories" style="background: white; padding: 24px; border-radius: 8px;">
     @csrf
     
     <div style="margin-bottom: 16px;">

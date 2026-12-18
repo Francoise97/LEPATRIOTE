@@ -3,7 +3,7 @@
 @section('content')
 <h1>{{ $pronostic->exists ? 'Modifier le pronostic' : 'Ajouter un pronostic' }}</h1>
 
-<form method="POST" action="{{ $pronostic->exists ? '/admin/pronostics/'.$pronostic->id : '/admin/pronostics' }}" style="max-width: 640px; background: white; padding: 24px; border-radius: 8px;">
+<form method="POST" action="{{ $pronostic->exists ? url(config('app.admin_path').'/pronostics/'.$pronostic->id) : url(config('app.admin_path').'/pronostics') }}" style="max-width: 640px; background: white; padding: 24px; border-radius: 8px;">
     @csrf
     @if($pronostic->exists) @method('PUT') @endif
 
@@ -99,6 +99,6 @@
     <button type="submit" style="background: #16201a; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">
         {{ $pronostic->exists ? 'Enregistrer' : 'Publier' }}
     </button>
-    <a href="/admin/pronostics" style="margin-left: 12px; color: #16201a;">Annuler</a>
+    <a href="{{ url(config('app.admin_path').'/pronostics') }}" style="margin-left: 12px; color: #16201a;">Annuler</a>
 </form>
 @endsection

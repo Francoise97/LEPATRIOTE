@@ -2,7 +2,7 @@
 
 @section('content')
 <h1>Utilisateurs</h1>
-<a href="/admin/users/create" style="display: inline-block; background: #16201a; color: white; padding: 12px 24px; text-decoration: none; margin-bottom: 24px; border-radius: 6px;">Créer un utilisateur</a>
+<a href="/{{ config('app.admin_path') }}/users/create" style="display: inline-block; background: #16201a; color: white; padding: 12px 24px; text-decoration: none; margin-bottom: 24px; border-radius: 6px;">Créer un utilisateur</a>
 
 <table style="width: 100%; border-collapse: collapse; background: white;">
     <thead>
@@ -22,9 +22,9 @@
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $user->role }}</td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $user->is_active ? 'Actif' : 'Inactif' }}</td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">
-                <a href="/admin/users/{{ $user->id }}/edit" style="color: #16201a; margin-right: 16px;">Modifier</a>
+                <a href="/{{ config('app.admin_path') }}/users/{{ $user->id }}/edit" style="color: #16201a; margin-right: 16px;">Modifier</a>
                 @if($user->id !== auth()->id())
-                <form method="POST" action="/admin/users/{{ $user->id }}" style="display: inline;">
+                <form method="POST" action="/{{ config('app.admin_path') }}/users/{{ $user->id }}" style="display: inline;">
                     @csrf
                     @method('DELETE')
                     <button type="submit" style="background: none; border: none; color: #c8202f; cursor: pointer;">Supprimer</button>

@@ -27,15 +27,6 @@ function HeartIcon() {
     );
 }
 
-function LockIcon() {
-    return (
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="4" y="10" width="16" height="11" rx="2" />
-            <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
-        </svg>
-    );
-}
-
 function CloseIcon() {
     return (
         <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -215,6 +206,7 @@ export default function Welcome({
     jobOffers = [],
     pronostics = [],
     pronosticStats = null,
+    liveScores = [],
     breakingItems = [],
     breakingLabel = 'FLASH INFO',
     categories = [],
@@ -384,6 +376,63 @@ export default function Welcome({
         return () => observer.disconnect();
     }, []);
 
+    const [cookieConsent, setCookieConsent] = useState(() => {
+        try { return JSON.parse(localStorage.getItem('lp_cookie_consent') || '{}').choice || null; } catch { return null; }
+    });
+    const [cookieBannerOpen, setCookieBannerOpen] = useState(cookieConsent === null);
+    const analyticsLoadedRef = React.useRef(false);
+
+    useEffect(() => {
+        if (cookieConsent !== 'accepted' || analyticsLoadedRef.current) return;
+        analyticsLoadedRef.current = true;
+        if (analytics.ga_id) {
+            const s = document.createElement('script');
+            s.async = true;
+            s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(analytics.ga_id)}`;
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', analytics.ga_id);
+        }
+        if (analytics.matomo_url && analytics.matomo_id) {
+            window._paq = window._paq || [];
+            window._paq.push(['trackPageView']);
+            window._paq.push(['enableLinkTracking']);
+            const u = `${analytics.matomo_url.replace(/\/$/, '')}/`;
+            window._paq.push(['setTrackerUrl', u + 'matomo.php']);
+            window._paq.push(['setSiteId', analytics.matomo_id]);
+            const d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+            g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
+        }
+    }, [cookieConsent, analytics]);
+
+    useEffect(() => {
+        const onSettings = () => setCookieBannerOpen(true);
+        document.addEventListener('lp:cookie-settings', onSettings);
+        return () => document.removeEventListener('lp:cookie-settings', onSettings);
+    }, []);
+
+    const chooseCookieConsent = (choice) => {
+        try { localStorage.setItem('lp_cookie_consent', JSON.stringify({ choice, ts: Date.now() })); } catch {}
+        setCookieConsent(choice);
+        setCookieBannerOpen(false);
+        document.dispatchEvent(new CustomEvent('lp:consent', { detail: choice }));
+    };
+
+    useEffect(() => {
+        if (!adminUrl) return undefined;
+        const onKey = (event) => {
+            if (!(event.ctrlKey && event.altKey && event.key.toLowerCase() === 'a')) return;
+            const target = event.target;
+            if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+            event.preventDefault();
+            window.location.href = adminUrl;
+        };
+        document.addEventListener('keydown', onKey);
+        return () => document.removeEventListener('keydown', onKey);
+    }, [adminUrl]);
+
     return (
         <>
             <Head title={seo.name ? `Accueil — ${seo.name}` : 'Accueil'}>
@@ -421,15 +470,6 @@ export default function Welcome({
                             },
                         ],
                     })}</script>
-                )}
-                {analytics.ga_id && (
-                    <>
-                        <script async src={`https://www.googletagmanager.com/gtag/js?id=${analytics.ga_id}`} />
-                        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${analytics.ga_id}');` }} />
-                    </>
-                )}
-                {analytics.matomo_url && analytics.matomo_id && (
-                    <script dangerouslySetInnerHTML={{ __html: `var _paq=_paq||[];_paq.push(['trackPageView']);_paq.push(['enableLinkTracking']);(function(){var u='${analytics.matomo_url.replace(/\/$/, '')}/';_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setSiteId','${analytics.matomo_id}']);var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=true;g.src=u+'matomo.js';s.parentNode.insertBefore(g,s);})();` }} />
                 )}
             </Head>
 
@@ -598,6 +638,7 @@ export default function Welcome({
                                     ><span className="mi" aria-hidden="true">expand_more</span></button>
                                 </li>
                             )}
+                            <li><a href="/scores">Scores</a></li>
                             <li><a href="/emplois">{ui['nav.jobs'] || 'Emplois & Stages'}</a></li>
                         </ul>
                     </div>
@@ -718,6 +759,21 @@ export default function Welcome({
                                 </div>
                             </section>
                         ))}
+
+                        {liveScores.length > 0 && (
+                            <section className="sec rev" aria-labelledby="scores-heading">
+                                <h2 id="scores-heading">Scores en direct <a href="/scores">Tous les scores</a></h2>
+                                <div className="scores-live">
+                                    {liveScores.map((match, index) => (
+                                        <a key={`${match.league}-${match.home}-${index}`} href="/scores" className="sc-row">
+                                            <span className="sc-league">{match.country ? `${match.country} · ` : ''}{match.league}</span>
+                                            <span className="sc-match">{match.home}<b>{match.homeScore ?? 0} – {match.awayScore ?? 0}</b>{match.away}</span>
+                                            <span className="sc-min">{match.statusLabel}</span>
+                                        </a>
+                                    ))}
+                                </div>
+                            </section>
+                        )}
 
                         {pronostics.length > 0 && (
                             <section className="sec rev" aria-labelledby="pronostics-heading">
@@ -924,17 +980,29 @@ export default function Welcome({
                             <a href="/mentions-legales">{ui['footer.legal_mentions'] || 'Mentions légales'}</a>
                             <a href="/confidentialite">{ui['footer.legal_privacy'] || 'Confidentialité'}</a>
                             <a href="/cgu">{ui['footer.legal_cgu'] || 'Conditions d’utilisation'}</a>
+                            <a href="#" onClick={(e) => { e.preventDefault(); setCookieBannerOpen(true); }}>Cookies</a>
                         </div>
                     </div>
                     <div className="w c">
                         © {new Date().getFullYear()} Le Patriote — Tous droits réservés.
-                        <a className="admin-lock" href={adminUrl} aria-label="Administration" title="Administration">
-                            <LockIcon />
-                        </a>
                     </div>
                 </footer>
 
                 <button id="up" className={showTop ? 's' : ''} type="button" aria-label={ui['common.back_to_top'] || 'Retour en haut'} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span className="mi" aria-hidden="true">arrow_upward</span></button>
+
+                {cookieBannerOpen && (
+                    <div className="lp-cookie show" role="dialog" aria-live="polite" aria-label="Consentement aux cookies">
+                        <div className="lp-cookie-text">
+                            <strong>Cookies &amp; données personnelles</strong>
+                            {' '}Nous utilisons des cookies techniques nécessaires au site et, avec votre accord, des cookies de mesure d’audience (Google Analytics / Matomo).
+                            {' '}<a href="/confidentialite">Politique de confidentialité</a>
+                        </div>
+                        <div className="lp-cookie-actions">
+                            <button type="button" className="lp-cookie-btn lp-cookie-refuse" onClick={() => chooseCookieConsent('refused')}>Refuser</button>
+                            <button type="button" className="lp-cookie-btn lp-cookie-accept" onClick={() => chooseCookieConsent('accepted')}>Tout accepter</button>
+                        </div>
+                    </div>
+                )}
             </div>
         </>
     );

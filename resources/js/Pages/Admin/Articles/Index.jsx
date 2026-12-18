@@ -1,12 +1,13 @@
 import React from 'react';
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 
 export default function Index({ articles }) {
+    const { adminPath = '/espace-redaction' } = usePage().props;
     return (
         <div style={{ padding: '32px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
                 <h1 style={{ fontSize: '32px', margin: 0 }}>Articles</h1>
-                <Link href="/admin/articles/create" style={{ backgroundColor: '#3b82f6', color: 'white', padding: '12px 24px', borderRadius: '6px', textDecoration: 'none' }}>
+                <Link href={`${adminPath}/articles/create`} style={{ backgroundColor: '#3b82f6', color: 'white', padding: '12px 24px', borderRadius: '6px', textDecoration: 'none' }}>
                     Créer un article
                 </Link>
             </div>
@@ -45,7 +46,7 @@ export default function Index({ articles }) {
                                         </span>
                                     </td>
                                     <td style={{ padding: '12px 16px' }}>
-                                        <Link href={`/admin/articles/${article.id}/edit`} style={{ color: '#3b82f6', textDecoration: 'none', marginRight: '16px' }}>
+                                        <Link href={`${adminPath}/articles/${article.id}/edit`} style={{ color: '#3b82f6', textDecoration: 'none', marginRight: '16px' }}>
                                             Modifier
                                         </Link>
                                     </td>

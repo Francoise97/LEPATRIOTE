@@ -99,24 +99,86 @@
                 <p>Toute personne mentionnée dans un article et souhaitant exercer son droit de réponse peut le faire via le <a href="{{ route('contact') }}">formulaire de contact</a>. Les demandes seront traitées dans les meilleurs délais.</p>
 
             @elseif($page === 'confidentialite')
-                <h2>Données collectées</h2>
-                <p>Dans le cadre de son fonctionnement, {{ config('site.name') }} collecte les données suivantes :</p>
+                <p><em>Dernière mise à jour : {{ now()->format('d/m/Y') }}. La présente politique décrit comment {{ config('site.name') }} collecte, utilise et protège vos données personnelles, conformément à la réglementation applicable en matière de protection des données.</em></p>
+
+                <h2>1. Responsable du traitement</h2>
+                <p>Le responsable de vos données personnelles est <strong>{{ $legalInfo['publisher'] ?: config('site.name') }}</strong>, éditeur du site.
+                @if($legalInfo['address'])<br>Adresse : {{ $legalInfo['address'] }}.@endif
+                @if($legalInfo['email'])<br>Contact vie privée : <a href="mailto:{{ $legalInfo['email'] }}">{{ $legalInfo['email'] }}</a>.@endif
+                @if(!$legalInfo['email'])<br>Contact vie privée : via le <a href="{{ route('contact') }}">formulaire de contact</a>.@endif
+                </p>
+
+                <h2>2. Données personnelles collectées</h2>
+                <p>Nous collectons uniquement les données nécessaires au fonctionnement du site et aux services que vous utilisez :</p>
                 <ul>
-                    <li><strong>Newsletter :</strong> votre adresse e-mail, pour vous envoyer nos newsletters.</li>
-                    <li><strong>Commentaires :</strong> votre nom et votre adresse e-mail (non publiée), pour modérer et répondre à vos commentaires.</li>
-                    <li><strong>Formulaire de contact :</strong> votre nom, e-mail et message, pour vous répondre.</li>
-                    <li><strong>Offres d’emploi :</strong> les informations fournies par les recruteurs pour publier et modérer les annonces.</li>
-                    <li><strong>Données techniques :</strong> journaux de connexion anonymes (adresse IP, navigateur, pages consultées) à des fins de sécurité et de mesure d’audience.</li>
+                    <li><strong>Newsletter :</strong> votre adresse e-mail, votre consentement à recevoir nos envois, la date d’inscription et le statut de confirmation (double opt-in).</li>
+                    <li><strong>Commentaires :</strong> votre nom (public), votre adresse e-mail (jamais affichée), le contenu de votre commentaire et son statut de modération.</li>
+                    <li><strong>Formulaire de contact :</strong> votre nom, votre adresse e-mail et le contenu de votre message.</li>
+                    <li><strong>Soumission d’offre d’emploi :</strong> les informations fournies par le recruteur (organisme, contact, contenu de l’annonce).</li>
+                    <li><strong>Compte utilisateur (rédaction) :</strong> nom, adresse e-mail et préférences de compte. L’activation de la double authentification ajoute un secret TOTP stocké de façon chiffrée.</li>
+                    <li><strong>Données techniques :</strong> journaux de connexion anonymisés (adresse IP tronquée, navigateur, pages consultées, date), cookies techniques de session et, avec votre consentement, des cookies de mesure d’audience.</li>
+                </ul>
+                <p>Nous ne collectons pas de données sensibles (santé, opinions politiques, origines ethniques, etc.) et ne demandons pas de données de paiement sur ce site.</p>
+
+                <h2>3. Finalités et bases légales</h2>
+                <ul>
+                    <li><strong>Publier les contenus que vous soumettez</strong> (commentaires, offres, messages) — exécution du service demandé.</li>
+                    <li><strong>Vous répondre</strong> via le formulaire de contact ou les commentaires — intérêt légitime à traiter vos demandes.</li>
+                    <li><strong>Envoyer la newsletter</strong> — votre consentement libre, spécifique et révocable à tout moment via le lien de désinscription présent dans chaque e-mail.</li>
+                    <li><strong>Mesurer l’audience</strong> (Google Analytics ou Matomo) — votre consentement, recueilli via la bannière de cookies.</li>
+                    <li><strong>Sécuriser le site</strong> (anti-spam reCAPTCHA, protection des formulaires, journaux techniques) — intérêt légitime.</li>
+                    <li><strong>Respecter nos obligations légales</strong> (traçabilité des contenus, conservation des journaux).</li>
                 </ul>
 
-                <h2>Utilisation des données</h2>
-                <p>Vos données sont utilisées exclusivement pour : publier les contenus que vous soumettez, répondre à vos messages, envoyer la newsletter (avec votre consentement) et assurer la sécurité du site. Elles ne sont ni vendues ni partagées avec des tiers à des fins commerciales.</p>
+                <h2>4. Cookies et traceurs</h2>
+                <p>Le site utilise deux catégories de cookies :</p>
+                <ul>
+                    <li><strong>Cookies strictement nécessaires</strong> (toujours actifs, non désactivables) : session de connexion, jeton de sécurité CSRF, souvenir de vos préférences de cookies et de thème.</li>
+                    <li><strong>Cookies de mesure d’audience</strong> (uniquement si vous cliquez « Tout accepter » dans la bannière) : Google Analytics 4 et/ou Matomo — statistiques de visites anonymisées ou pseudonymisées.</li>
+                </ul>
+                <p>La bannière s’affiche lors de votre première visite. Votre choix est conservé 12 mois dans votre navigateur (cookie local). Vous pouvez le modifier à tout moment via le lien « Cookies » en bas de chaque page.</p>
 
-                <h2>Vos droits</h2>
-                <p>Conformément à la réglementation applicable en matière de protection des données personnelles, vous disposez d’un droit d’accès, de rectification, d’opposition et de suppression de vos données. Pour l’exercer, contactez-nous via le <a href="{{ route('contact') }}">formulaire de contact</a>.</p>
+                <h2>5. Durées de conservation</h2>
+                <ul>
+                    <li><strong>Newsletter :</strong> jusqu’à votre désinscription ou demande de suppression.</li>
+                    <li><strong>Commentaires refusés :</strong> purgés automatiquement après 30 jours.</li>
+                    <li><strong>Messages de contact :</strong> 24 mois après traitement.</li>
+                    <li><strong>Offres d’emploi expirées :</strong> conservées 12 mois à des fins de statistiques, puis anonymisées.</li>
+                    <li><strong>Journaux techniques :</strong> 12 mois maximum.</li>
+                    <li><strong>Comptes utilisateurs :</strong> pendant la durée de votre collaboration avec la rédaction.</li>
+                </ul>
 
-                <h2>Cookies</h2>
-                <p>Le site utilise des cookies techniques nécessaires à son fonctionnement (session, sécurité) et, le cas échéant, des cookies de mesure d’audience. Vous pouvez configurer votre navigateur pour refuser les cookies ; certaines fonctionnalités pourraient alors être limitées.</p>
+                <h2>6. Destinataires et sous-traitants</h2>
+                <p>Vos données peuvent être traitées par les prestataires suivants, strictement nécessaires au service :</p>
+                <ul>
+                    <li><strong>Brevo</strong> — envoi des e-mails transactionnels et de la newsletter (serveurs situés dans l’Union européenne).</li>
+                    <li><strong>Google reCAPTCHA</strong> — protection anti-spam des formulaires (données transmises à Google pour vérification).</li>
+                    <li><strong>Google Analytics / Matomo</strong> — mesure d’audience, uniquement avec votre consentement.</li>
+                    <li><strong>API-Sports</strong> — scores sportifs affichés sur le site (aucune donnée personnelle n’est transmise).</li>
+                    <li><strong>Hébergeur du site</strong> — hébergement technique des données.</li>
+                </ul>
+                <p>Nous ne vendons jamais vos données et ne les partageons pas à des fins publicitaires ou commerciales avec des tiers.</p>
+
+                <h2>7. Vos droits</h2>
+                <p>Vous disposez des droits suivants sur vos données personnelles :</p>
+                <ul>
+                    <li><strong>Droit d’accès</strong> : obtenir une copie des données vous concernant.</li>
+                    <li><strong>Droit de rectification</strong> : corriger des données inexactes ou incomplètes.</li>
+                    <li><strong>Droit à l’effacement</strong> : demander la suppression de vos données (« droit à l’oubli »).</li>
+                    <li><strong>Droit d’opposition</strong> : vous opposer au traitement de vos données, y compris à des fins de prospection.</li>
+                    <li><strong>Droit à la portabilité</strong> : recevoir vos données dans un format structuré.</li>
+                    <li><strong>Droit de retirer votre consentement</strong> à tout moment (newsletter, cookies) sans que cela affecte la licéité des traitements antérieurs.</li>
+                </ul>
+                <p>Pour exercer ces droits, écrivez-nous via le <a href="{{ route('contact') }}">formulaire de contact</a>. Nous répondons sous 30 jours. Vous pouvez également introduire une réclamation auprès de l’autorité de protection des données de votre pays (en France : la CNIL — cnil.fr).</p>
+
+                <h2>8. Sécurité</h2>
+                <p>Nous mettons en œuvre les mesures techniques et organisationnelles appropriées : chiffrement des mots de passe, HTTPS, protection CSRF, limitation des tentatives de connexion, stockage masqué des clés API, sauvegardes régulières de la base de données.</p>
+
+                <h2>9. Mineurs</h2>
+                <p>Le site n’est pas destiné aux enfants de moins de 15 ans. Nous ne collectons pas sciemment de données concernant des mineurs ; si vous pensez qu’un mineur nous a transmis des données, contactez-nous pour les supprimer.</p>
+
+                <h2>10. Modifications</h2>
+                <p>Nous pouvons mettre à jour la présente politique pour refléter l’évolution du site ou de la réglementation. La version en vigueur est celle publiée sur cette page, avec sa date de mise à jour. En cas de modification substantielle, une notification sera visible sur le site.</p>
 
             @else
                 <h2>Objet</h2>

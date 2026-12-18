@@ -105,6 +105,27 @@
         </fieldset>
 
         <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:22px;background:#fff;display:grid;gap:14px;">
+            <legend style="padding:0 8px;font-weight:700;color:#16201a;">Scores football en direct — API-Sports</legend>
+            <p style="margin:0;font-size:13px;color:#6b756f;">
+                Affiche les matchs en direct et du jour sur la page <a href="{{ url('/scores') }}">/scores</a> et en accueil.
+                Clé gratuite sur <a href="https://dashboard.api-football.com/register" target="_blank" rel="noopener">api-football.com</a>
+                (offre gratuite : 100 requêtes/jour, toutes compétitions). La clé est stockée en base et jamais affichée.
+                Laissez vide pour désactiver la section.
+            </p>
+            <div>
+                <label for="sports_api_key" style="display:block;margin-bottom:7px;font-weight:600;">Clé API</label>
+                <input id="sports_api_key" name="sports_api_key" type="password" value="" autocomplete="off"
+                       placeholder="{{ $settings['sports_api_key_set'] ? '•••••••• (enregistrée — laisser vide pour ne pas changer)' : 'Clé API-Sports…' }}"
+                       style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                @if($settings['sports_api_key_set'])
+                    <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:#6b756f;">
+                        <input type="checkbox" name="sports_api_key_clear" value="1"> Supprimer la clé enregistrée
+                    </label>
+                @endif
+            </div>
+        </fieldset>
+
+        <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:22px;background:#fff;display:grid;gap:14px;">
             <legend style="padding:0 8px;font-weight:700;color:#16201a;">Réseaux sociaux</legend>
             <p style="margin:0;font-size:13px;color:#6b756f;">
                 Ces URLs alimentent les balises <code>sameAs</code> du site (SEO) et peuvent être affichées via

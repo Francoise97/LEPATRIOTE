@@ -36,7 +36,7 @@ class ModerationAlert extends Notification
             ->line($labels[$this->kind] ?? 'Un nouvel élément attend votre validation.')
             ->line('**'.$this->title.'**')
             ->line(\Illuminate\Support\Str::limit(strip_tags($this->excerpt), 200))
-            ->action('Ouvrir la modération', url('/admin/moderation'))
+            ->action('Ouvrir la modération', route('admin.moderation.index'))
             ->line('Connectez-vous à l’administration pour traiter cet élément.');
     }
 }

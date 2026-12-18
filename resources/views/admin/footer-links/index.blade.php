@@ -5,7 +5,7 @@
 @section('content')
 <h1>Liens du pied de page</h1>
 <p style="color: #6b756f; margin-top: -12px;">Réseaux sociaux et liens externes affichés dans la colonne « Liens &amp; réseaux » du footer.</p>
-<a href="/admin/footer-links/create" style="display: inline-block; background: #16201a; color: white; padding: 12px 24px; text-decoration: none; margin-bottom: 24px; border-radius: 6px;">Ajouter un lien</a>
+<a href="/{{ config('app.admin_path') }}/footer-links/create" style="display: inline-block; background: #16201a; color: white; padding: 12px 24px; text-decoration: none; margin-bottom: 24px; border-radius: 6px;">Ajouter un lien</a>
 
 @if(session('success'))
     <div style="padding:12px 16px;margin-bottom:16px;background:#e8f4ec;color:#1d6b3a;border-radius:8px;">{{ session('success') }}</div>
@@ -42,8 +42,8 @@
                 @endif
             </td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">
-                <a href="/admin/footer-links/{{ $link->id }}/edit" style="color: #16201a; margin-right: 16px;">Modifier</a>
-                <form method="POST" action="/admin/footer-links/{{ $link->id }}" style="display: inline;">
+                <a href="/{{ config('app.admin_path') }}/footer-links/{{ $link->id }}/edit" style="color: #16201a; margin-right: 16px;">Modifier</a>
+                <form method="POST" action="/{{ config('app.admin_path') }}/footer-links/{{ $link->id }}" style="display: inline;">
                     @csrf
                     @method('DELETE')
                     <button type="submit" style="background: none; border: none; color: #c8202f; cursor: pointer;">Supprimer</button>

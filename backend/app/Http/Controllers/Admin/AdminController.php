@@ -41,4 +41,9 @@ class AdminController extends Controller
 
         return view('admin.dashboard', compact('stats', 'recentArticles', 'topArticles', 'activities'));
     }
+
+    public function help()
+    {
+        return view('admin.help');
+    }
 }

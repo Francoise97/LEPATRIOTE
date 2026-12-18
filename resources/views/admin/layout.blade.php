@@ -159,6 +159,9 @@
                 <a href="{{ route('admin.preview') }}" @class(['active' => request()->routeIs('admin.preview')])>
                     <span class="material-icons" aria-hidden="true">devices</span> Aperçu des écrans
                 </a>
+                <a href="{{ route('admin.help') }}" @class(['active' => request()->routeIs('admin.help')])>
+                    <span class="material-icons" aria-hidden="true">help_outline</span> Centre d’aide
+                </a>
                 @if(auth()->user()?->isAdmin())
                     <a href="{{ route('admin.sources.index') }}" @class(['active' => request()->routeIs('admin.sources.*')])>
                         <span class="material-icons" aria-hidden="true">rss_feed</span> Sources fiables
@@ -235,9 +238,9 @@
             var tag = (e.target.tagName || '').toLowerCase();
             if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
             if (e.ctrlKey || e.metaKey || e.altKey) return;
-            if (e.key === 'n') { window.location.href = '/admin/articles/create'; }
-            if (e.key === 'm') { window.location.href = '/admin/moderation'; }
-            if (e.key === 'd') { window.location.href = '/admin'; }
+            if (e.key === 'n') { window.location.href = '/{{ config('app.admin_path') }}/articles/create'; }
+            if (e.key === 'm') { window.location.href = '/{{ config('app.admin_path') }}/moderation'; }
+            if (e.key === 'd') { window.location.href = '/{{ config('app.admin_path') }}'; }
         });
     })();
     </script>

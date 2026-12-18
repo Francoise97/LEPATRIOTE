@@ -3,7 +3,7 @@
 @section('content')
 <h1>{{ $user->exists ? 'Modifier l’utilisateur' : 'Créer un utilisateur' }}</h1>
 
-<form method="POST" action="{{ $user->exists ? '/admin/users/'.$user->id : '/admin/users' }}" style="max-width: 560px; background: white; padding: 24px; border-radius: 8px;">
+<form method="POST" action="{{ $user->exists ? url(config('app.admin_path').'/users/'.$user->id) : url(config('app.admin_path').'/users') }}" style="max-width: 560px; background: white; padding: 24px; border-radius: 8px;">
     @csrf
     @if($user->exists) @method('PUT') @endif
 
@@ -54,6 +54,6 @@
     <button type="submit" style="background: #16201a; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">
         {{ $user->exists ? 'Enregistrer' : 'Créer' }}
     </button>
-    <a href="/admin/users" style="margin-left: 12px; color: #16201a;">Annuler</a>
+    <a href="{{ url(config('app.admin_path').'/users') }}" style="margin-left: 12px; color: #16201a;">Annuler</a>
 </form>
 @endsection

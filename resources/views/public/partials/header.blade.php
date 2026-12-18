@@ -77,6 +77,7 @@
                 </li>
             @endif
             <li class="{{ request()->routeIs('rubriques') ? 'on' : '' }}"><a href="{{ route('rubriques') }}">Rubriques</a></li>
+            <li class="{{ request()->routeIs('scores') ? 'on' : '' }}"><a href="{{ route('scores') }}">Scores</a></li>
             <li class="{{ request()->routeIs('jobs.*') ? 'on' : '' }}"><a href="{{ route('jobs.index') }}">{{ $ui['nav.jobs'] ?? 'Emplois & Stages' }}</a></li>
         </ul>
     </div>

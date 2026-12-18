@@ -3,7 +3,7 @@
 @section('content')
 <h1>{{ $offer->exists ? 'Modifier l’offre' : 'Ajouter une offre' }}</h1>
 
-<form method="POST" action="{{ $offer->exists ? '/admin/jobs/'.$offer->id : '/admin/jobs' }}" style="max-width: 640px; background: white; padding: 24px; border-radius: 8px;">
+<form method="POST" action="{{ $offer->exists ? url(config('app.admin_path').'/jobs/'.$offer->id) : url(config('app.admin_path').'/jobs') }}" style="max-width: 640px; background: white; padding: 24px; border-radius: 8px;">
     @csrf
     @if($offer->exists) @method('PUT') @endif
 
@@ -96,6 +96,6 @@
     <button type="submit" style="background: #16201a; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">
         {{ $offer->exists ? 'Enregistrer' : 'Publier' }}
     </button>
-    <a href="/admin/jobs" style="margin-left: 12px; color: #16201a;">Annuler</a>
+    <a href="{{ url(config('app.admin_path').'/jobs') }}" style="margin-left: 12px; color: #16201a;">Annuler</a>
 </form>
 @endsection

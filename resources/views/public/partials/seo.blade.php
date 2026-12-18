@@ -34,10 +34,44 @@
     $analyticsMatomoUrl = \App\Models\Setting::get('analytics_matomo_url') ?: config('analytics.matomo_url');
     $analyticsMatomoId = \App\Models\Setting::get('analytics_matomo_id') ?: config('analytics.matomo_id');
 @endphp
-@if($analyticsGaId)
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ $analyticsGaId }}"></script>
-    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '{{ $analyticsGaId }}');</script>
-@endif
-@if($analyticsMatomoUrl && $analyticsMatomoId)
-    <script>var _paq = _paq || []; _paq.push(['trackPageView']); _paq.push(['enableLinkTracking']); (function(){var u='{{ rtrim($analyticsMatomoUrl, '/') }}/';_paq.push(['setTrackerUrl', u+'matomo.php']);_paq.push(['setSiteId', '{{ $analyticsMatomoId }}']);var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=true;g.src=u+'matomo.js';s.parentNode.insertBefore(g,s);})();</script>
+@if($analyticsGaId || ($analyticsMatomoUrl && $analyticsMatomoId))
+<script>
+(function () {
+    var gaId = {!! json_encode($analyticsGaId) !!};
+    var matomoUrl = {!! json_encode($analyticsMatomoUrl ? rtrim($analyticsMatomoUrl, '/') : null) !!};
+    var matomoId = {!! json_encode($analyticsMatomoId) !!};
+    var loaded = false;
+    function choice() {
+        try { return JSON.parse(localStorage.getItem('lp_cookie_consent') || '{}').choice || null; } catch (e) { return null; }
+    }
+    function load() {
+        if (loaded || choice() !== 'accepted') return;
+        loaded = true;
+        if (gaId) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', gaId);
+        }
+        if (matomoUrl && matomoId) {
+            window._paq = window._paq || [];
+            window._paq.push(['trackPageView']);
+            window._paq.push(['enableLinkTracking']);
+            (function () {
+                var u = matomoUrl + '/';
+                window._paq.push(['setTrackerUrl', u + 'matomo.php']);
+                window._paq.push(['setSiteId', matomoId]);
+                var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+                g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
+            })();
+        }
+    }
+    document.addEventListener('lp:consent', function (e) { if (e.detail === 'accepted') load(); });
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', load); } else { load(); }
+})();
+</script>
 @endif

@@ -1,7 +1,8 @@
 import React from 'react';
-import { Head, router, useForm } from '@inertiajs/react';
+import { Head, router, useForm, usePage } from '@inertiajs/react';
 
 export default function Create({ categories, tags }) {
+    const { adminPath = '/espace-redaction' } = usePage().props;
     const { data, setData, post, processing, errors } = useForm({
         title: '',
         content: '',
@@ -16,7 +17,7 @@ export default function Create({ categories, tags }) {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        post('/admin/articles');
+        post(`${adminPath}/articles`);
     };
 
     return (
@@ -150,7 +151,7 @@ export default function Create({ categories, tags }) {
                     </button>
                     <button
                         type="button"
-                        onClick={() => router.visit('/admin/articles')}
+                        onClick={() => router.visit(`${adminPath}/articles`)}
                         style={{ backgroundColor: '#6b7280', color: 'white', padding: '12px 24px', borderRadius: '6px', border: 'none', cursor: 'pointer' }}
                     >
                         Annuler

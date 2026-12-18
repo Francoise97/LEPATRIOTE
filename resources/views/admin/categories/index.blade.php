@@ -2,7 +2,7 @@
 
 @section('content')
 <h1>Catégories</h1>
-<a href="/admin/categories/create" style="display: inline-block; background: #16201a; color: white; padding: 12px 24px; text-decoration: none; margin-bottom: 24px; border-radius: 6px;">Créer une catégorie</a>
+<a href="/{{ config('app.admin_path') }}/categories/create" style="display: inline-block; background: #16201a; color: white; padding: 12px 24px; text-decoration: none; margin-bottom: 24px; border-radius: 6px;">Créer une catégorie</a>
 
 <table style="width: 100%; border-collapse: collapse; background: white;">
     <thead>
@@ -18,8 +18,8 @@
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $category->name }}</td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $category->slug }}</td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">
-                <a href="/admin/categories/{{ $category->id }}/edit" style="color: #16201a; margin-right: 16px;">Modifier</a>
-                <form method="POST" action="/admin/categories/{{ $category->id }}" style="display: inline;">
+                <a href="/{{ config('app.admin_path') }}/categories/{{ $category->id }}/edit" style="color: #16201a; margin-right: 16px;">Modifier</a>
+                <form method="POST" action="/{{ config('app.admin_path') }}/categories/{{ $category->id }}" style="display: inline;">
                     @csrf
                     @method('DELETE')
                     <button type="submit" style="background: none; border: none; color: #c8202f; cursor: pointer;">Supprimer</button>

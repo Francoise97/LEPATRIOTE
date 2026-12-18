@@ -3,7 +3,7 @@
 @section('content')
 <h1>Modifier la catégorie</h1>
 
-<form method="POST" action="/admin/categories/{{ $category->id }}" style="background: white; padding: 24px; border-radius: 8px;">
+<form method="POST" action="/{{ config('app.admin_path') }}/categories/{{ $category->id }}" style="background: white; padding: 24px; border-radius: 8px;">
     @csrf
     @method('PUT')
     

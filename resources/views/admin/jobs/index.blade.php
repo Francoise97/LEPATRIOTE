@@ -4,7 +4,7 @@
 <h1>Emplois &amp; Stages</h1>
 <p style="color: #6b756f; margin-top: -12px;">Offres publiées sur la page publique /emplois</p>
 <div style="display:flex;gap:12px;align-items:center;margin-bottom:24px;flex-wrap:wrap;">
-    <a href="/admin/jobs/create" style="display: inline-block; background: #16201a; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px;">Ajouter une offre</a>
+    <a href="/{{ config('app.admin_path') }}/jobs/create" style="display: inline-block; background: #16201a; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px;">Ajouter une offre</a>
     <a href="{{ route('admin.jobs.export') }}" style="display: inline-block; background: #fff; color: #16201a; padding: 12px 20px; text-decoration: none; border: 1px solid #d5ddd8; border-radius: 6px; font-weight: 600;">Exporter CSV</a>
 </div>
 
@@ -36,8 +36,8 @@
                 @endif
             </td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">
-                <a href="/admin/jobs/{{ $offer->id }}/edit" style="color: #16201a; margin-right: 16px;">Modifier</a>
-                <form method="POST" action="/admin/jobs/{{ $offer->id }}" style="display: inline;">
+                <a href="/{{ config('app.admin_path') }}/jobs/{{ $offer->id }}/edit" style="color: #16201a; margin-right: 16px;">Modifier</a>
+                <form method="POST" action="/{{ config('app.admin_path') }}/jobs/{{ $offer->id }}" style="display: inline;">
                     @csrf
                     @method('DELETE')
                     <button type="submit" style="background: none; border: none; color: #c8202f; cursor: pointer;">Supprimer</button>

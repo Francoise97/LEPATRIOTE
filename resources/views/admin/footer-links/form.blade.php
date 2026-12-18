@@ -56,7 +56,7 @@
         </div>
         <div style="display:flex;gap:12px;">
             <button type="submit" style="background:#16201a;color:#fff;border:0;padding:12px 26px;border-radius:6px;font-weight:700;cursor:pointer;">{{ $link->exists ? 'Enregistrer' : 'Ajouter' }}</button>
-            <a href="/admin/footer-links" style="padding:12px 20px;color:#16201a;text-decoration:none;">Annuler</a>
+            <a href="/{{ config('app.admin_path') }}/footer-links" style="padding:12px 20px;color:#16201a;text-decoration:none;">Annuler</a>
         </div>
     </form>
 </div>

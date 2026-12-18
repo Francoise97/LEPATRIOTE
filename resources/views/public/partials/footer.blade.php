@@ -53,11 +53,19 @@
             <a href="{{ route('legal.mentions') }}">{{ $ui['footer.legal_mentions'] ?? 'Mentions légales' }}</a>
             <a href="{{ route('legal.confidentialite') }}">{{ $ui['footer.legal_privacy'] ?? 'Confidentialité' }}</a>
             <a href="{{ route('legal.cgu') }}">{{ $ui['footer.legal_cgu'] ?? "Conditions d'utilisation" }}</a>
+            <a href="{{ route('legal.confidentialite') }}" data-cookie-settings>Cookies</a>
         </div>
     </div>
-    <div class="w c">© {{ now()->year }} {{ config('site.name') }} — {{ $ui['footer.rights'] ?? 'Tous droits réservés.' }}
-        <a class="admin-lock" href="{{ route('dashboard') }}" aria-label="Administration" title="Administration">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        </a>
-    </div>
+    <div class="w c">© {{ now()->year }} {{ config('site.name') }} — {{ $ui['footer.rights'] ?? 'Tous droits réservés.' }}</div>
 </footer>
+<script>
+document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'a') {
+        var t = e.target;
+        if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+        e.preventDefault();
+        window.location.href = '{{ route('dashboard') }}';
+    }
+});
+</script>
+@include('public.partials.cookie-banner')

@@ -223,8 +223,8 @@
         <p class="g-desc">Gérez les abonnés et envoyez des campagnes e-mail à vos lecteurs.</p>
         <ol class="steps">
             <li><strong>Menu « Newsletter »</strong> : liste des abonnés avec statut (confirmé en double opt-in, désinscrit).</li>
-            <li><strong>Nouvelle campagne</strong> : rédigez l’objet et le contenu — ou utilisez la génération IA si une clé est configurée (Intégrations → IA).</li>
-            <li><strong>Envoi</strong> : les campagnes partent via Brevo (SMTP configuré dans « E-mails (SMTP) »). Testez d’abord sur votre propre adresse.</li>
+            <li><strong>Nouvelle campagne</strong> : rédigez l’objet et le contenu.</li>
+            <li><strong>Envoi</strong> : les campagnes partent via Brevo (SMTP configuré dans « E-mails (SMTP) »). Brevo est gratuit jusqu’à 300 e-mails/jour. Testez d’abord sur votre propre adresse.</li>
             <li><strong>Export CSV</strong> : récupérez la liste des abonnés confirmés à tout moment.</li>
             <li><strong>Synchronisation Brevo</strong> : les contacts peuvent être synchronisés automatiquement avec votre compte Brevo.</li>
         </ol>
@@ -265,7 +265,7 @@
             <li><strong>Obtenez une clé gratuite</strong> sur dashboard.api-football.com → inscription → « My Access » → copiez la clé API.</li>
             <li><strong>Admin → Intégrations &amp; API</strong> → section « Scores football en direct — API-Sports » → collez la clé → Enregistrer.</li>
             <li><strong>Vérifiez</strong> : la page <code>/scores</code> liste les matchs du jour groupés par championnat, et l’accueil affiche un bloc « Scores en direct » quand des matchs sont en cours.</li>
-            <li><strong>Limites</strong> : l’offre gratuite = 100 requêtes/jour ; le site met en cache 15 minutes pour rester dans la limite. Passez à l’offre payante (~30 €/mois) quand le trafic le justifie — même clé, même écran.</li>
+            <li><strong>Limites</strong> : l’offre gratuite = 100 requêtes/jour ; le site met en cache 15 minutes pour rester dans la limite.</li>
         </ol>
     </section>
 
@@ -314,11 +314,10 @@
         </div>
 
         <ol class="steps">
-            <li><strong>Google reCAPTCHA</strong> (anti-spam) : créez une clé « Case à cocher v2 » sur google.com/recaptcha → collez les 2 clés. La protection s’applique au formulaire Contact <em>et</em> à la publication d’offres.</li>
-            <li><strong>Scores en direct</strong> : voir la section <a href="#scores">Scores</a> ci-dessus.</li>
-            <li><strong>Intelligence artificielle</strong> (optionnel) : fournisseur OpenAI / Mistral / Anthropic + modèle + clé — utilisée pour générer des newsletters et résumés.</li>
-            <li><strong>Analytics</strong> : Google Analytics 4 (ID « G-… ») ou Matomo (URL + ID site) — un seul actif à la fois.</li>
-            <li><strong>Réseaux sociaux</strong> : les URLs alimente les balises SEO <code>sameAs</code> et peuvent être affichées via « Liens du footer ».</li>
+            <li><strong>Google reCAPTCHA</strong> (anti-spam, gratuit) : créez une clé « Case à cocher v2 » sur google.com/recaptcha → collez les 2 clés. La protection s’applique au formulaire Contact <em>et</em> à la publication d’offres.</li>
+            <li><strong>Scores en direct</strong> (offre gratuite) : voir la section <a href="#scores">Scores</a> ci-dessus.</li>
+            <li><strong>Google Analytics 4</strong> (gratuit) : ID « G-… » pour suivre les visiteurs. Configurez-le dans Google Analytics → créez une propriété → copiez l’ID de mesure.</li>
+            <li><strong>Réseaux sociaux</strong> : les URLs alimentent les balises SEO <code>sameAs</code> et peuvent être affichées via « Liens du footer ».</li>
             <li>Toutes les clés secrètes sont <strong>stockées masquées</strong> : le champ affiche « •••••••• » et laisser vide ne change rien.</li>
         </ol>
     </section>
@@ -366,7 +365,7 @@
         <h2><span class="material-icons">ad_units</span> Publicités &amp; Fil info</h2>
         <p class="g-desc">Gérez les espaces publicitaires et le bandeau d’actualités urgentes.</p>
         <ol class="steps">
-            <li><strong>Publicités</strong> : créez un emplacement (position sur le site, format), puis collez le code d’un régie externe (AdSense, etc.) ou une image+bannière.</li>
+            <li><strong>Publicités</strong> : créez un emplacement (position sur le site, format), puis collez le code d’une régie externe (Google AdSense, gratuit) ou une image+bannière.</li>
             <li><strong>Diffusion</strong> : dates de début/fin optionnelles — la pub s’affiche et se retire toute seule.</li>
             <li><strong>Fil info</strong> : le bandeau défilant en haut du site. Ajoutez plusieurs flashes avec leur ordre d’affichage ; le texte du bandeau se règle dans « Apparence ».</li>
         </ol>

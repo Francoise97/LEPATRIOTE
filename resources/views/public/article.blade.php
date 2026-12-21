@@ -9,6 +9,8 @@
         $seoType = 'article';
         $seoImage = $article->featured_image ? 'storage/'.$article->featured_image : null;
         $seoPublished = $article->published_at?->toIso8601String();
+        $seoAuthor = $article->author?->name ?? 'La rédaction';
+        $seoSection = $article->category?->name ?? 'Actualités';
         $seoJsonLd = [
             '@context' => 'https://schema.org',
             '@graph' => [

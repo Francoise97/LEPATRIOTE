@@ -5,6 +5,7 @@
     $seoCanonical = $seoCanonical ?? url()->current();
     $seoType = $seoType ?? 'website';
     $seoImage = isset($seoImage) && $seoImage ? asset($seoImage) : asset(config('site.image'));
+    $seoLocale = 'fr_FR';
 @endphp
 <title>{{ $seoTitle }}</title>
 <meta name="description" content="{{ $seoDescription }}">
@@ -13,17 +14,28 @@
 <link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/material-icons.woff2') }}" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="{{ $siteName }} — Fil RSS" href="{{ route('feed') }}">
 <meta property="og:site_name" content="{{ $siteName }}">
+<meta property="og:locale" content="{{ $seoLocale }}">
 <meta property="og:type" content="{{ $seoType }}">
 <meta property="og:title" content="{{ $seoTitle }}">
 <meta property="og:description" content="{{ $seoDescription }}">
 <meta property="og:url" content="{{ $seoCanonical }}">
 <meta property="og:image" content="{{ $seoImage }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ $seoTitle }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $seoTitle }}">
 <meta name="twitter:description" content="{{ $seoDescription }}">
 <meta name="twitter:image" content="{{ $seoImage }}">
+<meta name="twitter:image:alt" content="{{ $seoTitle }}">
 @if($seoType === 'article' && !empty($seoPublished))
 <meta property="article:published_time" content="{{ $seoPublished }}">
+@endif
+@if(isset($seoAuthor))
+<meta property="article:author" content="{{ $seoAuthor }}">
+@endif
+@if(isset($seoSection))
+<meta property="article:section" content="{{ $seoSection }}">
 @endif
 @php
     $gtmId = \App\Models\Setting::get('gtm_id') ?: config('analytics.gtm_id');

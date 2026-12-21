@@ -461,26 +461,39 @@ class PublicController extends Controller
     public function sitemap()
     {
         $entries = collect([
-            ['loc' => route('home'), 'lastmod' => null],
-            ['loc' => route('jobs.index'), 'lastmod' => null],
+            ['loc' => route('home'), 'lastmod' => now()->toIso8601String(), 'priority' => '1.0', 'changefreq' => 'daily'],
+            ['loc' => route('contact'), 'lastmod' => now()->toIso8601String(), 'priority' => '0.5', 'changefreq' => 'monthly'],
+            ['loc' => route('jobs.index'), 'lastmod' => now()->toIso8601String(), 'priority' => '0.7', 'changefreq' => 'daily'],
+            ['loc' => route('rubriques'), 'lastmod' => now()->toIso8601String(), 'priority' => '0.6', 'changefreq' => 'weekly'],
+            ['loc' => route('legal.mentions'), 'lastmod' => now()->toIso8601String(), 'priority' => '0.3', 'changefreq' => 'monthly'],
+            ['loc' => route('legal.confidentialite'), 'lastmod' => now()->toIso8601String(), 'priority' => '0.3', 'changefreq' => 'monthly'],
+            ['loc' => route('legal.cgu'), 'lastmod' => now()->toIso8601String(), 'priority' => '0.3', 'changefreq' => 'monthly'],
         ])
             ->merge(Category::active()->get(['slug', 'updated_at'])->map(fn ($c) => [
                 'loc' => route('category.show', $c->slug),
-                'lastmod' => $c->updated_at?->toDateString(),
+                'lastmod' => $c->updated_at?->toIso8601String() ?? now()->toIso8601String(),
+                'priority' => '0.8',
+                'changefreq' => 'weekly',
             ]))
             ->merge($this->publishedArticles()->get(['slug', 'updated_at'])->map(fn ($a) => [
                 'loc' => route('article.show', $a->slug),
-                'lastmod' => $a->updated_at?->toDateString(),
+                'lastmod' => $a->updated_at?->toIso8601String() ?? now()->toIso8601String(),
+                'priority' => '0.9',
+                'changefreq' => 'daily',
             ]))
             ->merge(JobOffer::active()->get(['slug', 'updated_at'])->map(fn ($o) => [
                 'loc' => route('jobs.show', $o->slug),
-                'lastmod' => $o->updated_at?->toDateString(),
+                'lastmod' => $o->updated_at?->toIso8601String() ?? now()->toIso8601String(),
+                'priority' => '0.7',
+                'changefreq' => 'daily',
             ]));
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'
             .'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             .$entries->unique('loc')->map(fn ($e) => '<url><loc>'.e($e['loc']).'</loc>'
-                .($e['lastmod'] ? '<lastmod>'.$e['lastmod'].'</lastmod>' : '').'</url>')->implode('')
+                .'<lastmod>'.$e['lastmod'].'</lastmod>'
+                .'<changefreq>'.$e['changefreq'].'</changefreq>'
+                .'<priority>'.$e['priority'].'</priority></url>')->implode('')
             .'</urlset>';
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);

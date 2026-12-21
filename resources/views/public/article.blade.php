@@ -160,17 +160,31 @@
             .share-box { position: static; grid-row: 1; }
             .share-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .article-header h1 { font-size: 28px; }
+            .article-content h2 { font-size: 22px; }
+            .article-content h3 { font-size: 18px; }
         }
         @media (max-width: 520px) {
-            .container { width: calc(100% - 28px); }
-            main { padding-top: 20px; }
-            .article-header h1 { font-size: 34px; }
-            .article-excerpt { font-size: 17px; }
-            .article-content { font-size: 17px; line-height: 1.75; }
-            .featured-image img { max-height: 320px; }
+            .container { width: calc(100% - 20px); max-width: 100%; }
+            main { padding: 20px 0 40px; }
+            .article-header h1 { font-size: 24px; word-wrap: break-word; overflow-wrap: break-word; }
+            .article-excerpt { font-size: 16px; }
+            .article-content { font-size: 16px; line-height: 1.7; }
+            .article-content h2 { font-size: 20px; }
+            .article-content h3 { font-size: 17px; }
+            .featured-image img { max-height: 280px; }
             .share-actions { grid-template-columns: 1fr; }
             .related-grid { grid-template-columns: 1fr; }
-            .comments-section { padding: 17px; }
+            .comments-section { padding: 16px; }
+            .article-gallery { grid-template-columns: 1fr; }
+            .article-byline { flex-direction: column; align-items: flex-start; }
+            .author-details { flex: 1 1 auto; }
+        }
+        @media (max-width: 380px) {
+            .article-header h1 { font-size: 20px; }
+            .article-excerpt { font-size: 15px; }
+            .article-content { font-size: 15px; }
+            .featured-image img { max-height: 220px; }
         }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">

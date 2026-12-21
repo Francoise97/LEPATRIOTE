@@ -56,7 +56,20 @@
         .form-error { margin: 5px 0 0; color: var(--red); font-size: 12px; font-weight: 600; }
         .submit-btn { display: inline-block; padding: 13px 30px; border: 0; border-radius: 999px; background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; font: 700 14px var(--sans); cursor: pointer; box-shadow: 0 8px 20px rgba(200,32,47,.3); transition: transform .2s, box-shadow .2s; }
         .submit-btn:hover { transform: translateY(-2px); }
-        @media (max-width: 700px) { .contact-grid { grid-template-columns: 1fr; } .container { width: calc(100% - 28px); } main { padding-top: 20px; } .page-heading, .info-card, .contact-form { padding: 19px; } }
+        @media (max-width: 700px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .container { width: calc(100% - 20px); max-width: 100%; }
+            main { padding: 20px 0 40px; }
+            .page-heading, .info-card, .contact-form { padding: 18px; }
+            .page-heading h1 { font-size: 28px; word-wrap: break-word; overflow-wrap: break-word; }
+            .map-frame { height: 200px; }
+        }
+        @media (max-width: 480px) {
+            .page-heading h1 { font-size: 24px; }
+            .info-card h2 { font-size: 16px; }
+            .field input, .field select, .field textarea { padding: 10px 12px; }
+            .submit-btn { width: 100%; text-align: center; }
+        }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

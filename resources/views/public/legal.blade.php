@@ -52,7 +52,18 @@
         .legal-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
         .legal-nav a { padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; }
         .legal-nav a.active, .legal-nav a:hover { border-color: var(--green); color: var(--green); }
-        @media (max-width: 560px) { .container { width: calc(100% - 28px); } main { padding-top: 20px; } .page-heading, .legal-body { padding: 19px; } }
+        @media (max-width: 560px) {
+            .container { width: calc(100% - 20px); max-width: 100%; }
+            main { padding: 20px 0 40px; }
+            .page-heading, .legal-body { padding: 16px; }
+            .page-heading h1 { font-size: 24px; word-wrap: break-word; overflow-wrap: break-word; }
+            .legal-body p, .legal-body li { font-size: 14px; }
+            .legal-nav a { font-size: 12px; padding: 6px 12px; }
+        }
+        @media (max-width: 380px) {
+            .page-heading h1 { font-size: 20px; }
+            .legal-body h2 { font-size: 17px; }
+        }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

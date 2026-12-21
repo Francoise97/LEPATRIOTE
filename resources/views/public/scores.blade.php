@@ -87,13 +87,24 @@
         .time { margin-left: 6px; color: var(--muted); font-size: 11px; font-weight: 600; }
 
         @media (max-width: 640px) {
-            .container { width: calc(100% - 28px); }
+            .container { width: calc(100% - 20px); max-width: 100%; }
             main { padding-top: 20px; }
-            .page-heading { padding: 19px; }
-            .match { grid-template-columns: 1fr auto 1fr; gap: 8px; padding: 12px 14px; }
-            .team-name { font-size: 12.5px; }
-            .score-box { min-width: 64px; }
-            .score { font-size: 16px; }
+            .page-heading { padding: 16px; }
+            .page-heading h1 { font-size: 26px; word-wrap: break-word; overflow-wrap: break-word; }
+            .match { grid-template-columns: 1fr auto 1fr; gap: 6px; padding: 10px 12px; }
+            .team-name { font-size: 12px; }
+            .team img { width: 18px; height: 18px; }
+            .score-box { min-width: 56px; }
+            .score { font-size: 15px; }
+            .league-head { padding: 12px 14px; }
+            .league-head h2 { font-size: 14px; }
+            .league-head .country { font-size: 11px; }
+        }
+        @media (max-width: 380px) {
+            .match { gap: 4px; padding: 8px 10px; }
+            .team-name { font-size: 11px; }
+            .score { font-size: 13px; }
+            .status { font-size: 9px; }
         }
         @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
     </style>

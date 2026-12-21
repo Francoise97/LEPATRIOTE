@@ -101,10 +101,18 @@
         .pagination span[aria-current] > span { border-color: var(--green); background: var(--green); color: white; }
         @media (max-width: 800px) { .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 540px) {
-            .container { width: calc(100% - 28px); }
-            main { padding-top: 20px; }
-            .category-heading { padding: 19px; }
+            .container { width: calc(100% - 20px); max-width: 100%; }
+            main { padding: 20px 0 40px; }
+            .category-heading { padding: 16px; }
+            .category-heading h1 { font-size: 26px; word-wrap: break-word; overflow-wrap: break-word; }
             .article-grid { grid-template-columns: 1fr; }
+            .sort-bar { flex-direction: column; align-items: flex-start; }
+            .sort-bar .sort-label { margin-bottom: 6px; }
+            .sort-bar a.sort-opt { width: 100%; text-align: center; }
+        }
+        @media (max-width: 380px) {
+            .category-heading h1 { font-size: 22px; }
+            .article-content h2 { font-size: 16px; }
         }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">

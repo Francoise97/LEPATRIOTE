@@ -69,9 +69,19 @@
         .related-card h3 a { text-decoration: none; }
         .related-card h3 a:hover { color: var(--red); }
         @media (max-width: 700px) {
-            .container { width: calc(100% - 28px); }
-            .offer-card { padding: 24px 20px; }
+            .container { width: calc(100% - 20px); max-width: 100%; }
+            main { padding: 20px 0 40px; }
+            .offer-card { padding: 22px 16px; }
+            .offer-card h1 { font-size: 24px; word-wrap: break-word; overflow-wrap: break-word; }
+            .meta-grid { grid-template-columns: 1fr 1fr; padding: 12px; gap: 10px; }
+            .apply-box { padding: 20px 16px; }
+            .apply-button { width: 100%; text-align: center; display: block; }
             .related-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .offer-card h1 { font-size: 21px; }
+            .meta-grid { grid-template-columns: 1fr; }
+            .offer-description { font-size: 14px; }
         }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">

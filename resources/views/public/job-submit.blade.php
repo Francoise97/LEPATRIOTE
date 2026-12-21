@@ -69,7 +69,18 @@
         .submit-btn { display: inline-block; padding: 13px 30px; border: 0; border-radius: 999px; background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; font: 700 14px var(--sans); cursor: pointer; box-shadow: 0 8px 20px rgba(200,32,47,.3); transition: transform .2s, box-shadow .2s; }
         .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(200,32,47,.4); }
         .submit-note { color: var(--muted); font-size: 12px; }
-        @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } .offer-form { padding: 20px; } }
+        @media (max-width: 560px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .offer-form { padding: 18px; }
+            .container { width: calc(100% - 20px); max-width: 100%; }
+            main { padding: 20px 0 40px; }
+            .category-heading { padding: 16px; }
+            .category-heading h1 { font-size: 26px; }
+        }
+        @media (max-width: 380px) {
+            .category-heading h1 { font-size: 22px; }
+            .submit-btn { width: 100%; text-align: center; }
+        }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

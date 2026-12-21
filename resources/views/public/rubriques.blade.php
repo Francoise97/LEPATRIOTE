@@ -73,10 +73,17 @@
         .cat-more:hover { color: var(--red); }
         @media (max-width: 900px) { .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 540px) {
-            .container { width: calc(100% - 28px); }
-            main { padding-top: 20px; }
-            .page-heading { padding: 19px; }
+            .container { width: calc(100% - 20px); max-width: 100%; }
+            main { padding: 20px 0 40px; }
+            .page-heading { padding: 16px; }
+            .page-heading h1 { font-size: 26px; word-wrap: break-word; overflow-wrap: break-word; }
             .cat-grid { grid-template-columns: 1fr; }
+            .cat-card { padding: 18px 16px; }
+            .cat-card h2 { font-size: 18px; }
+        }
+        @media (max-width: 380px) {
+            .page-heading h1 { font-size: 22px; }
+            .cat-card h2 { font-size: 17px; }
         }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">

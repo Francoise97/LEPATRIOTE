@@ -84,6 +84,7 @@
         <a href="#sources">Sources RSS</a>
         <a href="#publicites">Publicités &amp; Fil info</a>
         <a href="#liens-footer">Liens du footer</a>
+        <a href="#sauvegarde">Sauvegarde &amp; Restauration</a>
         <a href="#depannage">Dépannage</a>
     </nav>
 
@@ -378,6 +379,32 @@
         </ol>
     </section>
 
+    {{-- ============ SAUVEGARDE ============ --}}
+    <section class="guide" id="sauvegarde">
+        <h2><span class="material-icons">backup</span> Sauvegarde &amp; Restauration</h2>
+        <p class="g-desc">Exportez et restaurez vos paramètres en un clic — idéal avant de modifier l’apparence ou les intégrations.</p>
+
+        <div class="shot">
+            <div class="shot-bar"><i></i><i></i><i></i><span>/integrations</span></div>
+            <div class="shot-body">
+                <div class="mock">
+                    <div class="row"><span class="lbl">Actions de sauvegarde</span><span class="btn-m">Exporter JSON</span> <span class="btn-g">Importer JSON</span></div>
+                    <div class="row"><span>Fichier téléchargé</span><span class="badge g">lepatriote-settings-2026-12-21.json</span></div>
+                </div>
+                <span class="pointer" style="top:14px;right:18px;"><svg width="80" height="38" viewBox="0 0 80 38"><path d="M6 32 C 30 32, 52 12, 70 8" fill="none" stroke="#c8202f" stroke-width="3" stroke-linecap="round"/><path d="M62 0 L71 9 L58 13 Z" fill="#c8202f"/></svg><em>Exporte tous les paramètres</em></span>
+            </div>
+        </div>
+
+        <ol class="steps">
+            <li><strong>Exporter les paramètres</strong> : Admin → Intégrations &amp; API (ou Apparence) → bouton « Exporter JSON ». Un fichier <code>lepatriote-settings-YYYY-MM-DD.json</code> se télécharge avec tous vos réglages (couleurs, réseaux sociaux, clés API, contact, etc.).</li>
+            <li><strong>Stocker les sauvegardes</strong> : renommez le fichier pour identifier la version (ex. <code>settings-avant-redesign.json</code>, <code>settings-production.json</code>). Gardez plusieurs versions sur votre ordinateur.</li>
+            <li><strong>Restaurer</strong> : Admin → Intégrations &amp; API → formulaire d'import → sélectionnez le fichier JSON → cliquez « Importer ». Tous les paramètres sont restaurés en un clic.</li>
+            <li><strong>Quand utiliser</strong> : avant un changement de design, avant de modifier les intégrations, ou pour basculer entre plusieurs configurations (test vs production).</li>
+        </ol>
+
+        <div class="tip"><strong>Les clés API sont sécurisées</strong> — le fichier JSON contient toutes les clés mais elles sont stockées chiffrées dans la base. Si vous partagez un fichier JSON, révisez les clés sensibles avant import.</div>
+    </section>
+
     {{-- ============ DEPANNAGE ============ --}}
     <section class="guide" id="depannage">
         <h2><span class="material-icons">build</span> Dépannage &amp; questions fréquentes</h2>
@@ -414,6 +441,18 @@
             <details>
                 <summary>Comment ajouter un membre à l’équipe ?</summary>
                 <div class="faq-body">Admin → Utilisateurs → « Créer » : nom, e-mail, rôle (Auteur = rédaction, Éditeur = + modération, Administrateur = tout). Il reçoit un e-mail pour définir son mot de passe.</div>
+            </details>
+            <details>
+                <summary>Les images ne s’affichent plus après un déploiement</summary>
+                <div class="faq-body">Le stockage persistant doit être configuré dans Coolify : → app lepatriote → Stockage persistant → ajoutez un volume <code>app-storage</code> sur <code>/var/www/html/backend/storage</code>. Une fois configuré, toutes les nouvelles images uploadées persisteront entre les déploiements. Les images existantes peuvent être rechargées via l’admin.</div>
+            </details>
+            <details>
+                <summary>Les articles ont disparu après un déploiement</summary>
+                <div class="faq-body">Assurez-vous que la base de données MariaDB a un volume persistant : → base de données → Stockage persistant → volume sur <code>/var/lib/mysql</code>. Activez aussi les sauvegardes automatiques (tous les jours à 3h) dans Coolify → Sauvegardes. En cas de perte, une sauvegarde peut être restaurée.</div>
+            </details>
+            <details>
+                <summary>Comment sauvegarder mes paramètres avant modification ?</summary>
+                <div class="faq-body">Admin → Intégrations &amp; API → bouton « Exporter JSON ». Le fichier téléchargé contient tous vos réglages. Pour restaurer, utilisez le formulaire d'import sur la même page. Voir la section <a href="#sauvegarde">Sauvegarde &amp; Restauration</a>.</div>
             </details>
         </div>
     </section>

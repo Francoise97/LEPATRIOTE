@@ -22,8 +22,11 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { min-width: 320px; scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); }
+html { min-width: 320px; scroll-behavior: smooth; overflow-x: hidden; }
+body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); overflow-x: hidden; }
+img, video { max-width: 100%; height: auto; }
+table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+iframe { max-width: 100%; }
 a { color: inherit; }
 h1, h2, h3, h4, h5, .logo { font-family: var(--serif); color: var(--ink); line-height: 1.25; }
 button, input { font: inherit; }
@@ -240,37 +243,40 @@ footer::before { content: 'Le Patriote'; position: absolute; left: 50%; top: 6px
 }
 
 @media (max-width: 700px) {
-    .w { padding: 0 16px; }
+    .w { padding: 0 16px; max-width: 100%; }
     .head { padding: 20px 16px 16px; }
-    .brand .lg { height: 84px; }
+    .brand .lg { height: 84px; max-width: 100%; }
     .brand-text { font-size: 24px; }
     .flogo-text { font-size: 17px; }
     .slo { display: none; }
     .top-links a:nth-child(n+2) { display: none; }
-    .search { flex-direction: column; }
+    .search { flex-direction: column; width: 100%; }
     .search input { width: 100%; border-left: 0; border-bottom: 1px solid var(--line); }
     .search select { width: 100%; border-left: 0; border-bottom: 1px solid var(--line); }
     .search button { width: 100%; padding: 12px; }
     nav ul { display: none; }
-    nav ul.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); padding: 16px; border-bottom: 1px solid var(--line); box-shadow: var(--sh); }
+    nav ul.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); padding: 16px; border-bottom: 1px solid var(--line); box-shadow: var(--sh); max-width: 100%; }
     .burger { display: block; }
     .hero { padding: 20px 16px 0; }
     .big { min-height: 300px; }
     .big .txt { padding: 60px 20px 24px; }
-    .big h1 { font-size: 22px; }
+    .big h1 { font-size: 22px; word-wrap: break-word; overflow-wrap: break-word; }
     .side { min-height: 160px; }
     .side .txt { padding: 40px 16px 16px; }
-    .side h3 { font-size: 16px; }
+    .side h3 { font-size: 16px; word-wrap: break-word; overflow-wrap: break-word; }
     .main-grid { padding: 24px 16px 40px; }
     .grid { grid-template-columns: 1fr; }
     .sec h2 { font-size: 20px; flex-direction: column; align-items: flex-start; }
     .sec h2 a { align-self: flex-start; margin-top: 8px; }
     .card { padding: 10px; }
-    .card h3 { font-size: 16px; }
+    .card h3 { font-size: 16px; word-wrap: break-word; overflow-wrap: break-word; }
+    .card p { word-wrap: break-word; overflow-wrap: break-word; }
     .big-bottom { flex-direction: column; align-items: flex-start; }
     .flash-inner { border-radius: 12px; }
     .flash strong { padding: 8px 12px; font-size: 11px; }
     .run a, .run span { font-size: 13px; }
+    .advertisement-strip { grid-template-columns: 1fr; }
+    .cta { padding: 14px 16px; }
 }
 
 @media (max-width: 480px) {

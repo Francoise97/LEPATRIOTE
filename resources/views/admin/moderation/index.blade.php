@@ -127,7 +127,15 @@
 @endif
 
 @if(($type ?? 'all') === 'all' || ($type ?? 'all') === 'messages')
-<h2 style="margin: 28px 0 12px; font-size: 18px;">Messages de contact non lus ({{ $unreadMessages->count() }})</h2>
+<div style="display:flex;justify-content:space-between;align-items:center;margin:28px 0 12px;">
+    <h2 style="margin:0;font-size:18px;">Messages de contact ({{ $unreadMessages->count() }})</h2>
+    <nav style="display:flex;gap:8px;" aria-label="Filtrer les messages">
+        <a href="{{ route('admin.moderation.index', ['type' => 'messages', 'message_filter' => 'unread']) }}"
+           style="padding:6px 12px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:600;{{ ($messageFilter ?? 'unread') === 'unread' ? 'background:#16201a;color:#fff;' : 'background:#fff;color:#16201a;border:1px solid #e4e8e5;' }}">Non lus</a>
+        <a href="{{ route('admin.moderation.index', ['type' => 'messages', 'message_filter' => 'all']) }}"
+           style="padding:6px 12px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:600;{{ ($messageFilter ?? 'unread') === 'all' ? 'background:#16201a;color:#fff;' : 'background:#fff;color:#16201a;border:1px solid #e4e8e5;' }}">Tous</a>
+    </nav>
+</div>
 <table style="width: 100%; border-collapse: collapse; background: white;">
     <thead>
         <tr style="background: #f6f8f6;">
@@ -140,16 +148,23 @@
     </thead>
     <tbody>
         @forelse($unreadMessages as $message)
-        <tr>
+        <tr style="{{ $message->is_read ? 'opacity:0.6;' : '' }}">
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5; font-weight: 600;">{{ $message->name }}<br><span style="font-weight: 400; color: #6b756f; font-size: 12px;">{{ $message->email }}</span></td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $message->subject }}</td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5; max-width: 380px;">{{ \Illuminate\Support\Str::limit($message->message, 140) }}</td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $message->created_at->format('d/m/Y H:i') }}</td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5; white-space: nowrap;">
+                @if(! $message->is_read)
                 <form method="POST" action="{{ route('admin.moderation.messages.read', $message) }}" style="display: inline;">
                     @csrf
                     <button type="submit" style="background: #16201a; color: white; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer; margin-right: 8px;">Marquer lu</button>
                 </form>
+                @else
+                <form method="POST" action="{{ route('admin.moderation.messages.unread', $message) }}" style="display: inline;">
+                    @csrf
+                    <button type="submit" style="background: #2f3a33; color: white; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer; margin-right: 8px;">Marquer non lu</button>
+                </form>
+                @endif
                 <form method="POST" action="{{ route('admin.moderation.messages.destroy', $message) }}" style="display: inline;">
                     @csrf
                     <button type="submit" style="background: none; border: none; color: #c8202f; cursor: pointer; font-size: 13px;">Supprimer</button>
@@ -157,7 +172,7 @@
             </td>
         </tr>
         @empty
-        <tr><td colspan="5" style="padding: 24px; text-align: center; color: #6b756f;">Aucun message non lu</td></tr>
+        <tr><td colspan="5" style="padding: 24px; text-align: center; color: #6b756f;">Aucun message</td></tr>
         @endforelse
     </tbody>
 </table>

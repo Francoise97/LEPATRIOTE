@@ -95,6 +95,7 @@ Route::prefix($adminPath)->name('admin.')->middleware(['auth', 'two-factor'])->g
     Route::post('/moderation/comments/{comment}/reject', [ModerationController::class, 'rejectComment'])->name('moderation.comments.reject');
     Route::post('/moderation/comments/{comment}/reply', [ModerationController::class, 'replyComment'])->name('moderation.comments.reply');
     Route::post('/moderation/messages/{message}/read', [ModerationController::class, 'markMessageRead'])->name('moderation.messages.read');
+    Route::post('/moderation/messages/{message}/unread', [ModerationController::class, 'markMessageUnread'])->name('moderation.messages.unread');
     Route::post('/moderation/messages/{message}', [ModerationController::class, 'destroyMessage'])->name('moderation.messages.destroy');
     Route::post('/moderation/comments/bulk', [ModerationController::class, 'bulkComments'])->name('moderation.comments.bulk');
     Route::post('/moderation/offers/bulk', [ModerationController::class, 'bulkOffers'])->name('moderation.offers.bulk');

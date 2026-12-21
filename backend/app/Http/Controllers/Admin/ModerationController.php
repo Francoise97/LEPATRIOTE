@@ -17,9 +17,13 @@ class ModerationController extends Controller
     {
         $type = $request->string('type')->toString();
         $type = in_array($type, ['comments', 'offers', 'messages'], true) ? $type : 'all';
+        
+        $messageFilter = $request->string('message_filter')->toString();
+        $messageFilter = in_array($messageFilter, ['unread', 'all'], true) ? $messageFilter : 'unread';
 
         return view('admin.moderation.index', [
             'type' => $type,
+            'messageFilter' => $messageFilter,
             'pendingComments' => in_array($type, ['all', 'comments'], true)
                 ? Comment::with('article')->where('status', 'pending')->latest()->take(50)->get()
                 : collect(),
@@ -27,7 +31,10 @@ class ModerationController extends Controller
                 ? JobOffer::where('status', 'pending')->latest()->take(50)->get()
                 : collect(),
             'unreadMessages' => in_array($type, ['all', 'messages'], true)
-                ? ContactMessage::where('is_read', false)->latest()->take(50)->get()
+                ? ContactMessage::when($messageFilter === 'unread', fn($q) => $q->where('is_read', false))
+                    ->latest()
+                    ->take(50)
+                    ->get()
                 : collect(),
         ]);
     }
@@ -111,6 +118,13 @@ class ModerationController extends Controller
         $message->update(['is_read' => true]);
 
         return back()->with('success', 'Message marqué comme lu.');
+    }
+
+    public function markMessageUnread(ContactMessage $message)
+    {
+        $message->update(['is_read' => false]);
+
+        return back()->with('success', 'Message marqué comme non lu.');
     }
 
     public function destroyMessage(ContactMessage $message)

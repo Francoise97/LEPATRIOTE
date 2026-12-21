@@ -84,6 +84,7 @@
         <a href="#sources">Sources RSS</a>
         <a href="#publicites">Publicités &amp; Fil info</a>
         <a href="#liens-footer">Liens du footer</a>
+        <a href="#bonnes-pratiques">Bonnes pratiques</a>
         <a href="#sauvegarde">Sauvegarde &amp; Restauration</a>
         <a href="#depannage">Dépannage</a>
     </nav>
@@ -377,6 +378,48 @@
             <li>Cochez « ouvrir dans un nouvel onglet » pour les réseaux sociaux — recommandé.</li>
             <li>Les liens inactifs restent en base mais disparaissent du site.</li>
         </ol>
+    </section>
+
+    {{-- ============ BONNES PRATIQUES ============ --}}
+    <section class="guide" id="bonnes-pratiques">
+        <h2><span class="material-icons">verified_user</span> Bonnes pratiques &amp; Précautions</h2>
+        <p class="g-desc">Règles à suivre pour éviter les erreurs et la perte de données depuis l’administration.</p>
+
+        <div class="tip warn"><strong>AVANT toute modification importante</strong> : exportez vos paramètres (Intégrations → Exporter JSON) et vérifiez que les sauvegardes automatiques sont actives dans Coolify.</div>
+
+        <div class="sub">Articles &amp; Contenu</div>
+        <ol class="steps">
+            <li><strong>Publiez en brouillon d’abord</strong> : rédigez et enregistrez en brouillon, relisez sur le site public (« Retour au site »), puis passez en publié.</li>
+            <li><strong>Vérifiez les images</strong> : après upload, cliquez sur « Retour au site » pour confirmer que l’image s’affiche correctement. Si l’image est trop lourde (> 2 Mo), redimensionnez-la avant upload.</li>
+            <li><strong>Ne supprimez pas une catégorie utilisée</strong> : désactivez-la plutôt — les articles associés restent accessibles. Si vous devez supprimer, déplacez d’abord les articles vers une autre catégorie.</li>
+            <li><strong>Programmez avec précaution</strong> : vérifiez la date/heure et le fuseau horaire avant de programmer une publication. Une erreur d’heure peut publier un article en pleine nuit.</li>
+        </ol>
+
+        <div class="sub">Intégrations &amp; Clés API</div>
+        <ol class="steps">
+            <li><strong>Testez les clés API</strong> : après avoir collé une clé (reCAPTCHA, Scores, IA), testez sur le site public avant de confirmer. Une clé invalide peut bloquer des fonctionnalités.</li>
+            <li><strong>Ne partagez pas les clés secrètes</strong> : les clés API ne doivent jamais être partagées ou envoyées par e-mail. Si vous devez collaborer, partagez l’accès admin au lieu des clés.</li>
+            <li><strong>Une clé à la fois</strong> : modifiez une seule intégration à la fois et testez avant de passer à la suivante. Modifier plusieurs clés en même temps rend le dépannage difficile.</li>
+            <li><strong>Exportez avant modification</strong> : avant de changer les intégrations, exportez le JSON des paramètres pour pouvoir revenir en arrière si nécessaire.</li>
+        </ol>
+
+        <div class="sub">Modération &amp; Utilisateurs</div>
+        <ol class="steps">
+            <li><strong>Validez les contenus avant publication</strong> : relisez les commentaires, offres et messages avant de les approuver. Un contenu inapproprié peut nuire à la réputation du site.</li>
+            <li><strong>Attribuez les bons rôles</strong> : ne donnez le rôle Administrateur qu’aux personnes de confiance. Pour les rédacteurs, utilisez le rôle Auteur ; pour les modérateurs, Éditeur.</li>
+            <li><strong>Activez la 2FA</strong> : encouragez tous les membres de l’équipe à activer la double authentification pour sécuriser les comptes.</li>
+            <li><strong>Surveillez le journal d’activité</strong> : vérifiez régulièrement qui fait quoi. Une activité suspecte peut indiquer un compte compromis.</li>
+        </ol>
+
+        <div class="sub">Stockage &amp; Sauvegardes</div>
+        <ol class="steps">
+            <li><strong>Ne modifiez pas le stockage persistant sans sauvegarde</strong> : avant de changer ou supprimer un volume Docker, faites une sauvegarde manuelle via Coolify.</li>
+            <li><strong>Vérifiez les sauvegardes</strong> : confirmez que les sauvegardes automatiques s’exécutent (Coolify → Sauvegardes → Exécutions). « Waiting » n’est pas suffisant — il faut voir des exécutions réussies.</li>
+            <li><strong>Testez la restauration</strong> : faites un test de restauration sur un environnement de test avant d’en avoir besoin en production.</li>
+            <li><strong>Conservez des copies locales</strong> : exportez régulièrement les paramètres en JSON et gardez une copie sur votre ordinateur.</li>
+        </ol>
+
+        <div class="tip"><strong>En cas de doute</strong> : n’hésitez pas à contacter le support technique ou à demander conseil dans le journal d’activité avant une action risquée (suppression de données, modification de configuration). Il vaut mieux perdre 5 minutes à demander que des heures à corriger une erreur.</div>
     </section>
 
     {{-- ============ SAUVEGARDE ============ --}}

@@ -23,7 +23,7 @@ class IntegrationSettingsController extends Controller
         $this->ensureAdministrator();
 
         $settings = [];
-        foreach (['analytics_ga_id', 'analytics_matomo_url', 'analytics_matomo_id', 'ai_provider', 'ai_model', 'recaptcha_site_key', 'recaptcha_secret_key', ...array_keys(self::SOCIAL_NETWORKS)] as $key) {
+        foreach (['gtm_id', 'analytics_ga_id', 'analytics_matomo_url', 'analytics_matomo_id', 'ai_provider', 'ai_model', 'recaptcha_site_key', 'recaptcha_secret_key', ...array_keys(self::SOCIAL_NETWORKS)] as $key) {
             $settings[$key] = Setting::get($key);
         }
         $settings['ai_api_key_set'] = ! empty(Setting::get('ai_api_key'));
@@ -41,6 +41,7 @@ class IntegrationSettingsController extends Controller
         $this->ensureAdministrator();
 
         $validated = $request->validate([
+            'gtm_id' => ['nullable', 'string', 'max:50', 'regex:/^(GTM-[A-Z0-9]+)?$/i'],
             'analytics_ga_id' => ['nullable', 'string', 'max:50', 'regex:/^(G-[A-Z0-9]+)?$/i'],
             'analytics_matomo_url' => ['nullable', 'url', 'max:255'],
             'analytics_matomo_id' => ['nullable', 'string', 'max:20'],
@@ -52,7 +53,7 @@ class IntegrationSettingsController extends Controller
             'sports_api_key' => ['nullable', 'string', 'max:255'],
         ]);
 
-        foreach (['analytics_ga_id', 'analytics_matomo_url', 'analytics_matomo_id', 'ai_provider', 'ai_model', 'recaptcha_site_key'] as $key) {
+        foreach (['gtm_id', 'analytics_ga_id', 'analytics_matomo_url', 'analytics_matomo_id', 'ai_provider', 'ai_model', 'recaptcha_site_key'] as $key) {
             Setting::set($key, (string) ($validated[$key] ?? ''), 'string', 'integrations');
         }
         if (! empty($validated['ai_api_key'])) {

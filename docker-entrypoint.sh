@@ -21,7 +21,8 @@ for i in $(seq 1 20); do
 done
 [ "$MIGRATED" = "1" ] || echo "[entrypoint] ATTENTION : migrations non appliquées, vérifiez DB_*"
 
-artisan_as_www "storage:link" || true
+# storage:link en root : www-data ne peut pas écrire dans public/
+php artisan storage:link || true
 artisan_as_www "config:cache" || true
 artisan_as_www "route:cache" || true
 artisan_as_www "view:cache" || true

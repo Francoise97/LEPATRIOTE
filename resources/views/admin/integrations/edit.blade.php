@@ -22,12 +22,18 @@
         @csrf
         @method('PUT')
 
-        <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:22px;background:#fff;display:grid;gap:14px;">
-            <legend style="padding:0 8px;font-weight:700;color:#16201a;">Analytics &amp; mesure d’audience</legend>
-            <p style="margin:0;font-size:13px;color:#6b756f;">Laissez vide pour désactiver. Un seul outil peut être actif à la fois (Google Analytics prioritaire).</p>
+        <fieldset style="border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--paper);display:grid;gap:14px;">
+            <legend style="padding:0 8px;font-weight:700;color:var(--ink);">Analytics &amp; mesure d’audience</legend>
+            <p style="margin:0;font-size:13px;color:#6b756f;">Laissez vide pour désactiver. Google Tag Manager prioritaire sur GA4.</p>
 
             <div>
-                <label for="analytics_ga_id" style="display:block;margin-bottom:7px;font-weight:600;">Google Analytics 4 — ID de mesure</label>
+                <label for="gtm_id" style="display:block;margin-bottom:7px;font-weight:600;">Google Tag Manager — ID de conteneur</label>
+                <input id="gtm_id" name="gtm_id" value="{{ old('gtm_id', $settings['gtm_id']) }}" placeholder="GTM-XXXXXXXXXX" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
+                <small style="display:block;margin-top:6px;color:#6b756f;">tagmanager.google.com → Admin → ID de conteneur (ex. GTM-PCJSL6R9).</small>
+            </div>
+
+            <div>
+                <label for="analytics_ga_id" style="display:block;margin-bottom:7px;font-weight:600;">Google Analytics 4 — ID de mesure (optionnel si GTM)</label>
                 <input id="analytics_ga_id" name="analytics_ga_id" value="{{ old('analytics_ga_id', $settings['analytics_ga_id']) }}" placeholder="G-XXXXXXXXXX" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;">
                 <small style="display:block;margin-top:6px;color:#6b756f;">analytics.google.com → Admin → Flux de données → ID de mesure.</small>
             </div>
@@ -44,8 +50,8 @@
             </div>
         </fieldset>
 
-        <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:22px;background:#fff;display:grid;gap:14px;">
-            <legend style="padding:0 8px;font-weight:700;color:#16201a;">Intelligence artificielle</legend>
+        <fieldset style="border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--paper);display:grid;gap:14px;">
+            <legend style="padding:0 8px;font-weight:700;color:var(--ink);">Intelligence artificielle</legend>
             <p style="margin:0;font-size:13px;color:#6b756f;">
                 Pour la génération automatique de newsletters et de résumés. La clé est stockée chiffrée en base et n'est jamais affichée.
             </p>
@@ -77,8 +83,8 @@
             </div>
         </fieldset>
 
-        <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:22px;background:#fff;display:grid;gap:14px;">
-            <legend style="padding:0 8px;font-weight:700;color:#16201a;">Protection anti-spam — Google reCAPTCHA</legend>
+        <fieldset style="border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--paper);display:grid;gap:14px;">
+            <legend style="padding:0 8px;font-weight:700;color:var(--ink);">Protection anti-spam — Google reCAPTCHA</legend>
             <p style="margin:0;font-size:13px;color:#6b756f;">
                 Case à cocher « Je ne suis pas un robot » sur le formulaire de contact. Créez les clés gratuites sur
                 <a href="https://www.google.com/recaptcha/admin" target="_blank" rel="noopener">google.com/recaptcha</a>
@@ -104,8 +110,8 @@
             </div>
         </fieldset>
 
-        <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:22px;background:#fff;display:grid;gap:14px;">
-            <legend style="padding:0 8px;font-weight:700;color:#16201a;">Scores football en direct — API-Sports</legend>
+        <fieldset style="border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--paper);display:grid;gap:14px;">
+            <legend style="padding:0 8px;font-weight:700;color:var(--ink);">Scores football en direct — API-Sports</legend>
             <p style="margin:0;font-size:13px;color:#6b756f;">
                 Affiche les matchs en direct et du jour sur la page <a href="{{ url('/scores') }}">/scores</a> et en accueil.
                 Clé gratuite sur <a href="https://dashboard.api-football.com/register" target="_blank" rel="noopener">api-football.com</a>
@@ -125,8 +131,8 @@
             </div>
         </fieldset>
 
-        <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:22px;background:#fff;display:grid;gap:14px;">
-            <legend style="padding:0 8px;font-weight:700;color:#16201a;">Réseaux sociaux</legend>
+        <fieldset style="border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--paper);display:grid;gap:14px;">
+            <legend style="padding:0 8px;font-weight:700;color:var(--ink);">Réseaux sociaux</legend>
             <p style="margin:0;font-size:13px;color:#6b756f;">
                 Ces URLs alimentent les balises <code>sameAs</code> du site (SEO) et peuvent être affichées via
                 <a href="{{ route('admin.footer-links.index') }}">Liens du footer</a>.
@@ -141,8 +147,8 @@
             </div>
         </fieldset>
 
-        <fieldset style="border:1px solid #e9e7e1;border-radius:12px;padding:22px;background:#fff;display:grid;gap:10px;">
-            <legend style="padding:0 8px;font-weight:700;color:#16201a;">Autres services</legend>
+        <fieldset style="border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--paper);display:grid;gap:10px;">
+            <legend style="padding:0 8px;font-weight:700;color:var(--ink);">Autres services</legend>
             <p style="margin:0;font-size:13px;color:#6b756f;">
                 <strong>Brevo</strong> (e-mails, clé SMTP + clé API) →
                 <a href="{{ route('admin.emails.edit') }}">page E-mails (SMTP)</a>.

@@ -156,9 +156,21 @@
             </p>
         </fieldset>
 
-        <div>
+        <div style="display:flex;gap:12px;align-items:center;">
             <button type="submit" style="background:#16201a;color:#fff;border:0;padding:12px 26px;border-radius:6px;font-weight:700;cursor:pointer;">Enregistrer</button>
+            <a href="{{ route('admin.integrations.export') }}" style="background:#2f3a33;color:#fff;border:0;padding:12px 20px;border-radius:6px;font-weight:700;cursor:pointer;text-decoration:none;">Exporter JSON</a>
         </div>
+    </form>
+    
+    <form method="POST" action="{{ route('admin.integrations.import') }}" enctype="multipart/form-data" style="margin-top:24px;padding:20px;background:var(--alt);border-radius:12px;border:1px solid var(--line);">
+        @csrf
+        <h3 style="margin:0 0 12px;font-size:16px;">Importer des paramètres</h3>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Sélectionnez un fichier JSON exporté précédemment pour restaurer tous les paramètres.</p>
+        <div>
+            <label style="display:block;margin-bottom:8px;font-weight:600;">Fichier JSON</label>
+            <input type="file" name="file" accept=".json" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);">
+        </div>
+        <button type="submit" style="margin-top:12px;background:#0a7a3f;color:#fff;border:0;padding:10px 20px;border-radius:6px;font-weight:700;cursor:pointer;">Importer</button>
     </form>
 </div>
 @endsection

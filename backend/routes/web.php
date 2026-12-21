@@ -60,6 +60,8 @@ Route::prefix($adminPath)->name('admin.')->middleware(['auth', 'two-factor'])->g
     Route::get('/preview', SitePreviewController::class)->name('preview');
     Route::get('/settings', [SiteSettingsController::class, 'edit'])->name('settings.edit');
     Route::put('/settings', [SiteSettingsController::class, 'update'])->name('settings.update');
+    Route::get('/settings/export', [SiteSettingsController::class, 'export'])->name('settings.export');
+    Route::post('/settings/import', [SiteSettingsController::class, 'import'])->name('settings.import');
     Route::put('/breaking-news/label', [BreakingNewsController::class, 'updateLabel'])->name('breaking-news.label');
     Route::resource('breaking-news', BreakingNewsController::class)
         ->parameters(['breaking-news' => 'breakingNews'])
@@ -111,6 +113,8 @@ Route::prefix($adminPath)->name('admin.')->middleware(['auth', 'two-factor'])->g
     Route::post('/emails/test', [EmailSettingsController::class, 'test'])->name('emails.test');
     Route::get('/integrations', [IntegrationSettingsController::class, 'edit'])->name('integrations.edit');
     Route::put('/integrations', [IntegrationSettingsController::class, 'update'])->name('integrations.update');
+    Route::get('/integrations/export', [IntegrationSettingsController::class, 'export'])->name('integrations.export');
+    Route::post('/integrations/import', [IntegrationSettingsController::class, 'import'])->name('integrations.import');
 });
 
 Route::middleware('auth')->group(function () {

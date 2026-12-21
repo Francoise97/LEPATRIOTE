@@ -80,6 +80,38 @@ class SiteSettingsController extends Controller
         return redirect()->route('admin.settings.edit')->with('success', 'L’apparence du site a été mise à jour.');
     }
 
+    public function export()
+    {
+        $this->ensureAdministrator();
+
+        $settings = Setting::all()->pluck('value', 'key')->toArray();
+        
+        return response()->json($settings)
+            ->header('Content-Disposition', 'attachment; filename="lepatriote-settings-' . now()->format('Y-m-d') . '.json"');
+    }
+
+    public function import(Request $request)
+    {
+        $this->ensureAdministrator();
+
+        $validated = $request->validate([
+            'file' => ['required', 'file', 'mimes:json', 'max:1024'],
+        ]);
+
+        $json = file_get_contents($validated['file']);
+        $data = json_decode($json, true);
+
+        if (! is_array($data)) {
+            return back()->with('error', 'Le fichier JSON est invalide.');
+        }
+
+        foreach ($data as $key => $value) {
+            Setting::set($key, $value, 'string', 'imported');
+        }
+
+        return back()->with('success', 'Les paramètres ont été importés avec succès.');
+    }
+
     private function ensureAdministrator(): void
     {
         abort_unless(auth()->user()?->isAdmin(), 403);

@@ -558,11 +558,11 @@ class PublicController extends Controller
 
         $message = ContactMessage::create($data);
 
-        $prefix = $data['type'] === 'bug_report' ? '🐛 Bug signalé' : 'Nouveau message';
+        $prefix = $data['type'] === 'bug_report' ? '🐛 Bug/Problème signalé' : 'Nouveau message';
         ModerationNotifier::alert('message', $prefix.' — '.$data['name'].' — '.$data['subject'], $data['message']);
 
         $successMessage = $data['type'] === 'bug_report'
-            ? 'Votre signalement de bug a bien été envoyé. L\'équipe technique vous répondra si nécessaire.'
+            ? 'Votre signalement de bug ou problème a bien été envoyé. L\'équipe technique vous répondra si nécessaire.'
             : 'Votre message a bien été envoyé à la rédaction. Nous vous répondrons rapidement.';
 
         return back()->with('success', $successMessage);

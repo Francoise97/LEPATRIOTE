@@ -140,7 +140,7 @@
                     <label for="type">Type de message <span class="req">*</span></label>
                     <select id="type" name="type" required>
                         <option value="contact" {{ (old('type') ?? $type) == 'contact' ? 'selected' : '' }}>Message à la rédaction</option>
-                        <option value="bug_report" {{ (old('type') ?? $type) == 'bug_report' ? 'selected' : '' }}>Signaler un bug</option>
+                        <option value="bug_report" {{ (old('type') ?? $type) == 'bug_report' ? 'selected' : '' }}>Signaler un bug ou un problème</option>
                     </select>
                     @error('type')<p class="form-error">{{ $message }}</p>@enderror
                 </div>
@@ -151,7 +151,7 @@
                 </div>
                 <div class="field">
                     <label for="message">Message <span class="req">*</span></label>
-                    <textarea id="message" name="message" maxlength="5000" required placeholder="Décrivez votre problème, la page concernée et les étapes pour reproduire le bug...">{{ old('message') }}</textarea>
+                    <textarea id="message" name="message" maxlength="5000" required placeholder="Décrivez votre problème, la page concernée et les étapes pour reproduire...">{{ old('message') }}</textarea>
                     @error('message')<p class="form-error">{{ $message }}</p>@enderror
                 </div>
                 @if($recaptchaSiteKey)

@@ -152,7 +152,7 @@
         <tr style="{{ $message->is_read ? 'opacity:0.6;' : '' }}">
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">
                 @if($message->type === 'bug_report')
-                    <span style="display:inline-block;padding:3px 8px;border-radius:999px;background:#fdecee;color:#c8202f;font-size:11px;font-weight:700;">🐛 Bug</span>
+                    <span style="display:inline-block;padding:3px 8px;border-radius:999px;background:#fdecee;color:#c8202f;font-size:11px;font-weight:700;">🐛 Bug/Problème</span>
                 @else
                     <span style="display:inline-block;padding:3px 8px;border-radius:999px;background:#eaf4ee;color:#0a7a3f;font-size:11px;font-weight:700;">Message</span>
                 @endif

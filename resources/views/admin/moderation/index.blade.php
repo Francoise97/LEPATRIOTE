@@ -139,6 +139,7 @@
 <table style="width: 100%; border-collapse: collapse; background: white;">
     <thead>
         <tr style="background: #f6f8f6;">
+            <th style="padding: 12px; text-align: left;">Type</th>
             <th style="padding: 12px; text-align: left;">Expéditeur</th>
             <th style="padding: 12px; text-align: left;">Sujet</th>
             <th style="padding: 12px; text-align: left;">Message</th>
@@ -149,6 +150,13 @@
     <tbody>
         @forelse($unreadMessages as $message)
         <tr style="{{ $message->is_read ? 'opacity:0.6;' : '' }}">
+            <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">
+                @if($message->type === 'bug_report')
+                    <span style="display:inline-block;padding:3px 8px;border-radius:999px;background:#fdecee;color:#c8202f;font-size:11px;font-weight:700;">🐛 Bug</span>
+                @else
+                    <span style="display:inline-block;padding:3px 8px;border-radius:999px;background:#eaf4ee;color:#0a7a3f;font-size:11px;font-weight:700;">Message</span>
+                @endif
+            </td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5; font-weight: 600;">{{ $message->name }}<br><span style="font-weight: 400; color: #6b756f; font-size: 12px;">{{ $message->email }}</span></td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5;">{{ $message->subject }}</td>
             <td style="padding: 12px; border-bottom: 1px solid #e4e8e5; max-width: 380px;">{{ \Illuminate\Support\Str::limit($message->message, 140) }}</td>
@@ -172,7 +180,7 @@
             </td>
         </tr>
         @empty
-        <tr><td colspan="5" style="padding: 24px; text-align: center; color: #6b756f;">Aucun message</td></tr>
+        <tr><td colspan="6" style="padding: 24px; text-align: center; color: #6b756f;">Aucun message</td></tr>
         @endforelse
     </tbody>
 </table>

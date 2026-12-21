@@ -526,10 +526,13 @@ class PublicController extends Controller
         ]);
     }
 
-    public function contact()
+    public function contact(Request $request)
     {
+        $type = $request->query('type') === 'bug_report' ? 'bug_report' : 'contact';
+
         return view('public.contact', [
             'recaptchaSiteKey' => Setting::get('recaptcha_site_key'),
+            'type' => $type,
             'contactInfo' => [
                 'address' => Setting::get('contact_address'),
                 'phone' => Setting::get('contact_phone'),
@@ -544,6 +547,7 @@ class PublicController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:160'],
+            'type' => ['required', 'in:contact,bug_report'],
             'subject' => ['required', 'string', 'max:160'],
             'message' => ['required', 'string', 'max:5000'],
         ]);
@@ -554,9 +558,14 @@ class PublicController extends Controller
 
         $message = ContactMessage::create($data);
 
-        ModerationNotifier::alert('message', $data['name'].' — '.$data['subject'], $data['message']);
+        $prefix = $data['type'] === 'bug_report' ? '🐛 Bug signalé' : 'Nouveau message';
+        ModerationNotifier::alert('message', $prefix.' — '.$data['name'].' — '.$data['subject'], $data['message']);
 
-        return back()->with('success', 'Votre message a bien été envoyé à la rédaction. Nous vous répondrons rapidement.');
+        $successMessage = $data['type'] === 'bug_report'
+            ? 'Votre signalement de bug a bien été envoyé. L\'équipe technique vous répondra si nécessaire.'
+            : 'Votre message a bien été envoyé à la rédaction. Nous vous répondrons rapidement.';
+
+        return back()->with('success', $successMessage);
     }
 
     public function jobSubmitForm()

@@ -24,6 +24,7 @@
             <a href="{{ route('jobs.index') }}">{{ $ui['nav.jobs'] ?? 'Emplois & Stages' }}</a>
             <a href="{{ route('home') }}#newsletter">{{ $ui['nav.newsletter'] ?? 'Newsletter' }}</a>
             <a href="{{ route('contact') }}">{{ $ui['nav.contact'] ?? 'Contact' }}</a>
+            <a href="{{ route('contact') }}?type=bug_report" style="color:var(--red,#c8202f);font-weight:700;">🐛 Signaler un bug</a>
         </div>
         @if($footerLinks->isNotEmpty())
         <div>

@@ -69,6 +69,8 @@
     <h1>Centre d’aide — Le Patriote</h1>
     <p class="intro">Guides pas à pas pour gérer le site. Chaque tutoriel indique <strong>où cliquer</strong> (flèches rouges sur les captures) et <strong>quoi remplir</strong>. Si vous bloquez, la section <a href="#depannage">Dépannage</a> répond aux problèmes courants.</p>
 
+    <div class="tip warn"><strong>⚠️ IMPORTANT — Ne modifiez PAS les clés API, la configuration technique ou le stockage si vous n’êtes pas développeur.</strong> En cas d’urgence ou de problème technique, contactez le développeur : <a href="https://www.linkedin.com/in/kossi-victoire-azonoutsou/" target="_blank" rel="noopener noreferrer"><strong>SAMVICdev</strong> (LinkedIn)</a>. Une mauvaise manipulation peut entraîner la perte de données ou un dysfonctionnement du site.</div>
+
     <nav class="help-toc" aria-label="Sommaire de l’aide">
         <a href="#prise-en-main">Prise en main</a>
         <a href="#article">Rédiger un article</a>
@@ -297,6 +299,8 @@
         <h2><span class="material-icons">hub</span> Intégrations &amp; API</h2>
         <p class="g-desc">Toutes les clés de services externes au même endroit — aucune modification de fichier nécessaire.</p>
 
+        <div class="tip warn"><strong>⚠️ DANGER — Ne modifiez PAS ces clés si vous n’êtes pas développeur.</strong> Une clé incorrecte peut bloquer des fonctionnalités (scores, newsletter, protection anti-spam). En cas de doute, contactez <a href="https://www.linkedin.com/in/kossi-victoire-azonoutsou/" target="_blank" rel="noopener noreferrer">SAMVICdev</a>.</div>
+
         <div class="shot">
             <div class="shot-bar"><i></i><i></i><i></i><span>/integrations</span></div>
             <div class="shot-body">
@@ -412,6 +416,7 @@
         </ol>
 
         <div class="sub">Stockage &amp; Sauvegardes</div>
+        <div class="tip warn"><strong>⚠️ DANGER — Ne modifiez PAS le stockage persistant, les volumes Docker ou la configuration Coolify si vous n’êtes pas développeur.</strong> Une mauvaise manipulation peut entraîner la perte définitive de toutes les données (articles, images, utilisateurs). Contactez <a href="https://www.linkedin.com/in/kossi-victoire-azonoutsou/" target="_blank" rel="noopener noreferrer">SAMVICdev</a> pour toute intervention technique.</div>
         <ol class="steps">
             <li><strong>Ne modifiez pas le stockage persistant sans sauvegarde</strong> : avant de changer ou supprimer un volume Docker, faites une sauvegarde manuelle via Coolify.</li>
             <li><strong>Vérifiez les sauvegardes</strong> : confirmez que les sauvegardes automatiques s’exécutent (Coolify → Sauvegardes → Exécutions). « Waiting » n’est pas suffisant — il faut voir des exécutions réussies.</li>
@@ -459,7 +464,7 @@
             </details>
             <details>
                 <summary>La page /scores affiche « Scores non configurés »</summary>
-                <div class="faq-body">Il manque la clé API-Sports : admin → Intégrations &amp; API → section « Scores football » → collez la clé gratuite de api-football.com → Enregistrer. La page se remplit sous 15 minutes maximum (cache).</div>
+                <div class="faq-body">Il manque la clé API-Sports. <strong>Ne modifiez PAS cette clé si vous n’êtes pas développeur.</strong> Contactez <a href="https://www.linkedin.com/in/kossi-victoire-azonoutsou/" target="_blank" rel="noopener noreferrer">SAMVICdev</a> pour configurer les intégrations.</div>
             </details>
             <details>
                 <summary>Les scores ne se mettent pas à jour</summary>
@@ -467,11 +472,11 @@
             </details>
             <details>
                 <summary>Le formulaire de contact n’affiche pas la case « Je ne suis pas un robot »</summary>
-                <div class="faq-body">Les clés reCAPTCHA ne sont pas encore configurées : admin → Intégrations &amp; API → collez les 2 clés Google (type v2). Sans clés, le formulaire fonctionne normalement sans protection.</div>
+                <div class="faq-body">Les clés reCAPTCHA ne sont pas encore configurées. <strong>Ne modifiez PAS ces clés si vous n’êtes pas développeur.</strong> Contactez <a href="https://www.linkedin.com/in/kossi-victoire-azonoutsou/" target="_blank" rel="noopener noreferrer">SAMVICdev</a> pour configurer les intégrations.</div>
             </details>
             <details>
                 <summary>Les commentaires n’arrivent pas / les e-mails ne partent pas</summary>
-                <div class="faq-body">Vérifiez la configuration SMTP dans « E-mails (SMTP) » : hôte Brevo (smtp-relay.brevo.com), port 587, identifiant et clé SMTP Brevo. Envoyez un mail de test depuis cette page.</div>
+                <div class="faq-body">Vérifiez la configuration SMTP dans « E-mails (SMTP) ». <strong>Ne modifiez PAS la configuration SMTP si vous n’êtes pas développeur.</strong> Contactez <a href="https://www.linkedin.com/in/kossi-victoire-azonoutsou/" target="_blank" rel="noopener noreferrer">SAMVICdev</a> pour tout problème technique.</div>
             </details>
             <details>
                 <summary>Un article importé par RSS est hors sujet ou mal classé</summary>
@@ -479,7 +484,7 @@
             </details>
             <details>
                 <summary>Je veux changer l’adresse de l’administration</summary>
-                <div class="faq-body">La variable ADMIN_PATH dans le fichier backend/.env (puis <code>php artisan config:clear</code>). Changez-la aussi dans vos favoris — l’ancienne adresse renverra une page 404.</div>
+                <div class="faq-body"><strong>Modification technique réservée aux développeurs.</strong> La variable ADMIN_PATH dans le fichier backend/.env (puis <code>php artisan config:clear</code>). Contactez <a href="https://www.linkedin.com/in/kossi-victoire-azonoutsou/" target="_blank" rel="noopener noreferrer">SAMVICdev</a> pour cette modification.</div>
             </details>
             <details>
                 <summary>Comment ajouter un membre à l’équipe ?</summary>
@@ -487,11 +492,11 @@
             </details>
             <details>
                 <summary>Les images ne s’affichent plus après un déploiement</summary>
-                <div class="faq-body">Le stockage persistant doit être configuré dans Coolify : → app lepatriote → Stockage persistant → ajoutez un volume <code>app-storage</code> sur <code>/var/www/html/backend/storage</code>. Une fois configuré, toutes les nouvelles images uploadées persisteront entre les déploiements. Les images existantes peuvent être rechargées via l’admin.</div>
+                <div class="faq-body">Le stockage persistant doit être configuré dans Coolify. <strong>Ne modifiez PAS le stockage persistant si vous n’êtes pas développeur.</strong> Contactez <a href="https://www.linkedin.com/in/kossi-victoire-azonoutsou/" target="_blank" rel="noopener noreferrer">SAMVICdev</a> pour cette intervention technique.</div>
             </details>
             <details>
                 <summary>Les articles ont disparu après un déploiement</summary>
-                <div class="faq-body">Assurez-vous que la base de données MariaDB a un volume persistant : → base de données → Stockage persistant → volume sur <code>/var/lib/mysql</code>. Activez aussi les sauvegardes automatiques (tous les jours à 3h) dans Coolify → Sauvegardes. En cas de perte, une sauvegarde peut être restaurée.</div>
+                <div class="faq-body">Assurez-vous que la base de données MariaDB a un volume persistant. <strong>Ne modifiez PAS la configuration Coolify ou les volumes Docker si vous n’êtes pas développeur.</strong> Contactez <a href="https://www.linkedin.com/in/kossi-victoire-azonoutsou/" target="_blank" rel="noopener noreferrer">SAMVICdev</a> pour cette intervention technique.</div>
             </details>
             <details>
                 <summary>Comment sauvegarder mes paramètres avant modification ?</summary>

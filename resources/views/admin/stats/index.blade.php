@@ -4,9 +4,6 @@
 
 @section('content')
 <div class="admin-stats">
-    <div style="background: #e8f4ec; padding: 10px; margin-bottom: 10px; border-radius: 8px;">
-        Debug: {{ $totalArticles }} articles total, {{ $publishedArticles }} publiés, {{ $topArticles->count() }} top articles
-    </div>
     <div class="stats-header">
         <h1>Statistiques</h1>
         <div class="period-selector">

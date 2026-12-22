@@ -4,7 +4,18 @@
         ->with(['children' => fn ($query) => $query->where('is_active', true)->orderBy('order')->orderBy('name')])
         ->orderBy('order')->orderBy('name')->get();
 @endphp
+@php
+// AdSense global code in head
+$adsenseEnabled = \App\Models\Setting::get('adsense_enabled', '0') === '1';
+$adsenseGlobalCode = '';
+if ($adsenseEnabled) {
+    $adsenseGlobalCode = \App\Models\Setting::get('adsense_global_code', '');
+}
+@endphp
 <a class="skip-link" href="#contenu">{{ __('messages.skip_to_content') }}</a>
+@if($adsenseEnabled && !empty($adsenseGlobalCode))
+    {!! $adsenseGlobalCode !!}
+@endif
 <header class="site-topbar">
     <div class="w topbar-inner">
         <span>{{ now()->locale(app()->getLocale())->translatedFormat('l d F Y') }}</span>

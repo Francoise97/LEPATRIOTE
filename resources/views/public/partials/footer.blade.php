@@ -1,7 +1,18 @@
 @php
     $footerCategories = \App\Models\Category::active()->orderBy('order')->orderBy('name')->limit(6)->get();
     $footerLinks = \App\Models\FooterLink::active()->ordered()->get();
+    // AdSense footer ad
+    $adsenseEnabled = \App\Models\Setting::get('adsense_enabled', '0') === '1';
+    $adsenseFooterAd = '';
+    if ($adsenseEnabled) {
+        $adsenseFooterAd = \App\Models\Setting::get('adsense_footer_ad', '');
+    }
 @endphp
+@if($adsenseEnabled && !empty($adsenseFooterAd))
+    <div class="adsense-container adsense-footer">
+        {!! $adsenseFooterAd !!}
+    </div>
+@endif
 <footer class="site-footer">
     <div class="w cols">
         <div class="fcol-brand">

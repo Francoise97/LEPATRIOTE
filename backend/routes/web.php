@@ -158,6 +158,34 @@ Route::get('/api/native-ads/{position}', function ($position) {
     return response()->json($ad);
 });
 
+// API pour AdSense (utilisée par React)
+Route::get('/api/adsense/{position}', function ($position) {
+    $enabled = \App\Models\Setting::get('adsense_enabled', '0') === '1';
+    $code = '';
+
+    if ($enabled) {
+        switch ($position) {
+            case 'header':
+                $code = \App\Models\Setting::get('adsense_header_ad', '');
+                break;
+            case 'article':
+                $code = \App\Models\Setting::get('adsense_article_ad', '');
+                break;
+            case 'sidebar':
+                $code = \App\Models\Setting::get('adsense_sidebar_ad', '');
+                break;
+            case 'footer':
+                $code = \App\Models\Setting::get('adsense_footer_ad', '');
+                break;
+        }
+    }
+
+    return response()->json([
+        'enabled' => $enabled,
+        'code' => $code,
+    ]);
+});
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

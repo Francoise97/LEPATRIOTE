@@ -132,6 +132,42 @@
         </fieldset>
 
         <fieldset style="border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--paper);display:grid;gap:14px;">
+            <legend style="padding:0 8px;font-weight:700;color:var(--ink);">Google AdSense — Publicités</legend>
+            <p style="margin:0;font-size:13px;color:#6b756f;">
+                Affiche les publicités Google AdSense sur le site. Activez le service sur
+                <a href="https://adsense.google.com" target="_blank" rel="noopener">adsense.google.com</a>
+                puis collez les codes ci-dessous. Laissez vide pour désactiver.
+            </p>
+            <div>
+                <label style="display:flex;align-items:center;gap:8px;margin-bottom:7px;font-weight:600;">
+                    <input type="checkbox" name="adsense_enabled" value="1" @checked(old('adsense_enabled', $settings['adsense_enabled']) === '1')>
+                    Activer les publicités AdSense
+                </label>
+            </div>
+            <div>
+                <label for="adsense_global_code" style="display:block;margin-bottom:7px;font-weight:600;">Code global (script &lt;head&gt;)</label>
+                <textarea id="adsense_global_code" name="adsense_global_code" rows="4" placeholder="&lt;script async src=&quot;https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXX&quot; crossorigin=&quot;anonymous&quot;&gt;&lt;/script&gt;" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;font-family:monospace;font-size:12px;">{{ old('adsense_global_code', $settings['adsense_global_code']) }}</textarea>
+                <small style="display:block;margin-top:6px;color:#6b756f;">Le script principal à insérer dans le &lt;head&gt; de toutes les pages.</small>
+            </div>
+            <div>
+                <label for="adsense_header_ad" style="display:block;margin-bottom:7px;font-weight:600;">Publicité en-tête (bannière horizontale)</label>
+                <textarea id="adsense_header_ad" name="adsense_header_ad" rows="3" placeholder="&lt;ins class=&quot;adsbygoogle&quot; style=&quot;display:block&quot; data-ad-client=&quot;ca-pub-XXXXXXXXXXXXXXX&quot; data-ad-slot=&quot;XXXXXXXXXX&quot; data-ad-format=&quot;horizontal&quot;&gt;&lt;/ins&gt;" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;font-family:monospace;font-size:12px;">{{ old('adsense_header_ad', $settings['adsense_header_ad']) }}</textarea>
+            </div>
+            <div>
+                <label for="adsense_article_ad" style="display:block;margin-bottom:7px;font-weight:600;">Publicité dans les articles</label>
+                <textarea id="adsense_article_ad" name="adsense_article_ad" rows="3" placeholder="&lt;ins class=&quot;adsbygoogle&quot; style=&quot;display:block&quot; data-ad-client=&quot;ca-pub-XXXXXXXXXXXXXXX&quot; data-ad-slot=&quot;XXXXXXXXXX&quot;&gt;&lt;/ins&gt;" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;font-family:monospace;font-size:12px;">{{ old('adsense_article_ad', $settings['adsense_article_ad']) }}</textarea>
+            </div>
+            <div>
+                <label for="adsense_sidebar_ad" style="display:block;margin-bottom:7px;font-weight:600;">Publicité sidebar (verticale)</label>
+                <textarea id="adsense_sidebar_ad" name="adsense_sidebar_ad" rows="3" placeholder="&lt;ins class=&quot;adsbygoogle&quot; style=&quot;display:block&quot; data-ad-client=&quot;ca-pub-XXXXXXXXXXXXXXX&quot; data-ad-slot=&quot;XXXXXXXXXX&quot; data-ad-format=&quot;vertical&quot;&gt;&lt;/ins&gt;" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;font-family:monospace;font-size:12px;">{{ old('adsense_sidebar_ad', $settings['adsense_sidebar_ad']) }}</textarea>
+            </div>
+            <div>
+                <label for="adsense_footer_ad" style="display:block;margin-bottom:7px;font-weight:600;">Publicité pied de page</label>
+                <textarea id="adsense_footer_ad" name="adsense_footer_ad" rows="3" placeholder="&lt;ins class=&quot;adsbygoogle&quot; style=&quot;display:block&quot; data-ad-client=&quot;ca-pub-XXXXXXXXXXXXXXX&quot; data-ad-slot=&quot;XXXXXXXXXX&quot;&gt;&lt;/ins&gt;" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;font-family:monospace;font-size:12px;">{{ old('adsense_footer_ad', $settings['adsense_footer_ad']) }}</textarea>
+            </div>
+        </fieldset>
+
+        <fieldset style="border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--paper);display:grid;gap:14px;">
             <legend style="padding:0 8px;font-weight:700;color:var(--ink);">Réseaux sociaux</legend>
             <p style="margin:0;font-size:13px;color:#6b756f;">
                 Ces URLs alimentent les balises <code>sameAs</code> du site (SEO) et peuvent être affichées via

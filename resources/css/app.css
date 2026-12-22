@@ -77,6 +77,24 @@
     text-decoration: underline;
 }
 
+/* ===== AdSense ===== */
+.adsense-container {
+    margin: 20px 0;
+    text-align: center;
+}
+.adsense-header {
+    margin: 16px 0;
+}
+.adsense-article {
+    margin: 24px 0;
+}
+.adsense-sidebar {
+    margin: 20px 0;
+}
+.adsense-footer {
+    margin: 20px 0;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { min-width: 320px; scroll-behavior: smooth; overflow-x: hidden; }
 body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); overflow-x: hidden; }

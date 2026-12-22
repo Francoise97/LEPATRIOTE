@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import NativeAd from '../Components/NativeAd';
+import AdSense from '../Components/AdSense';
 
 function SearchIcon() {
     return (
@@ -763,6 +764,7 @@ export default function Welcome({
                         ))}
 
                         <NativeAd position="homepage" />
+                        <AdSense position="header" />
 
                         {liveScores.length > 0 && (
                             <section className="sec rev" aria-labelledby="scores-heading">

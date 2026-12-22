@@ -282,6 +282,20 @@
                 </figure>
             @endif
 
+            {{-- AdSense Article Ad --}}
+            @php
+            $adsenseEnabled = \App\Models\Setting::get('adsense_enabled', '0') === '1';
+            $adsenseArticleAd = '';
+            if ($adsenseEnabled) {
+                $adsenseArticleAd = \App\Models\Setting::get('adsense_article_ad', '');
+            }
+            @endphp
+            @if($adsenseEnabled && !empty($adsenseArticleAd))
+                <div class="adsense-container adsense-article">
+                    {!! $adsenseArticleAd !!}
+                </div>
+            @endif
+
             @php
                 $galleryImages = $article->media->where('collection_name', 'gallery');
                 $videos = $article->media->where('collection_name', 'video');

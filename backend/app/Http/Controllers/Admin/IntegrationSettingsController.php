@@ -30,6 +30,14 @@ class IntegrationSettingsController extends Controller
         $settings['recaptcha_secret_key_set'] = ! empty(Setting::get('recaptcha_secret_key'));
         $settings['sports_api_key_set'] = ! empty(Setting::get('sports_api_key'));
 
+        // AdSense settings
+        $settings['adsense_enabled'] = Setting::get('adsense_enabled', '0');
+        $settings['adsense_global_code'] = Setting::get('adsense_global_code', '');
+        $settings['adsense_header_ad'] = Setting::get('adsense_header_ad', '');
+        $settings['adsense_article_ad'] = Setting::get('adsense_article_ad', '');
+        $settings['adsense_sidebar_ad'] = Setting::get('adsense_sidebar_ad', '');
+        $settings['adsense_footer_ad'] = Setting::get('adsense_footer_ad', '');
+
         return view('admin.integrations.edit', [
             'settings' => $settings,
             'socialNetworks' => self::SOCIAL_NETWORKS,
@@ -51,6 +59,13 @@ class IntegrationSettingsController extends Controller
             'recaptcha_site_key' => ['nullable', 'string', 'max:100'],
             'recaptcha_secret_key' => ['nullable', 'string', 'max:255'],
             'sports_api_key' => ['nullable', 'string', 'max:255'],
+            // AdSense settings
+            'adsense_enabled' => ['nullable', 'boolean'],
+            'adsense_global_code' => ['nullable', 'string', 'max:5000'],
+            'adsense_header_ad' => ['nullable', 'string', 'max:2000'],
+            'adsense_article_ad' => ['nullable', 'string', 'max:2000'],
+            'adsense_sidebar_ad' => ['nullable', 'string', 'max:2000'],
+            'adsense_footer_ad' => ['nullable', 'string', 'max:2000'],
         ]);
 
         foreach (['gtm_id', 'analytics_ga_id', 'analytics_matomo_url', 'analytics_matomo_id', 'ai_provider', 'ai_model', 'recaptcha_site_key'] as $key) {
@@ -74,6 +89,14 @@ class IntegrationSettingsController extends Controller
         if ($request->has('sports_api_key_clear') || ! empty($validated['sports_api_key'])) {
             \Illuminate\Support\Facades\Cache::forget('sports_scores_today');
         }
+
+        // Save AdSense settings
+        Setting::set('adsense_enabled', $request->boolean('adsense_enabled') ? '1' : '0', 'string', 'adsense');
+        Setting::set('adsense_global_code', (string) ($validated['adsense_global_code'] ?? ''), 'string', 'adsense');
+        Setting::set('adsense_header_ad', (string) ($validated['adsense_header_ad'] ?? ''), 'string', 'adsense');
+        Setting::set('adsense_article_ad', (string) ($validated['adsense_article_ad'] ?? ''), 'string', 'adsense');
+        Setting::set('adsense_sidebar_ad', (string) ($validated['adsense_sidebar_ad'] ?? ''), 'string', 'adsense');
+        Setting::set('adsense_footer_ad', (string) ($validated['adsense_footer_ad'] ?? ''), 'string', 'adsense');
 
         foreach (self::SOCIAL_NETWORKS as $key => $label) {
             $request->validate([$key => ['nullable', 'url', 'max:255']]);

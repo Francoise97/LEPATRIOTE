@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
+import NativeAd from '../Components/NativeAd';
 
 function SearchIcon() {
     return (
@@ -752,7 +753,7 @@ export default function Welcome({
                             </div>
                         )}
 
-                        {categorySections.map((section) => (
+                        {categorySections.map((section, index) => (
                             <section className="sec rev" key={section.name}>
                                 <h2>{section.name} <a href={section.url}>Tout voir</a></h2>
                                 <div className="grid">
@@ -760,6 +761,8 @@ export default function Welcome({
                                 </div>
                             </section>
                         ))}
+
+                        <NativeAd position="homepage" />
 
                         {liveScores.length > 0 && (
                             <section className="sec rev" aria-labelledby="scores-heading">

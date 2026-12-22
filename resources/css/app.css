@@ -21,6 +21,62 @@
     --sans: 'Source Sans 3', Arial, sans-serif;
 }
 
+/* ===== Native Ad ===== */
+.native-ad {
+    background: var(--alt);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    position: relative;
+}
+.native-ad-label {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.native-ad-image {
+    margin-bottom: 16px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.native-ad-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.native-ad-content h3 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    color: var(--ink);
+}
+.native-ad-content p {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+}
+.native-ad-sponsor {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+}
+.native-ad-cta {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: none;
+}
+.native-ad-cta:hover {
+    text-decoration: underline;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { min-width: 320px; scroll-behavior: smooth; overflow-x: hidden; }
 body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); overflow-x: hidden; }
@@ -241,6 +297,38 @@ footer::before { content: 'Le Patriote'; position: absolute; left: 50%; top: 6px
     .col { grid-template-columns: 1fr; }
     .main-grid { grid-template-columns: 1fr; }
     .grid { grid-template-columns: repeat(2, 1fr); }
+    .row { grid-template-columns: 1fr; gap: 12px; }
+    .row-img { aspect-ratio: 16/9; }
+}
+@media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .card h3 { font-size: 15px; }
+    .card p { font-size: 13px; }
+    .row h3 { font-size: 16px; }
+    .w { padding: 0 16px; }
+    .head { padding: 20px 16px 16px; }
+    .sec { padding: 20px 0; }
+    .advertisement-strip { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+    .card h3 { font-size: 14px; }
+    .card p { font-size: 12px; }
+    .row h3 { font-size: 15px; }
+    .card-body { padding: 0 2px 2px; }
+    .st { font-size: 12px; }
+    .lk { padding: 2px 10px; font-size: 12px; }
+    .cta { padding: 14px 16px; }
+    .cta b { font-size: 14px; }
+    .cta p { font-size: 13px; }
+}
+@media (max-width: 360px) {
+    .card h3 { font-size: 13px; }
+    .card p { font-size: 11px; }
+    .row h3 { font-size: 14px; }
+    .st { font-size: 11px; }
+    .meta { font-size: 12px; }
+    .w { padding: 0 12px; }
+}
     .head-inner { flex-direction: column; align-items: flex-start; }
     .search { width: 100%; }
     .search input { width: 100%; }
@@ -479,9 +567,24 @@ footer a:hover { color: #fff; padding-left: 6px; }
 .sc-match { font: 600 14px var(--sans); color: var(--ink); white-space: nowrap; }
 .sc-match b { font-family: var(--serif); font-size: 16px; color: var(--red); padding: 0 6px; }
 .sc-min { font-size: 11px; font-weight: 700; color: #fff; background: var(--red); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
-@media (max-width: 575px) {
-    .sc-row { grid-template-columns: 1fr auto; }
+@media (max-width: 640px) {
+    .sc-row { grid-template-columns: 1fr auto; gap: 8px; padding: 10px 12px; }
     .sc-league { display: none; }
+    .sc-match { font-size: 12px; }
+    .sc-match b { font-size: 14px; }
+    .sc-min { font-size: 10px; padding: 2px 8px; }
+}
+@media (max-width: 480px) {
+    .sc-row { gap: 6px; padding: 8px 10px; }
+    .sc-match { font-size: 11px; }
+    .sc-match b { font-size: 13px; }
+    .sc-min { font-size: 9px; padding: 2px 6px; }
+}
+@media (max-width: 360px) {
+    .sc-row { gap: 4px; padding: 6px 8px; }
+    .sc-match { font-size: 10px; }
+    .sc-match b { font-size: 12px; }
+    .sc-min { font-size: 8px; padding: 1px 5px; }
 }
 
 /* ===== Bannière cookies ===== */
@@ -540,6 +643,18 @@ footer a:hover { color: #fff; padding-left: 6px; }
     .rel { justify-items: center; }
     .rel > div:last-child { width: 100%; }
     .ol { grid-template-columns: 1fr; }
+}
+
+/* ===== Native Ad Responsive ===== */
+@media (max-width: 768px) {
+    .native-ad { padding: 16px; margin: 16px 0; }
+    .native-ad-content h3 { font-size: 14px; }
+    .native-ad-content p { font-size: 13px; }
+}
+@media (max-width: 480px) {
+    .native-ad { padding: 12px; margin: 12px 0; }
+    .native-ad-content h3 { font-size: 13px; }
+    .native-ad-content p { font-size: 12px; }
 }
 
 /* ===== Menu déroulant ===== */

@@ -11,7 +11,6 @@
         "inertiajs/inertia-laravel": "^3.6",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
-        "predis/predis": "^2.2",
         "simplepie/simplepie": "^1.9"
     },
     "require-dev": {

@@ -20,13 +20,13 @@ RUN cd backend && npm run build
 # ---------- Stage 2 : PHP + Apache ----------
 FROM php:8.4-apache-bookworm
 
-# Extensions PHP + client MySQL (mysqldump pour les backups)
+# Extensions PHP + client MySQL (mysqldump pour les backups) + Redis
 RUN apt-get update && apt-get install -y --no-install-recommends \
         libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
         libzip-dev libicu-dev libonig-dev unzip git \
         mariadb-client \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j"$(nproc)" pdo_mysql gd intl zip bcmath opcache \
+    && docker-php-ext-install -j"$(nproc)" pdo_mysql gd intl zip bcmath opcache redis \
     && ln -sf "$(command -v mariadb-dump)" /usr/local/bin/mysqldump \
     && a2enmod rewrite headers expires \
     && rm -rf /var/lib/apt/lists/*

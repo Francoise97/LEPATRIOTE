@@ -150,6 +150,11 @@
         .comment-author { color: var(--navy); font-weight: 700; }
         .comment-date { margin: 4px 0 10px; color: var(--muted); font-size: 11px; }
         .comment-content { line-height: 1.6; overflow-wrap: anywhere; }
+        .comment-like-btn { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); font-size: 11px; cursor: pointer; transition: all .2s; }
+        .comment-like-btn:hover { border-color: var(--green); color: var(--green); }
+        .comment-like-btn.liked { background: var(--green); color: #fff; border-color: var(--green); }
+        .comment-like-btn .material-icons { font-size: 14px; }
+        .like-count { font-weight: 700; }
         .comment-reply { margin: 12px 0 0 22px; border-left-color: var(--red); background: rgba(200,32,47,.05); }
         .comment-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: var(--green); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; vertical-align: 1px; }
         .comments-empty { color: var(--muted); font-size: 13px; }
@@ -380,6 +385,10 @@
                     </div>
                     <time class="comment-date" datetime="{{ $comment->created_at->toIso8601String() }}">{{ $comment->created_at->translatedFormat('d F Y à H:i') }}</time>
                     <div class="comment-content">{{ $comment->content }}</div>
+                    <button type="button" class="comment-like-btn" data-comment-id="{{ $comment->id }}">
+                        <span class="material-icons">thumb_up</span>
+                        <span class="like-count">{{ $comment->likes_count ?? 0 }}</span>
+                    </button>
                     @foreach($comment->replies as $reply)
                         <article class="comment comment-reply">
                             <div class="comment-author">
@@ -526,6 +535,33 @@
                     }
                 });
             });
+
+        // Comment like buttons
+        document.querySelectorAll('.comment-like-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const commentId = this.dataset.commentId;
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+                const likeCount = this.querySelector('.like-count');
+
+                fetch('{{ route("comment.like", ":id") }}'.replace(':id', commentId), {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({})
+                })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.liked) {
+                        this.classList.add('liked');
+                    } else {
+                        this.classList.remove('liked');
+                    }
+                    likeCount.textContent = data.count;
+                });
+            });
+        });
         }
     });
     </script>

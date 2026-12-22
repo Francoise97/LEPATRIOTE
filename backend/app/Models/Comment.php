@@ -18,6 +18,7 @@ class Comment extends Model
         'content',
         'status',
         'ip_address',
+        'likes_count',
     ];
 
     public function article()

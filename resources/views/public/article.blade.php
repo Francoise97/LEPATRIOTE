@@ -43,17 +43,6 @@
                 ],
             ],
         ];
-                ],
-                [
-                    '@type' => 'BreadcrumbList',
-                    'itemListElement' => array_values(array_filter([
-                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Accueil', 'item' => route('home')],
-                        $article->category ? ['@type' => 'ListItem', 'position' => 2, 'name' => $article->category->name, 'item' => route('category.show', $article->category->slug)] : null,
-                        ['@type' => 'ListItem', 'position' => $article->category ? 3 : 2, 'name' => \Illuminate\Support\Str::limit($article->title, 60), 'item' => url()->current()],
-                    ])),
-                ],
-            ],
-        ];
     @endphp
     @include('public.partials.seo')
     <style>

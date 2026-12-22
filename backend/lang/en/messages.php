@@ -58,6 +58,7 @@ return [
     'other' => 'Other',
     'all_categories' => 'All categories',
     'scores' => 'Scores',
+    'events' => 'Events',
     'dark_mode' => 'Dark mode',
     'light_mode' => 'Light mode',
 ];

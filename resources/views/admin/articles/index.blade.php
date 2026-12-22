@@ -20,6 +20,13 @@
     <p style="color:#6b756f;font-size:13px;margin-top:-12px;">{{ $articles->total() }} résultat(s){{ $q ? ' pour « '.$q.' »' : '' }} — <a href="/{{ config('app.admin_path') }}/articles">réinitialiser</a></p>
 @endif
 
+@if($articles->count() === 0 && !$q && !$statusFilter)
+    <div style="padding: 40px; text-align: center; background: #f6f8f6; border-radius: 12px; margin-bottom: 20px;">
+        <p style="color: #6b756f; font-size: 16px; margin: 0 0 12px;">Aucun article pour le moment</p>
+        <a href="/{{ config('app.admin_path') }}/articles/create" style="display: inline-block; background: #0a7a3f; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px;">Créer le premier article</a>
+    </div>
+@endif
+
 <table style="width: 100%; border-collapse: collapse; background: white;">
     <thead>
         <tr style="background: #f6f8f6;">

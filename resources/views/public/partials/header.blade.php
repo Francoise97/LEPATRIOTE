@@ -54,7 +54,7 @@
                                 <a href="{{ route('category.show', $childCategory->slug) }}">{{ $childCategory->name }}</a>
                             @endforeach
                         </div>
-                        <button type="button" class="dd-caret" aria-label="Sous-rubriques de {{ $navCategory->name }}" aria-expanded="false"><span class="material-icons" aria-hidden="true">expand_more</span></button>
+                        <button type="button" class="dd-caret" aria-label="{{ __('messages.rubriques') }}: {{ $navCategory->name }}" aria-expanded="false"><span class="material-icons" aria-hidden="true">expand_more</span></button>
                     @endif
                 </li>
             @endforeach

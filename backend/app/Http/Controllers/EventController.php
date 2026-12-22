@@ -4,11 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Event;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Inertia\Inertia;
 
 class EventController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request)
     {
         $query = Event::active()->upcoming();
 
@@ -33,10 +33,14 @@ class EventController extends Controller
             ->distinct()
             ->pluck('category');
 
-        return view('public.events', compact('events', 'categories'));
+        return Inertia::render('Events', [
+            'events' => $events->items(),
+            'categories' => $categories,
+            'filters' => $request->only(['category', 'month']),
+        ]);
     }
 
-    public function show(string $slug): View
+    public function show(string $slug)
     {
         $event = Event::where('slug', $slug)
             ->active()
@@ -50,6 +54,9 @@ class EventController extends Controller
             ->take(3)
             ->get();
 
-        return view('public.event-detail', compact('event', 'relatedEvents'));
+        return Inertia::render('EventDetail', [
+            'event' => $event,
+            'relatedEvents' => $relatedEvents,
+        ]);
     }
 }

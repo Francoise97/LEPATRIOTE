@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\JobOfferController;
 use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\Admin\NewsletterController as NewsletterBroadcastController;
 use App\Http\Controllers\Admin\SiteSettingsController;
+use App\Http\Controllers\Admin\StatsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ArticleLikeController;
 use App\Http\Controllers\CommentController;
@@ -96,6 +97,7 @@ Route::prefix($adminPath)->name('admin.')->middleware(['auth', 'two-factor'])->g
     });
 
     Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar');
+    Route::get('/stats', [StatsController::class, 'index'])->name('stats');
 
     Route::resource('users', UserController::class)->except(['show']);
     Route::get('/moderation', [ModerationController::class, 'index'])->name('moderation.index');

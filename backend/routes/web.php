@@ -27,6 +27,7 @@ use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicController::class, 'index'])->name('home');
@@ -116,6 +117,14 @@ Route::prefix($adminPath)->name('admin.')->middleware(['auth', 'two-factor'])->g
     Route::post('/jobs/{job}/publish', [JobOfferController::class, 'publish'])->name('jobs.publish');
     Route::resource('jobs', JobOfferController::class)->except(['show']);
     Route::get('/jobs-export', [JobOfferController::class, 'export'])->name('jobs.export');
+
+    Route::prefix('subscriptions')->name('subscriptions.')->group(function () {
+        Route::get('/', [SubscriptionController::class, 'index'])->name('index');
+        Route::get('/plans', [SubscriptionController::class, 'plans'])->name('plans');
+        Route::post('/plans', [SubscriptionController::class, 'storePlan'])->name('plans.store');
+        Route::put('/plans/{plan}', [SubscriptionController::class, 'updatePlan'])->name('plans.update');
+        Route::post('/{subscription}/status', [SubscriptionController::class, 'updateStatus'])->name('status');
+    });
     Route::get('/newsletter', [NewsletterBroadcastController::class, 'index'])->name('newsletter.index');
     Route::get('/newsletter/export', [NewsletterBroadcastController::class, 'export'])->name('newsletter.export');
     Route::post('/newsletter/send', [NewsletterBroadcastController::class, 'send'])->name('newsletter.send');

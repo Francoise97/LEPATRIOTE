@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     @php
         $seoTitle = ($article->meta_title ?: $article->title).' — '.config('site.name');
         $seoDescription = $article->meta_description ?: \Illuminate\Support\Str::limit(strip_tags($article->excerpt ?: $article->content), 160);
@@ -92,6 +93,11 @@
         .author-details strong, .author-details span { display: block; }
         .author-details strong { color: var(--navy); font-size: 13px; }
         .author-details span, .published-date, .article-stats { margin-top: 5px; color: var(--muted); font-size: 11px; }
+        .article-actions { margin-top: 10px; }
+        .favorite-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy); font-size: 12px; font-weight: 600; cursor: pointer; transition: all .2s; }
+        .favorite-btn:hover { border-color: var(--green); color: var(--green); }
+        .favorite-btn.favorited { background: var(--green); color: #fff; border-color: var(--green); }
+        .favorite-btn .material-icons { font-size: 18px; }
         .featured-image { margin: 0 0 30px; background: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: var(--sh, 0 10px 30px rgba(16,32,24,.07)); }
         .featured-image img { display: block; width: 100%; max-height: 570px; object-fit: cover; }
         .featured-image figcaption { padding: 10px 13px; color: var(--muted); font-size: 11px; line-height: 1.5; }
@@ -236,6 +242,12 @@
                     @endif
                 </div>
                 <p class="article-stats">{{ $readingTime }} min de lecture</p>
+                <div class="article-actions">
+                    <button type="button" id="favorite-btn" class="favorite-btn" data-article-id="{{ $article->id }}">
+                        <span class="material-icons" id="favorite-icon">bookmark_border</span>
+                        <span id="favorite-text">Sauvegarder</span>
+                    </button>
+                </div>
             </header>
 
             @if($article->featured_image)
@@ -470,6 +482,53 @@
                 status.textContent = 'Copie indisponible dans ce navigateur. Copiez l’adresse depuis la barre d’adresse.';
             }
         });
+    </script>
+    <script>
+    // Favorite button functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const favoriteBtn = document.getElementById('favorite-btn');
+        const favoriteIcon = document.getElementById('favorite-icon');
+        const favoriteText = document.getElementById('favorite-text');
+        const articleId = favoriteBtn?.dataset.articleId;
+
+        if (favoriteBtn && articleId) {
+            // Check if already favorited
+            fetch('{{ route("article.favorite.check", ":id") }}'.replace(':id', articleId))
+                .then(r => r.json())
+                .then(data => {
+                    if (data.favorited) {
+                        favoriteBtn.classList.add('favorited');
+                        favoriteIcon.textContent = 'bookmark';
+                        favoriteText.textContent = 'Sauvegardé';
+                    }
+                });
+
+            // Toggle favorite
+            favoriteBtn.addEventListener('click', function() {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+                fetch('{{ route("article.favorite", ":id") }}'.replace(':id', articleId), {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({})
+                })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.favorited) {
+                        favoriteBtn.classList.add('favorited');
+                        favoriteIcon.textContent = 'bookmark';
+                        favoriteText.textContent = 'Sauvegardé';
+                    } else {
+                        favoriteBtn.classList.remove('favorited');
+                        favoriteIcon.textContent = 'bookmark_border';
+                        favoriteText.textContent = 'Sauvegarder';
+                    }
+                });
+            });
+        }
+    });
     </script>
 </body>
 </html>

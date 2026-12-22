@@ -4,22 +4,19 @@
         ->with(['children' => fn ($query) => $query->where('is_active', true)->orderBy('order')->orderBy('name')])
         ->orderBy('order')->orderBy('name')->get();
 @endphp
-<a class="skip-link" href="#contenu">{{ $ui['common.skip_to_content'] ?? 'Aller au contenu' }}</a>
+<a class="skip-link" href="#contenu">{{ __('messages.skip_to_content') }}</a>
 <header class="site-topbar">
     <div class="w topbar-inner">
         <span>{{ now()->locale(app()->getLocale())->translatedFormat('l d F Y') }}</span>
         <span class="topbar-links">
-            <span class="lang-switch" aria-label="Langue / Language">
-                <a href="{{ request()->fullUrlWithQuery(['lang' => 'fr']) }}" class="{{ app()->getLocale() === 'fr' ? 'on' : '' }}" @if(app()->getLocale()==='fr') aria-current="true" @endif>FR</a>
-                <a href="{{ request()->fullUrlWithQuery(['lang' => 'en']) }}" class="{{ app()->getLocale() === 'en' ? 'on' : '' }}" @if(app()->getLocale()==='en') aria-current="true" @endif>EN</a>
-            </span>
-            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Mode sombre / clair"><span class="material-icons" aria-hidden="true">dark_mode</span></button>
-            <a href="{{ route('home') }}#newsletter">{{ $ui['nav.newsletter'] ?? 'Newsletter' }}</a>
-            <a href="{{ route('jobs.index') }}">{{ $ui['nav.jobs'] ?? 'Emplois & Stages' }}</a>
+            @include('public.partials.language-switcher')
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="{{ __('messages.dark_mode') }} / {{ __('messages.light_mode') }}"><span class="material-icons" aria-hidden="true">dark_mode</span></button>
+            <a href="{{ route('home') }}#newsletter">{{ __('messages.newsletter') }}</a>
+            <a href="{{ route('jobs.index') }}">{{ __('messages.jobs') }}</a>
             @auth
                 <form method="POST" action="{{ url('/logout') }}" style="display:inline">
                     @csrf
-                    <button type="submit" class="topbar-link-btn">{{ $ui['nav.logout'] ?? 'Déconnexion' }}</button>
+                    <button type="submit" class="topbar-link-btn">{{ __('messages.logout') }}</button>
                 </form>
             @endauth
         </span>
@@ -39,7 +36,7 @@
 <nav class="site-nav" aria-label="Rubriques">
     <div class="w">
         <ul>
-            <li class="{{ request()->routeIs('home') ? 'on' : '' }}"><a href="{{ route('home') }}">{{ $ui['nav.home'] ?? 'Accueil' }}</a></li>
+            <li class="{{ request()->routeIs('home') ? 'on' : '' }}"><a href="{{ route('home') }}">{{ __('messages.home') }}</a></li>
             @php
                 $navMainCategories = $publicCategories->take(5);
                 $navOtherCategories = $publicCategories->skip(5);
@@ -63,7 +60,7 @@
             @endforeach
             @if($navOtherCategories->isNotEmpty())
                 <li class="has-dd {{ $isOtherCurrent ? 'on' : '' }}">
-                    <a href="{{ route('rubriques') }}">Autres</a>
+                    <a href="{{ route('rubriques') }}">{{ __('messages.other') }}</a>
                     <div class="dd">
                         @foreach($navOtherCategories as $otherCategory)
                             <a href="{{ route('category.show', $otherCategory->slug) }}">{{ $otherCategory->name }}</a>
@@ -71,14 +68,14 @@
                                 <a href="{{ route('category.show', $childCategory->slug) }}" style="padding-left:22px;">— {{ $childCategory->name }}</a>
                             @endforeach
                         @endforeach
-                        <a href="{{ route('rubriques') }}" style="font-weight:700;border-top:1px solid var(--line, #e4e8e5);margin-top:4px;padding-top:8px;">Toutes les rubriques →</a>
+                        <a href="{{ route('rubriques') }}" style="font-weight:700;border-top:1px solid var(--line, #e4e8e5);margin-top:4px;padding-top:8px;">{{ __('messages.all_categories') }} →</a>
                     </div>
-                    <button type="button" class="dd-caret" aria-label="Autres rubriques" aria-expanded="false"><span class="material-icons" aria-hidden="true">expand_more</span></button>
+                    <button type="button" class="dd-caret" aria-label="{{ __('messages.rubriques') }}" aria-expanded="false"><span class="material-icons" aria-hidden="true">expand_more</span></button>
                 </li>
             @endif
-            <li class="{{ request()->routeIs('rubriques') ? 'on' : '' }}"><a href="{{ route('rubriques') }}">Rubriques</a></li>
-            <li class="{{ request()->routeIs('scores') ? 'on' : '' }}"><a href="{{ route('scores') }}">Scores</a></li>
-            <li class="{{ request()->routeIs('jobs.*') ? 'on' : '' }}"><a href="{{ route('jobs.index') }}">{{ $ui['nav.jobs'] ?? 'Emplois & Stages' }}</a></li>
+            <li class="{{ request()->routeIs('rubriques') ? 'on' : '' }}"><a href="{{ route('rubriques') }}">{{ __('messages.rubriques') }}</a></li>
+            <li class="{{ request()->routeIs('scores') ? 'on' : '' }}"><a href="{{ route('scores') }}">{{ __('messages.scores') }}</a></li>
+            <li class="{{ request()->routeIs('jobs.*') ? 'on' : '' }}"><a href="{{ route('jobs.index') }}">{{ __('messages.jobs') }}</a></li>
         </ul>
     </div>
 </nav>

@@ -25,6 +25,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{ $seoTitle }}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@lepatrioteinfo">
+<meta name="twitter:creator" content="@lepatrioteinfo">
 <meta name="twitter:title" content="{{ $seoTitle }}">
 <meta name="twitter:description" content="{{ $seoDescription }}">
 <meta name="twitter:image" content="{{ $seoImage }}">

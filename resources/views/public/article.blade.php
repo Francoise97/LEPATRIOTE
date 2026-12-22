@@ -25,9 +25,24 @@
                     'publisher' => [
                         '@type' => 'Organization',
                         'name' => config('site.name'),
+                        'url' => config('site.url'),
                         'logo' => ['@type' => 'ImageObject', 'url' => asset('images/logo.png')],
                     ],
                     'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => url()->current()],
+                    'articleSection' => $article->category?->name ?? 'Actualités',
+                    'inLanguage' => 'fr-FR',
+                    'isAccessibleForFree' => true,
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Accueil', 'item' => route('home')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => $article->category?->name ?? 'Actualités', 'item' => $article->category ? route('category.show', $article->category->slug) : null],
+                        ['@type' => 'ListItem', 'position' => 3, 'name' => $article->title, 'item' => url()->current()],
+                    ],
+                ],
+            ],
+        ];
                 ],
                 [
                     '@type' => 'BreadcrumbList',

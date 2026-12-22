@@ -219,6 +219,7 @@ export default function Welcome({
     search = '',
     seo = {},
     analytics = {},
+    adsense = {},
     locale = 'fr',
     ui = {},
     csrfToken,
@@ -473,6 +474,9 @@ export default function Welcome({
                             },
                         ],
                     })}</script>
+                )}
+                {adsense.enabled && adsense.globalCode && (
+                    <script dangerouslySetInnerHTML={{ __html: adsense.globalCode }} />
                 )}
             </Head>
 

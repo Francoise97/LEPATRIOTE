@@ -177,6 +177,9 @@ Route::get('/api/adsense/{position}', function ($position) {
             case 'footer':
                 $code = \App\Models\Setting::get('adsense_footer_ad', '');
                 break;
+            case 'global':
+                $code = \App\Models\Setting::get('adsense_global_code', '');
+                break;
         }
     }
 

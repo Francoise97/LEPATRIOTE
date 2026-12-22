@@ -273,6 +273,10 @@ class PublicController extends Controller
             'selectedCategory' => $categoryId ? (int) $categoryId : null,
             'advertisements' => $advertisements,
             'search' => $search,
+            'adsense' => [
+                'enabled' => \App\Models\Setting::get('adsense_enabled', '0') === '1',
+                'globalCode' => \App\Models\Setting::get('adsense_global_code', ''),
+            ],
             'analytics' => array_filter([
                 'ga_id' => \App\Models\Setting::get('analytics_ga_id') ?: config('analytics.ga_id'),
                 'matomo_url' => \App\Models\Setting::get('analytics_matomo_url') ?: config('analytics.matomo_url'),

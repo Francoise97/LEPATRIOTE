@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Country;
 use App\Models\Media;
 use App\Models\Tag;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -180,6 +181,16 @@ class ArticleController extends Controller
         ActivityLog::record('article.duplicate', 'Article dupliqué : '.$article->title);
 
         return redirect()->route('admin.articles.edit', $copy)->with('success', 'Article dupliqué en brouillon.');
+    }
+
+    public function exportPdf(Article $article)
+    {
+        $pdf = Pdf::loadView('admin.articles.pdf', compact('article'))
+            ->setPaper('a4')
+            ->setOption('isHtml5ParserEnabled', true)
+            ->setOption('isRemoteEnabled', true);
+
+        return $pdf->download($article->slug.'.pdf');
     }
 
     public function destroy(Article $article)

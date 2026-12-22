@@ -131,7 +131,10 @@
         <label><input type="checkbox" name="is_breaking" value="1" @checked(old('is_breaking', $article->is_breaking))> Afficher dans le bandeau défilant</label>
     </div>
 
-    <button type="submit" style="background: #223129; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">Mettre à jour</button>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="submit" style="background: #223129; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer;">Mettre à jour</button>
+        <a href="{{ route('admin.articles.export-pdf', $article) }}" target="_blank" style="background: #0a7a3f; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block;">📄 Exporter PDF</a>
+    </div>
 </form>
 <script>
 (function () {

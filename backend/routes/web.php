@@ -85,6 +85,7 @@ Route::prefix($adminPath)->name('admin.')->middleware(['auth', 'two-factor'])->g
         Route::put('/{article}', [ArticleController::class, 'update'])->name('update');
         Route::delete('/{article}', [ArticleController::class, 'destroy'])->name('destroy');
         Route::post('/{article}/duplicate', [ArticleController::class, 'duplicate'])->name('duplicate');
+        Route::get('/{article}/export-pdf', [ArticleController::class, 'exportPdf'])->name('export-pdf');
     });
 
     Route::prefix('categories')->name('categories.')->middleware('editor')->group(function () {

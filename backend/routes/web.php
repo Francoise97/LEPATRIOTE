@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdvertisementController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\BreakingNewsController;
+use App\Http\Controllers\Admin\CalendarController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\EmailSettingsController;
 use App\Http\Controllers\Admin\NewsSourceController;
@@ -93,6 +94,8 @@ Route::prefix($adminPath)->name('admin.')->middleware(['auth', 'two-factor'])->g
         Route::put('/{category}', [CategoryController::class, 'update'])->name('update');
         Route::delete('/{category}', [CategoryController::class, 'destroy'])->name('destroy');
     });
+
+    Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar');
 
     Route::resource('users', UserController::class)->except(['show']);
     Route::get('/moderation', [ModerationController::class, 'index'])->name('moderation.index');

@@ -59,6 +59,7 @@ return [
     'all_categories' => 'Toutes les rubriques',
     'scores' => 'Scores',
     'events' => 'Événements',
+    'classifieds' => 'Annonces',
     'dark_mode' => 'Mode sombre',
     'light_mode' => 'Mode clair',
 ];

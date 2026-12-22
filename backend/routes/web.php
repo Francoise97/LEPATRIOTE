@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\SiteSettingsController;
 use App\Http\Controllers\Admin\StatsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ArticleLikeController;
+use App\Http\Controllers\ClassifiedAdController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\CommentLikeController;
 use App\Http\Controllers\EventController;
@@ -41,6 +42,10 @@ Route::get('/article/{id}/favorite/check', [FavoriteController::class, 'check'])
 Route::get('/category/{slug}', [PublicController::class, 'category'])->name('category.show');
 Route::get('/rubriques', [PublicController::class, 'rubriques'])->name('rubriques');
 Route::get('/scores', [PublicController::class, 'scores'])->name('scores');
+Route::get('/annonces', [ClassifiedAdController::class, 'index'])->name('classified-ads.index');
+Route::get('/annonces/creer', [ClassifiedAdController::class, 'create'])->name('classified-ads.create');
+Route::post('/annonces', [ClassifiedAdController::class, 'store'])->name('classified-ads.store');
+Route::get('/annonces/{slug}', [ClassifiedAdController::class, 'show'])->name('classified-ads.show');
 Route::get('/emplois', [PublicController::class, 'jobs'])->name('jobs.index');
 Route::get('/emplois/soumettre', [PublicController::class, 'jobSubmitForm'])->name('jobs.submit');
 Route::post('/emplois/soumettre', [PublicController::class, 'jobSubmit'])->name('jobs.submit.store');

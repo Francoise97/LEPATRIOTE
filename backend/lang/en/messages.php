@@ -59,6 +59,7 @@ return [
     'all_categories' => 'All categories',
     'scores' => 'Scores',
     'events' => 'Events',
+    'classifieds' => 'Classifieds',
     'dark_mode' => 'Dark mode',
     'light_mode' => 'Light mode',
 ];

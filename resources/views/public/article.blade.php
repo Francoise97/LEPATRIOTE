@@ -287,7 +287,7 @@
             $adsenseEnabled = \App\Models\Setting::get('adsense_enabled', '0') === '1';
             $adsenseArticleAd = '';
             if ($adsenseEnabled) {
-                $adsenseArticleAd = \App\Models\Setting::get('adsense_article_ad', '');
+                $adsenseArticleAd = htmlspecialchars_decode(\App\Models\Setting::get('adsense_article_ad', ''), ENT_QUOTES);
             }
             @endphp
             @if($adsenseEnabled && !empty($adsenseArticleAd))

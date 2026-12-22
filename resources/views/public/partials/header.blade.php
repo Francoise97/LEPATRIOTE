@@ -9,7 +9,7 @@
 $adsenseEnabled = \App\Models\Setting::get('adsense_enabled', '0') === '1';
 $adsenseGlobalCode = '';
 if ($adsenseEnabled) {
-    $adsenseGlobalCode = \App\Models\Setting::get('adsense_global_code', '');
+    $adsenseGlobalCode = htmlspecialchars_decode(\App\Models\Setting::get('adsense_global_code', ''), ENT_QUOTES);
 }
 @endphp
 <a class="skip-link" href="#contenu">{{ __('messages.skip_to_content') }}</a>

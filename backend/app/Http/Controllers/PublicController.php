@@ -275,7 +275,7 @@ class PublicController extends Controller
             'search' => $search,
             'adsense' => [
                 'enabled' => \App\Models\Setting::get('adsense_enabled', '0') === '1',
-                'globalCode' => \App\Models\Setting::get('adsense_global_code', ''),
+                'globalCode' => htmlspecialchars_decode(\App\Models\Setting::get('adsense_global_code', ''), ENT_QUOTES),
             ],
             'analytics' => array_filter([
                 'ga_id' => \App\Models\Setting::get('analytics_ga_id') ?: config('analytics.ga_id'),

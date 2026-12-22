@@ -166,19 +166,19 @@ Route::get('/api/adsense/{position}', function ($position) {
     if ($enabled) {
         switch ($position) {
             case 'header':
-                $code = \App\Models\Setting::get('adsense_header_ad', '');
+                $code = htmlspecialchars_decode(\App\Models\Setting::get('adsense_header_ad', ''), ENT_QUOTES);
                 break;
             case 'article':
-                $code = \App\Models\Setting::get('adsense_article_ad', '');
+                $code = htmlspecialchars_decode(\App\Models\Setting::get('adsense_article_ad', ''), ENT_QUOTES);
                 break;
             case 'sidebar':
-                $code = \App\Models\Setting::get('adsense_sidebar_ad', '');
+                $code = htmlspecialchars_decode(\App\Models\Setting::get('adsense_sidebar_ad', ''), ENT_QUOTES);
                 break;
             case 'footer':
-                $code = \App\Models\Setting::get('adsense_footer_ad', '');
+                $code = htmlspecialchars_decode(\App\Models\Setting::get('adsense_footer_ad', ''), ENT_QUOTES);
                 break;
             case 'global':
-                $code = \App\Models\Setting::get('adsense_global_code', '');
+                $code = htmlspecialchars_decode(\App\Models\Setting::get('adsense_global_code', ''), ENT_QUOTES);
                 break;
             default:
                 $code = '';

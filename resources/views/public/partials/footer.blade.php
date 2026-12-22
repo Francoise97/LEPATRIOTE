@@ -5,7 +5,7 @@
     $adsenseEnabled = \App\Models\Setting::get('adsense_enabled', '0') === '1';
     $adsenseFooterAd = '';
     if ($adsenseEnabled) {
-        $adsenseFooterAd = \App\Models\Setting::get('adsense_footer_ad', '');
+        $adsenseFooterAd = htmlspecialchars_decode(\App\Models\Setting::get('adsense_footer_ad', ''), ENT_QUOTES);
     }
 @endphp
 @if($adsenseEnabled && !empty($adsenseFooterAd))

@@ -203,6 +203,11 @@ aside .box::after { content: 'Le Patriote'; position: absolute; right: -8px; bot
 .nl form { display: grid; gap: 10px; }
 .nl input[type="email"] { width: 100%; border: 1px solid var(--line); padding: 10px 12px; font: inherit; background: var(--bg); color: var(--text); border-radius: 12px; transition: border-color .25s, box-shadow .25s; }
 .nl input[type="email"]:focus { outline: 0; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+.nl-categories { margin: 12px 0; }
+.nl-categories-label { margin: 0 0 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.nl-category { display: inline-flex; align-items: center; gap: 6px; margin: 0 8px 6px 0; font-size: 12px; cursor: pointer; }
+.nl-category input { margin: 0; }
+.nl-category span { color: var(--text); }
 
 .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: linear-gradient(135deg,#d92b3a,#b81a28); color: #fff; padding: 11px 22px; font: 700 15px var(--sans); border-radius: 999px; cursor: pointer; text-decoration: none; box-shadow: 0 6px 16px rgba(200,32,47,.28); transition: background .25s, transform .25s, box-shadow .25s; }
 .btn:hover { background: linear-gradient(135deg,#e03545,#a21826); box-shadow: 0 10px 22px rgba(200,32,47,.34); transform: translateY(-2px); }

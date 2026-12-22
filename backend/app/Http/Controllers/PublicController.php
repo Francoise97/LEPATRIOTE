@@ -144,6 +144,7 @@ class PublicController extends Controller
             ->orderBy('order')
             ->orderBy('name')
             ->get();
+        $allCategories = Category::active()->orderBy('order')->orderBy('name')->get();
         $countries = Country::where('is_active', true)->orderBy('name')->get();
         $advertisements = Advertisement::currentlyVisible()
             ->orderBy('sort_order')
@@ -259,6 +260,10 @@ class PublicController extends Controller
                     'name' => $child->name,
                     'url' => route('category.show', $child->slug),
                 ])->values(),
+            ]),
+            'allCategories' => $allCategories->map(fn (Category $category) => [
+                'id' => $category->id,
+                'name' => $category->name,
             ]),
             'countries' => $countries->map(fn (Country $country) => [
                 'id' => $country->id,

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Mail\TransactionalMail;
+use App\Models\Category;
 use App\Models\Newsletter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -14,6 +15,8 @@ class NewsletterController extends Controller
     {
         $validated = $request->validate([
             'email' => 'required|email|unique:newsletters,email',
+            'categories' => 'array',
+            'categories.*' => 'exists:categories,id',
         ]);
 
         $subscriber = Newsletter::create([
@@ -22,6 +25,11 @@ class NewsletterController extends Controller
             'token' => Str::random(48),
             'subscribed_at' => now(),
         ]);
+
+        // Attach selected categories
+        if (!empty($validated['categories'])) {
+            $subscriber->categories()->attach($validated['categories']);
+        }
 
         try {
             Mail::to($subscriber->email)->send(new TransactionalMail(

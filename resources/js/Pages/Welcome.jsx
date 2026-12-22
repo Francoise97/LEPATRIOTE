@@ -228,6 +228,7 @@ export default function Welcome({
     footerLinks = [],
     socialLinks = [],
     contactInfo = {},
+    allCategories = [],
 }) {
     const [activeSlide, setActiveSlide] = useState(0);
     const [activeAdSlide, setActiveAdSlide] = useState(0);
@@ -911,6 +912,17 @@ export default function Welcome({
                                     <input type="hidden" name="_token" value={csrfToken} />
                                     <label className="sr-only" htmlFor="newsletter-email">Votre adresse e-mail</label>
                                     <input id="newsletter-email" type="email" name="email" placeholder="Votre adresse e-mail" required />
+                                    {allCategories && allCategories.length > 0 && (
+                                        <div className="nl-categories">
+                                            <p className="nl-categories-label">Rubriques qui vous intéressent :</p>
+                                            {allCategories.map(cat => (
+                                                <label key={cat.id} className="nl-category">
+                                                    <input type="checkbox" name="categories[]" value={cat.id} />
+                                                    <span>{cat.name}</span>
+                                                </label>
+                                            ))}
+                                        </div>
+                                    )}
                                     <button className="btn" type="submit">{ui['common.subscribe'] || 'S’abonner'}</button>
                                 </form>
                             </div>

@@ -23,4 +23,9 @@ class Newsletter extends Model
         'subscribed_at' => 'datetime',
         'unsubscribed_at' => 'datetime',
     ];
+
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class, 'category_newsletter');
+    }
 }

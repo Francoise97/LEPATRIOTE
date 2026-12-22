@@ -241,7 +241,7 @@
                 <div class="article-byline">
                     <div class="author-avatar">
                         @if($article->author?->avatar)
-                            <img src="{{ asset('storage/' . $article->author->avatar) }}" alt="">
+                            <img src="{{ asset('storage/' . $article->author->avatar) }}" alt="" loading="lazy" decoding="async">
                         @else
                             {{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($article->author?->name ?? 'R', 0, 1)) }}
                         @endif
@@ -271,7 +271,7 @@
 
             @if($article->featured_image)
                 <figure class="featured-image">
-                    <img src="{{ asset('storage/' . $article->featured_image) }}" alt="{{ $article->title }}">
+                    <img src="{{ asset('storage/' . $article->featured_image) }}" alt="{{ $article->title }}" loading="eager" decoding="async">
                     @if($article->excerpt)
                         <figcaption>{{ $article->excerpt }}</figcaption>
                     @endif

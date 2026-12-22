@@ -520,7 +520,7 @@ export default function Welcome({
                                 )}
                             </div>
                             <a className="ad-modal-link" key={`${ad.url}-${activeAdSlide}`} href={ad.url} target="_blank" rel="noopener noreferrer" aria-label={`Découvrir : ${ad.title}`}>
-                                <img className="ad-modal-image" src={ad.image} alt="" />
+                                <img className="ad-modal-image" src={ad.image} alt="" loading="lazy" decoding="async" />
                             </a>
                             <div className="ad-modal-footer">
                                 <div>
@@ -559,7 +559,7 @@ export default function Welcome({
                 <header className="head">
                     <div className="w head-inner">
                         <Link className="brand" href={homeUrl} aria-label="Le Patriote, accueil">
-                            <img className="lg" src={siteAppearance.logo || '/images/logo.png'} alt="" />
+                            <img className="lg" src={siteAppearance.logo || '/images/logo.png'} alt="" loading="eager" decoding="async" />
                             <span className="brand-text">LE <b>PATRIOTE</b></span>
                         </Link>
                         <p className={`slo${siteAppearance.font === 'sans' ? ' slo--sans' : ''}`}>{siteAppearance.slogan || 'L’information qui engage'}</p>
@@ -688,7 +688,7 @@ export default function Welcome({
                                     <source src={hero.slideVideo.url} />
                                 </video>
                             ) : hero.slideImage ? (
-                                <img className="bg-media" src={hero.slideImage} alt="" />
+                                <img className="bg-media" src={hero.slideImage} alt="" loading="eager" decoding="async" />
                             ) : (
                                 <span className="bg-media bg-fallback" style={{ background: 'linear-gradient(135deg,#0a7a3f,#0f2a1c 70%)' }} />
                             )}
@@ -952,7 +952,7 @@ export default function Welcome({
                     <div className="w cols">
                         <div className="fcol-brand">
                             <Link className="flogo" href={homeUrl}>
-                                <img src={siteAppearance.logo || '/images/logo.png'} alt="" />
+                                <img src={siteAppearance.logo || '/images/logo.png'} alt="" loading="lazy" decoding="async" />
                                 <span className="flogo-text">LE <b>PATRIOTE</b></span>
                             </Link>
                             <p className="fslogan">{siteAppearance.slogan || 'L’information qui engage'}</p>

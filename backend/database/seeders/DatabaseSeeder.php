@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             CountrySeeder::class,
             NewsSourceSeeder::class,
+            SubscriptionPlanSeeder::class,
         ]);
     }
 }

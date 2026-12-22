@@ -50,6 +50,16 @@ class User extends Authenticatable
         return $this->role === 'editor' || $this->role === 'admin';
     }
 
+    public function subscription()
+    {
+        return $this->hasOne(UserSubscription::class);
+    }
+
+    public function hasActiveSubscription()
+    {
+        return $this->subscription && $this->subscription->status === 'active' && $this->subscription->ends_at > now();
+    }
+
     public function isAuthor()
     {
         return $this->role === 'author' || $this->role === 'editor' || $this->role === 'admin';

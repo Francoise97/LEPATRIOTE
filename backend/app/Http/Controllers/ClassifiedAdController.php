@@ -4,11 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\ClassifiedAd;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Inertia\Inertia;
 
 class ClassifiedAdController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request)
     {
         $query = ClassifiedAd::active();
 
@@ -26,22 +26,30 @@ class ClassifiedAdController extends Controller
 
         $categories = ['Immobilier', 'Auto', 'Emploi', 'Services', 'Ventes'];
 
-        return view('public.classified-ads', compact('ads', 'categories'));
+        return Inertia::render('ClassifiedAds', [
+            'ads' => $ads,
+            'categories' => $categories,
+            'filters' => $request->only(['category', 'location']),
+        ]);
     }
 
-    public function show(string $slug): View
+    public function show(string $slug)
     {
         $ad = ClassifiedAd::where('slug', $slug)
             ->active()
             ->firstOrFail();
 
-        return view('public.classified-ad-detail', compact('ad'));
+        return Inertia::render('ClassifiedAdDetail', [
+            'ad' => $ad,
+        ]);
     }
 
-    public function create(): View
+    public function create()
     {
         $categories = ['Immobilier', 'Auto', 'Emploi', 'Services', 'Ventes'];
-        return view('public.classified-ad-create', compact('categories'));
+        return Inertia::render('ClassifiedAdCreate', [
+            'categories' => $categories,
+        ]);
     }
 
     public function store(Request $request)

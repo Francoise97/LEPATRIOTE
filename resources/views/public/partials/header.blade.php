@@ -75,7 +75,6 @@
             @endif
             <li class="{{ request()->routeIs('rubriques') ? 'on' : '' }}"><a href="{{ route('rubriques') }}">{{ __('messages.rubriques') }}</a></li>
             <li class="{{ request()->routeIs('scores') ? 'on' : '' }}"><a href="{{ route('scores') }}">{{ __('messages.scores') }}</a></li>
-            <li class="{{ request()->routeIs('classified-ads.*') ? 'on' : '' }}"><a href="{{ route('classified-ads.index') }}">{{ __('messages.classifieds') }}</a></li>
             <li class="{{ request()->routeIs('jobs.*') ? 'on' : '' }}"><a href="{{ route('jobs.index') }}">{{ __('messages.jobs') }}</a></li>
         </ul>
     </div>

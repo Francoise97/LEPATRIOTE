@@ -105,5 +105,27 @@
     </tbody>
 </table>
 
-<div style="margin-top: 16px;">{{ $articles->links() }}</div>
+<div style="margin-top: 16px; display: flex; justify-content: center; gap: 8px; align-items: center;">
+    @if($articles->hasPages())
+        @if($articles->onFirstPage())
+            <span style="padding: 8px 12px; color: #6b756f;">← Précédent</span>
+        @else
+            <a href="{{ $articles->previousPageUrl() }}" style="padding: 8px 12px; background: #f6f8f6; color: #2f3a33; text-decoration: none; border-radius: 6px;">← Précédent</a>
+        @endif
+
+        @foreach($articles->getUrlRange(1, $articles->lastPage()) as $page => $url)
+            @if($page == $articles->currentPage())
+                <span style="padding: 8px 12px; background: #0a7a3f; color: #fff; border-radius: 6px; font-weight: 700;">{{ $page }}</span>
+            @else
+                <a href="{{ $url }}" style="padding: 8px 12px; background: #f6f8f6; color: #2f3a33; text-decoration: none; border-radius: 6px;">{{ $page }}</a>
+            @endif
+        @endforeach
+
+        @if($articles->hasMorePages())
+            <a href="{{ $articles->nextPageUrl() }}" style="padding: 8px 12px; background: #f6f8f6; color: #2f3a33; text-decoration: none; border-radius: 6px;">Suivant →</a>
+        @else
+            <span style="padding: 8px 12px; color: #6b756f;">Suivant →</span>
+        @endif
+    @endif
+</div>
 @endsection

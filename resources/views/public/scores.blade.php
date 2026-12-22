@@ -100,11 +100,28 @@
             .league-head h2 { font-size: 14px; }
             .league-head .country { font-size: 11px; }
         }
-        @media (max-width: 380px) {
-            .match { gap: 4px; padding: 8px 10px; }
-            .team-name { font-size: 11px; }
-            .score { font-size: 13px; }
+        @media (max-width: 480px) {
+            .match { grid-template-columns: 1fr auto 1fr; gap: 4px; padding: 8px 10px; }
+            .team-name { font-size: 11px; max-width: 80px; }
+            .team img { width: 16px; height: 16px; }
+            .score-box { min-width: 50px; }
+            .score { font-size: 14px; }
             .status { font-size: 9px; }
+            .league-head { padding: 10px 12px; }
+            .league-head h2 { font-size: 13px; }
+            .league-head .country { font-size: 10px; }
+            .page-heading h1 { font-size: 22px; }
+        }
+        @media (max-width: 360px) {
+            .match { grid-template-columns: 1fr auto 1fr; gap: 3px; padding: 6px 8px; }
+            .team-name { font-size: 10px; max-width: 70px; }
+            .team img { width: 14px; height: 14px; }
+            .score-box { min-width: 45px; }
+            .score { font-size: 13px; }
+            .status { font-size: 8px; }
+            .league-head { padding: 8px 10px; }
+            .league-head h2 { font-size: 12px; }
+            .page-heading h1 { font-size: 20px; }
         }
         @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
     </style>

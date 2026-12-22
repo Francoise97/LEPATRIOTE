@@ -196,11 +196,26 @@
             .article-byline { flex-direction: column; align-items: flex-start; }
             .author-details { flex: 1 1 auto; }
         }
-        @media (max-width: 380px) {
-            .article-header h1 { font-size: 20px; }
+        @media (max-width: 420px) {
+            .article-header h1 { font-size: 22px; }
             .article-excerpt { font-size: 15px; }
-            .article-content { font-size: 15px; }
-            .featured-image img { max-height: 220px; }
+            .article-content { font-size: 15px; line-height: 1.65; }
+            .article-content h2 { font-size: 18px; }
+            .article-content h3 { font-size: 16px; }
+            .featured-image img { max-height: 240px; }
+            .article-byline { font-size: 13px; }
+            .share-box { padding: 12px; }
+        }
+        @media (max-width: 360px) {
+            .article-header h1 { font-size: 20px; }
+            .article-excerpt { font-size: 14px; }
+            .article-content { font-size: 14px; line-height: 1.6; }
+            .article-content h2 { font-size: 17px; }
+            .article-content h3 { font-size: 15px; }
+            .featured-image img { max-height: 200px; }
+            .article-byline { font-size: 12px; }
+            .share-box { padding: 10px; }
+            .comments-section { padding: 12px; }
         }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -326,6 +341,8 @@
                     <div class="article-content">
                         {!! nl2br(e($article->content)) !!}
                     </div>
+
+                    @include('public.partials.native-ad', ['position' => 'in_article'])
 
                     @if($article->tags->isNotEmpty())
                         <nav class="article-tags" aria-label="Mots-clés">

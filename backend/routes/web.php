@@ -18,16 +18,17 @@ use App\Http\Controllers\Admin\NewsletterController as NewsletterBroadcastContro
 use App\Http\Controllers\Admin\SiteSettingsController;
 use App\Http\Controllers\Admin\StatsController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\SubscriptionController;
 use App\Http\Controllers\ArticleLikeController;
 use App\Http\Controllers\ClassifiedAdController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\CommentLikeController;
+use App\Http\Controllers\DonationController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicController::class, 'index'])->name('home');
@@ -50,6 +51,8 @@ Route::get('/emplois/{slug}', [PublicController::class, 'jobShow'])->name('jobs.
 Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
 Route::get('/newsletter/confirm/{token}', [NewsletterController::class, 'confirm'])->name('newsletter.confirm');
 Route::get('/newsletter/unsubscribe/{token}', [NewsletterController::class, 'unsubscribe'])->name('newsletter.unsubscribe');
+Route::get('/dons', [DonationController::class, 'index'])->name('donations.index');
+Route::post('/dons', [DonationController::class, 'store'])->name('donations.store');
 Route::get('/contact', [PublicController::class, 'contact'])->name('contact');
 Route::post('/contact', [PublicController::class, 'contactStore'])->name('contact.store');
 Route::get('/mentions-legales', [PublicController::class, 'legalMentions'])->name('legal.mentions');

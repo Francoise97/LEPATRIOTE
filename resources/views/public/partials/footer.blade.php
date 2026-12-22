@@ -23,6 +23,7 @@
             <a href="{{ route('home') }}">{{ $ui['nav.home'] ?? 'Accueil' }}</a>
             <a href="{{ route('jobs.index') }}">{{ $ui['nav.jobs'] ?? 'Emplois & Stages' }}</a>
             <a href="{{ route('home') }}#newsletter">{{ $ui['nav.newsletter'] ?? 'Newsletter' }}</a>
+            <a href="{{ route('donations.index') }}">Faire un don</a>
             <a href="{{ route('contact') }}">{{ $ui['nav.contact'] ?? 'Contact' }}</a>
             <a href="{{ route('contact') }}?type=bug_report" style="color:var(--red,#c8202f);font-weight:700;">🐛 Signaler un bug ou un problème</a>
         </div>
@@ -54,6 +55,7 @@
             <a href="{{ route('legal.mentions') }}">{{ $ui['footer.legal_mentions'] ?? 'Mentions légales' }}</a>
             <a href="{{ route('legal.confidentialite') }}">{{ $ui['footer.legal_privacy'] ?? 'Confidentialité' }}</a>
             <a href="{{ route('legal.cgu') }}">{{ $ui['footer.legal_cgu'] ?? "Conditions d'utilisation" }}</a>
+            <a href="{{ route('donations.index') }}" style="color:var(--green-dark, #075c30);font-weight:700;">❤️ Faire un don</a>
             <a href="{{ route('legal.confidentialite') }}" data-cookie-settings>Cookies</a>
         </div>
     </div>

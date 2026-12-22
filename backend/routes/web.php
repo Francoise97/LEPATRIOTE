@@ -132,17 +132,7 @@ Route::prefix($adminPath)->name('admin.')->middleware(['auth', 'two-factor'])->g
 
     Route::resource('native-ads', NativeAdController::class)->except(['show']);
     Route::get('/native-ads/{nativeAd}/click', [NativeAdController::class, 'trackClick'])->name('native-ads.click');
-});
 
-// API pour les publicités natives (utilisée par React)
-Route::get('/api/native-ads/{position}', function ($position) {
-    $ad = \App\Models\NativeAd::active()
-        ->where('position', $position)
-        ->inRandomOrder()
-        ->first();
-
-    return response()->json($ad);
-});
     Route::get('/newsletter', [NewsletterBroadcastController::class, 'index'])->name('newsletter.index');
     Route::get('/newsletter/export', [NewsletterBroadcastController::class, 'export'])->name('newsletter.export');
     Route::post('/newsletter/send', [NewsletterBroadcastController::class, 'send'])->name('newsletter.send');
@@ -156,6 +146,16 @@ Route::get('/api/native-ads/{position}', function ($position) {
     Route::put('/integrations', [IntegrationSettingsController::class, 'update'])->name('integrations.update');
     Route::get('/integrations/export', [IntegrationSettingsController::class, 'export'])->name('integrations.export');
     Route::post('/integrations/import', [IntegrationSettingsController::class, 'import'])->name('integrations.import');
+});
+
+// API pour les publicités natives (utilisée par React)
+Route::get('/api/native-ads/{position}', function ($position) {
+    $ad = \App\Models\NativeAd::active()
+        ->where('position', $position)
+        ->inRandomOrder()
+        ->first();
+
+    return response()->json($ad);
 });
 
 Route::middleware('auth')->group(function () {

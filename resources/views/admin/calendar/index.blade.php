@@ -2,7 +2,7 @@
 
 @section('title', 'Calendrier éditorial')
 
-@section('admin-content')
+@section('content')
 <div class="admin-calendar">
     <div style="background: #e8f4ec; padding: 10px; margin-bottom: 10px; border-radius: 8px;">
         Debug: {{ count($calendar) }} jours dans le calendrier

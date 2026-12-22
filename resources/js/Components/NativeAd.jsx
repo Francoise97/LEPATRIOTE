@@ -25,7 +25,7 @@ export default function NativeAd({ position = 'sidebar' }) {
     if (loading || !ad) return null;
 
     return (
-        <div className="native-ad native-ad-{position}">
+        <div className={`native-ad native-ad-${position}`}>
             <div className="native-ad-label">Publicité</div>
             {ad.image && (
                 <div className="native-ad-image">

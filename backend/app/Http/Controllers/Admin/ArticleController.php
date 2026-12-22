@@ -9,7 +9,6 @@ use App\Models\Category;
 use App\Models\Country;
 use App\Models\Media;
 use App\Models\Tag;
-use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -34,7 +33,7 @@ class ArticleController extends Controller
             ->withQueryString();
 
         $categories = Category::active()->orderBy('name')->get();
-        $authors = User::whereIn('role', ['admin', 'editor'])->orderBy('name')->get();
+        $authors = \App\Models\User::whereIn('role', ['admin', 'editor'])->orderBy('name')->get();
         $tags = Tag::orderBy('name')->get();
 
         return view('admin.articles.index', [

@@ -41,8 +41,6 @@ Route::get('/article/{id}/favorite/check', [FavoriteController::class, 'check'])
 Route::get('/category/{slug}', [PublicController::class, 'category'])->name('category.show');
 Route::get('/rubriques', [PublicController::class, 'rubriques'])->name('rubriques');
 Route::get('/scores', [PublicController::class, 'scores'])->name('scores');
-Route::get('/evenements', [EventController::class, 'index'])->name('events.index');
-Route::get('/evenements/{slug}', [EventController::class, 'show'])->name('events.show');
 Route::get('/emplois', [PublicController::class, 'jobs'])->name('jobs.index');
 Route::get('/emplois/soumettre', [PublicController::class, 'jobSubmitForm'])->name('jobs.submit');
 Route::post('/emplois/soumettre', [PublicController::class, 'jobSubmit'])->name('jobs.submit.store');

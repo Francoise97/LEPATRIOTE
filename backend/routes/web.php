@@ -180,6 +180,8 @@ Route::get('/api/adsense/{position}', function ($position) {
             case 'global':
                 $code = \App\Models\Setting::get('adsense_global_code', '');
                 break;
+            default:
+                $code = '';
         }
     }
 

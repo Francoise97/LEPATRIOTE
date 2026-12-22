@@ -4,19 +4,42 @@
 <h1>Articles</h1>
 <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:20px;">
     <a href="/{{ config('app.admin_path') }}/articles/create" style="display: inline-block; background: #223129; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px;">Créer un article</a>
-    <form method="GET" action="/{{ config('app.admin_path') }}/articles" style="display:flex;gap:8px;flex:1;min-width:260px;">
-        <input type="search" name="q" value="{{ $q }}" placeholder="Rechercher par titre…  ( / )" style="flex:1;padding:10px 12px;border:1px solid #d4d0c8;border-radius:6px;">
+    <form method="GET" action="/{{ config('app.admin_path') }}/articles" style="display:flex;gap:8px;flex:1;min-width:260px;flex-wrap:wrap;">
+        <input type="search" name="q" value="{{ $q }}" placeholder="Rechercher par titre…  ( / )" style="flex:1;min-width:200px;padding:10px 12px;border:1px solid #d4d0c8;border-radius:6px;">
         <select name="status" style="padding:10px;border:1px solid #d4d0c8;border-radius:6px;">
             <option value="">Tous les statuts</option>
             <option value="draft" @selected($statusFilter === 'draft')>Brouillon</option>
             <option value="published" @selected($statusFilter === 'published')>Publié</option>
             <option value="scheduled" @selected($statusFilter === 'scheduled')>Programmé</option>
         </select>
+        <select name="category_id" style="padding:10px;border:1px solid #d4d0c8;border-radius:6px;">
+            <option value="">Toutes catégories</option>
+            @foreach($categories as $category)
+                <option value="{{ $category->id }}" @selected($selectedCategory == $category->id)>{{ $category->name }}</option>
+            @endforeach
+        </select>
+        <select name="author_id" style="padding:10px;border:1px solid #d4d0c8;border-radius:6px;">
+            <option value="">Tous auteurs</option>
+            @foreach($authors as $author)
+                <option value="{{ $author->id }}" @selected($selectedAuthor == $author->id)>{{ $author->name }}</option>
+            @endforeach
+        </select>
+        <select name="tag" style="padding:10px;border:1px solid #d4d0c8;border-radius:6px;">
+            <option value="">Tous tags</option>
+            @foreach($tags as $tag)
+                <option value="{{ $tag->name }}" @selected($selectedTag == $tag->name)>{{ $tag->name }}</option>
+            @endforeach
+        </select>
+        <input type="date" name="date_from" value="{{ $dateFrom }}" placeholder="Du" style="padding:10px;border:1px solid #d4d0c8;border-radius:6px;">
+        <input type="date" name="date_to" value="{{ $dateTo }}" placeholder="Au" style="padding:10px;border:1px solid #d4d0c8;border-radius:6px;">
         <button type="submit" style="padding:10px 18px;background:#223129;color:#fff;border:0;border-radius:6px;cursor:pointer;">Filtrer</button>
+        @if($q || $statusFilter || $selectedCategory || $selectedAuthor || $selectedTag || $dateFrom || $dateTo)
+            <a href="/{{ config('app.admin_path') }}/articles" style="padding:10px 18px;background:#c8202f;color:#fff;border:0;border-radius:6px;cursor:pointer;text-decoration:none;">Réinitialiser</a>
+        @endif
     </form>
 </div>
 
-@if($q || $statusFilter)
+@if($q || $statusFilter || $selectedCategory || $selectedAuthor || $selectedTag || $dateFrom || $dateTo)
     <p style="color:#6b756f;font-size:13px;margin-top:-12px;">{{ $articles->total() }} résultat(s){{ $q ? ' pour « '.$q.' »' : '' }} — <a href="/{{ config('app.admin_path') }}/articles">réinitialiser</a></p>
 @endif
 

@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Country;
 use App\Models\Media;
 use App\Models\Tag;
+use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -20,17 +21,34 @@ class ArticleController extends Controller
 {
     public function index(Request $request)
     {
-        $articles = Article::with(['category', 'author', 'country'])
+        $articles = Article::with(['category', 'author', 'country', 'tags'])
             ->when($request->filled('q'), fn ($query) => $query->where('title', 'like', '%'.$request->string('q')->limit(100).'%'))
             ->when($request->filled('status') && in_array($request->status, ['draft', 'published', 'scheduled'], true), fn ($query) => $query->where('status', $request->status))
+            ->when($request->filled('category_id'), fn ($query) => $query->where('category_id', $request->category_id))
+            ->when($request->filled('author_id'), fn ($query) => $query->where('author_id', $request->author_id))
+            ->when($request->filled('date_from'), fn ($query) => $query->where('published_at', '>=', $request->date_from))
+            ->when($request->filled('date_to'), fn ($query) => $query->where('published_at', '<=', $request->date_to.' 23:59:59'))
+            ->when($request->filled('tag'), fn ($query) => $query->whereHas('tags', fn ($q) => $q->where('name', 'like', '%'.$request->tag.'%')))
             ->latest()
             ->paginate(10)
             ->withQueryString();
+
+        $categories = Category::active()->orderBy('name')->get();
+        $authors = User::whereIn('role', ['admin', 'editor'])->orderBy('name')->get();
+        $tags = Tag::orderBy('name')->get();
 
         return view('admin.articles.index', [
             'articles' => $articles,
             'q' => $request->string('q')->toString(),
             'statusFilter' => $request->string('status')->toString(),
+            'categories' => $categories,
+            'authors' => $authors,
+            'tags' => $tags,
+            'selectedCategory' => $request->string('category_id')->toString(),
+            'selectedAuthor' => $request->string('author_id')->toString(),
+            'selectedTag' => $request->string('tag')->toString(),
+            'dateFrom' => $request->string('date_from')->toString(),
+            'dateTo' => $request->string('date_to')->toString(),
         ]);
     }
 

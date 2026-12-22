@@ -170,6 +170,9 @@
                 <a href="{{ route('admin.subscriptions.index') }}" @class(['active' => request()->routeIs('admin.subscriptions.*')])>
                     <span class="material-icons" aria-hidden="true">card_membership</span> Abonnements
                 </a>
+                <a href="{{ route('admin.native-ads.index') }}" @class(['active' => request()->routeIs('admin.native-ads.*')])>
+                    <span class="material-icons" aria-hidden="true">campaign</span> Publicités natives
+                </a>
                 <a href="{{ route('admin.help') }}" @class(['active' => request()->routeIs('admin.help')])>
                     <span class="material-icons" aria-hidden="true">help_outline</span> Centre d’aide
                 </a>

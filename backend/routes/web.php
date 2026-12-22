@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\SiteSettingsController;
 use App\Http\Controllers\Admin\StatsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SubscriptionController;
+use App\Http\Controllers\Admin\NativeAdController;
 use App\Http\Controllers\ArticleLikeController;
 use App\Http\Controllers\ClassifiedAdController;
 use App\Http\Controllers\CommentController;
@@ -128,6 +129,9 @@ Route::prefix($adminPath)->name('admin.')->middleware(['auth', 'two-factor'])->g
         Route::put('/plans/{plan}', [SubscriptionController::class, 'updatePlan'])->name('plans.update');
         Route::post('/{subscription}/status', [SubscriptionController::class, 'updateStatus'])->name('status');
     });
+
+    Route::resource('native-ads', NativeAdController::class)->except(['show']);
+    Route::get('/native-ads/{nativeAd}/click', [NativeAdController::class, 'trackClick'])->name('native-ads.click');
     Route::get('/newsletter', [NewsletterBroadcastController::class, 'index'])->name('newsletter.index');
     Route::get('/newsletter/export', [NewsletterBroadcastController::class, 'export'])->name('newsletter.export');
     Route::post('/newsletter/send', [NewsletterBroadcastController::class, 'send'])->name('newsletter.send');

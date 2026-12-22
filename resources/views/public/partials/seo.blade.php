@@ -7,6 +7,7 @@
     $seoImage = isset($seoImage) && $seoImage ? asset($seoImage) : asset(config('site.image'));
     $seoLocale = 'fr_FR';
 @endphp
+<meta name="csrf-token" content="{{ csrf_token() }}">
 <title>{{ $seoTitle }}</title>
 <meta name="description" content="{{ $seoDescription }}">
 <link rel="canonical" href="{{ $seoCanonical }}">

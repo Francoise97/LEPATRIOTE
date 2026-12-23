@@ -168,8 +168,11 @@
                 <a href="{{ route('admin.preview') }}" @class(['active' => request()->routeIs('admin.preview')])>
                     <span class="material-icons" aria-hidden="true">devices</span> Aperçu des écrans
                 </a>
-                <a href="{{ route('admin.subscriptions.index') }}" @class(['active' => request()->routeIs('admin.subscriptions.*')])>
+                <a href="{{ route('admin.subscriptions.index') }}" @class(['active' => request()->routeIs('admin.subscriptions.index')])>
                     <span class="material-icons" aria-hidden="true">card_membership</span> Abonnements
+                </a>
+                <a href="{{ route('admin.subscriptions.plans') }}" @class(['active' => request()->routeIs('admin.subscriptions.plans')])>
+                    <span class="material-icons" aria-hidden="true">workspace_premium</span> Plans
                 </a>
                 <a href="{{ route('admin.donations.index') }}" @class(['active' => request()->routeIs('admin.donations.*')])>
                     <span class="material-icons" aria-hidden="true">volunteer_activism</span> Dons

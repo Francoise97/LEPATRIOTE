@@ -165,6 +165,16 @@
                 <label for="adsense_footer_ad" style="display:block;margin-bottom:7px;font-weight:600;">Publicité pied de page</label>
                 <textarea id="adsense_footer_ad" name="adsense_footer_ad" rows="3" placeholder="&lt;ins class=&quot;adsbygoogle&quot; style=&quot;display:block&quot; data-ad-client=&quot;ca-pub-XXXXXXXXXXXXXXX&quot; data-ad-slot=&quot;XXXXXXXXXX&quot;&gt;&lt;/ins&gt;" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;font-family:monospace;font-size:12px;">{{ old('adsense_footer_ad', $settings['adsense_footer_ad']) }}</textarea>
             </div>
+            <div>
+                <label for="adsense_ads_txt" style="display:block;margin-bottom:7px;font-weight:600;">Fichier ads.txt (méthode alternative de validation)</label>
+                <textarea id="adsense_ads_txt" name="adsense_ads_txt" rows="2" placeholder="google.com, pub-2637986500380452, DIRECT, f08c47fec0942fa0" style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;font-family:monospace;font-size:12px;">{{ old('adsense_ads_txt', $settings['adsense_ads_txt']) }}</textarea>
+                <small style="display:block;margin-top:6px;color:#6b756f;">Si vous avez créé un fichier ads.txt, colle son contenu ici. Le fichier sera servi automatiquement à https://lepatriote.info/ads.txt</small>
+            </div>
+            <div>
+                <label for="adsense_meta_tag" style="display:block;margin-bottom:7px;font-weight:600;">Balise meta (méthode alternative de validation)</label>
+                <input id="adsense_meta_tag" name="adsense_meta_tag" value="{{ old('adsense_meta_tag', $settings['adsense_meta_tag']) }}" placeholder='<meta name="google-adsense-account" content="ca-pub-2637986500380452">' style="width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:6px;font-family:monospace;font-size:12px;">
+                <small style="display:block;margin-top:6px;color:#6b756f;">La balise meta sera insérée dans le &lt;head&gt; de toutes les pages comme alternative de validation.</small>
+            </div>
         </fieldset>
 
         <fieldset style="border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--paper);display:grid;gap:14px;">

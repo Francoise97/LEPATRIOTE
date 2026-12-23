@@ -478,6 +478,9 @@ export default function Welcome({
                 {adsense.enabled && adsense.globalCode && (
                     <script dangerouslySetInnerHTML={{ __html: adsense.globalCode }} />
                 )}
+                {adsense.enabled && adsense.metaTag && (
+                    <meta name="google-adsense-account" content={adsense.metaTag.match(/content="([^"]+)"/)?.[1] || ''} />
+                )}
             </Head>
 
             <div className="news-site" ref={rootRef} style={{ '--green': siteAppearance.primaryColor || '#0a7a3f', '--red': siteAppearance.accentColor || '#c8202f' }}>

@@ -148,6 +148,15 @@ Route::prefix($adminPath)->name('admin.')->middleware(['auth', 'two-factor'])->g
     Route::post('/integrations/import', [IntegrationSettingsController::class, 'import'])->name('integrations.import');
 });
 
+// Route ads.txt pour validation AdSense
+Route::get('/ads.txt', function () {
+    $adsTxt = \App\Models\Setting::get('adsense_ads_txt', '');
+    if (empty($adsTxt)) {
+        abort(404);
+    }
+    return response($adsTxt)->header('Content-Type', 'text/plain');
+});
+
 // API pour les publicités natives (utilisée par React)
 Route::get('/api/native-ads/{position}', function ($position) {
     $ad = \App\Models\NativeAd::active()

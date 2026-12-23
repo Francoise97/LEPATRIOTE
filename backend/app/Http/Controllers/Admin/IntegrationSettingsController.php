@@ -37,6 +37,8 @@ class IntegrationSettingsController extends Controller
         $settings['adsense_article_ad'] = Setting::get('adsense_article_ad', '');
         $settings['adsense_sidebar_ad'] = Setting::get('adsense_sidebar_ad', '');
         $settings['adsense_footer_ad'] = Setting::get('adsense_footer_ad', '');
+        $settings['adsense_ads_txt'] = Setting::get('adsense_ads_txt', '');
+        $settings['adsense_meta_tag'] = Setting::get('adsense_meta_tag', '');
 
         return view('admin.integrations.edit', [
             'settings' => $settings,
@@ -66,6 +68,8 @@ class IntegrationSettingsController extends Controller
             'adsense_article_ad' => ['nullable', 'string', 'max:2000'],
             'adsense_sidebar_ad' => ['nullable', 'string', 'max:2000'],
             'adsense_footer_ad' => ['nullable', 'string', 'max:2000'],
+            'adsense_ads_txt' => ['nullable', 'string', 'max:500'],
+            'adsense_meta_tag' => ['nullable', 'string', 'max:500'],
         ]);
 
         foreach (['gtm_id', 'analytics_ga_id', 'analytics_matomo_url', 'analytics_matomo_id', 'ai_provider', 'ai_model', 'recaptcha_site_key'] as $key) {
@@ -97,6 +101,8 @@ class IntegrationSettingsController extends Controller
         Setting::set('adsense_article_ad', (string) ($validated['adsense_article_ad'] ?? ''), 'string', 'adsense');
         Setting::set('adsense_sidebar_ad', (string) ($validated['adsense_sidebar_ad'] ?? ''), 'string', 'adsense');
         Setting::set('adsense_footer_ad', (string) ($validated['adsense_footer_ad'] ?? ''), 'string', 'adsense');
+        Setting::set('adsense_ads_txt', (string) ($validated['adsense_ads_txt'] ?? ''), 'string', 'adsense');
+        Setting::set('adsense_meta_tag', (string) ($validated['adsense_meta_tag'] ?? ''), 'string', 'adsense');
 
         foreach (self::SOCIAL_NETWORKS as $key => $label) {
             $request->validate([$key => ['nullable', 'url', 'max:255']]);

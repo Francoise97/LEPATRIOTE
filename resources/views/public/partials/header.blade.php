@@ -8,13 +8,18 @@
 // AdSense global code in head
 $adsenseEnabled = \App\Models\Setting::get('adsense_enabled', '0') === '1';
 $adsenseGlobalCode = '';
+$adsenseMetaTag = '';
 if ($adsenseEnabled) {
     $adsenseGlobalCode = htmlspecialchars_decode(\App\Models\Setting::get('adsense_global_code', ''), ENT_QUOTES);
+    $adsenseMetaTag = \App\Models\Setting::get('adsense_meta_tag', '');
 }
 @endphp
 <a class="skip-link" href="#contenu">{{ __('messages.skip_to_content') }}</a>
 @if($adsenseEnabled && !empty($adsenseGlobalCode))
     {!! $adsenseGlobalCode !!}
+@endif
+@if($adsenseEnabled && !empty($adsenseMetaTag))
+    {!! $adsenseMetaTag !!}
 @endif
 <header class="site-topbar">
     <div class="w topbar-inner">

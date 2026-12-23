@@ -130,6 +130,7 @@
                 $moderationCount = \App\Models\Comment::where('status', 'pending')->count()
                     + \App\Models\JobOffer::where('status', 'pending')->count()
                     + \App\Models\ContactMessage::where('is_read', false)->count();
+                $pendingDonations = \App\Models\Donation::where('status', 'pending')->count();
             @endphp
             <nav class="side-nav" aria-label="Navigation d’administration">
                 <a href="{{ route('dashboard') }}" @class(['active' => request()->routeIs('dashboard')])>
@@ -169,6 +170,12 @@
                 </a>
                 <a href="{{ route('admin.subscriptions.index') }}" @class(['active' => request()->routeIs('admin.subscriptions.*')])>
                     <span class="material-icons" aria-hidden="true">card_membership</span> Abonnements
+                </a>
+                <a href="{{ route('admin.donations.index') }}" @class(['active' => request()->routeIs('admin.donations.*')])>
+                    <span class="material-icons" aria-hidden="true">volunteer_activism</span> Dons
+                    @if($pendingDonations > 0)
+                        <span style="margin-left: auto; background: #c8202f; color: white; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;">{{ $pendingDonations }}</span>
+                    @endif
                 </a>
                 <a href="{{ route('admin.native-ads.index') }}" @class(['active' => request()->routeIs('admin.native-ads.*')])>
                     <span class="material-icons" aria-hidden="true">campaign</span> Publicités natives

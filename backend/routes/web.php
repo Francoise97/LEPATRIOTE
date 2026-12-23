@@ -130,6 +130,11 @@ Route::prefix($adminPath)->name('admin.')->middleware(['auth', 'two-factor'])->g
         Route::post('/{subscription}/status', [SubscriptionController::class, 'updateStatus'])->name('status');
     });
 
+    Route::prefix('donations')->name('donations.')->group(function () {
+        Route::get('/', [DonationController::class, 'adminIndex'])->name('index');
+        Route::post('/{donation}/status', [DonationController::class, 'adminUpdateStatus'])->name('status');
+    });
+
     Route::resource('native-ads', NativeAdController::class)->except(['show']);
     Route::get('/native-ads/{nativeAd}/click', [NativeAdController::class, 'trackClick'])->name('native-ads.click');
 

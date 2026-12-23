@@ -168,13 +168,13 @@
                 <a href="{{ route('admin.preview') }}" @class(['active' => request()->routeIs('admin.preview')])>
                     <span class="material-icons" aria-hidden="true">devices</span> Aperçu des écrans
                 </a>
-                <a href="{{ route('admin.subscriptions.index') }}" @class(['active' => request()->routeIs('admin.subscriptions.index')])>
+                <a href="{{ route('admin.subscriptions.index') }}" @class(['active' => request()->routeIs('admin.subscriptions.index')])">
                     <span class="material-icons" aria-hidden="true">card_membership</span> Abonnements
                 </a>
-                <a href="{{ route('admin.subscriptions.plans') }}" @class(['active' => request()->routeIs('admin.subscriptions.plans')])>
+                <a href="{{ route('admin.subscriptions.plans') }}" @class(['active' => request()->routeIs('admin.subscriptions.plans')])">
                     <span class="material-icons" aria-hidden="true">workspace_premium</span> Plans
                 </a>
-                <a href="{{ route('admin.donations.index') }}" @class(['active' => request()->routeIs('admin.donations.*')])>
+                <a href="{{ route('admin.donations.index') }}" @class(['active' => request()->routeIs('admin.donations.*')])">
                     <span class="material-icons" aria-hidden="true">volunteer_activism</span> Dons
                     @if($pendingDonations > 0)
                         <span style="margin-left: auto; background: #c8202f; color: white; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;">{{ $pendingDonations }}</span>

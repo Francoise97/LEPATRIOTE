@@ -82,6 +82,9 @@
         <a href="#scores">Scores en direct</a>
         <a href="#apparence">Apparence &amp; contact</a>
         <a href="#integrations">Intégrations</a>
+        <a href="#adsense">Google AdSense</a>
+        <a href="#dons">Dons</a>
+        <a href="#abonnements">Abonnements</a>
         <a href="#utilisateurs">Utilisateurs &amp; 2FA</a>
         <a href="#sources">Sources RSS</a>
         <a href="#publicites">Publicités &amp; Fil info</a>
@@ -322,6 +325,90 @@
         </ol>
     </section>
 
+    {{-- ============ ADSENSE ============ --}}
+    <section class="guide" id="adsense">
+        <h2><span class="material-icons">attach_money</span> Google AdSense</h2>
+        <p class="g-desc">Gérez les publicités Google AdSense directement depuis l'admin sans modifier le code.</p>
+
+        <div class="shot">
+            <div class="shot-bar"><i></i><i></i><i></i><span>/integrations</span></div>
+            <div class="shot-body">
+                <div class="mock">
+                    <div class="row"><span class="lbl">Google AdSense</span><span class="badge g">Activer les pubs</span></div>
+                    <div class="row"><span>Code global (script head)</span><div class="inp"></div></div>
+                    <div class="row"><span>Publicité en-tête</span><div class="inp"></div></div>
+                    <div class="row"><span>Publicité article</span><div class="inp"></div></div>
+                </div>
+                <span class="pointer" style="top:14px;right:20px;"><svg width="80" height="40" viewBox="0 0 80 40"><path d="M74 6 C 54 6, 40 18, 26 24" fill="none" stroke="#c8202f" stroke-width="3" stroke-linecap="round"/><path d="M34 16 L24 25 L36 27 Z" fill="#c8202f"/></svg><em>Cochez pour activer</em></span>
+            </div>
+        </div>
+
+        <ol class="steps">
+            <li><strong>Créez un compte AdSense</strong> sur adsense.google.com → validez la propriété du site (code script, ads.txt ou balise meta).</li>
+            <li><strong>Admin → Intégrations &amp; API</strong> → section « Google AdSense — Publicités ».</li>
+            <li><strong>Cochez « Activer les publicités AdSense »</strong> pour activer le système.</li>
+            <li><strong>Collez le code global</strong> (script avec ca-pub-XXXXX) dans le champ « Code global (script &lt;head&gt;) ».</li>
+            <li><strong>Créez des unités publicitaires</strong> dans AdSense (bannière horizontale, dans l'article, sidebar) et collez chaque code dans le champ correspondant.</li>
+            <li><strong>Enregistrez</strong> — les pubs s'affichent immédiatement sans redeployer. Désactivez en 1 clic en décochant la case.</li>
+        </ol>
+        <div class="tip"><strong>Méthodes de validation alternatives</strong> — Si le code script ne fonctionne pas, utilisez le fichier ads.txt (collez la ligne fournie par AdSense) ou la balise meta. Les deux options sont disponibles dans le formulaire.</div>
+    </section>
+
+    {{-- ============ DONS ============ --}}
+    <section class="guide" id="dons">
+        <h2><span class="material-icons">volunteer_activism</span> Dons</h2>
+        <p class="g-desc">Les visiteurs peuvent faire des dons sur le site. Gérez-les depuis l'admin.</p>
+
+        <div class="shot">
+            <div class="shot-bar"><i></i><i></i><i></i><span>/dons</span></div>
+            <div class="shot-body">
+                <div class="mock">
+                    <div class="row"><span class="lbl">Liste des dons</span><span><span class="badge r">En attente (2)</span> <span class="badge g">Payé</span></div>
+                    <div class="row"><span>Jean Dupont - 5000 FCFA</span><span class="btn-g">Marquer payé</span></div>
+                    <div class="row"><span>Anonyme - 10000 FCFA</span><span class="btn-g">Marquer payé</span></div>
+                </div>
+                <span class="pointer" style="top:14px;right:20px;"><svg width="80" height="40" viewBox="0 0 80 40"><path d="M74 6 C 54 6, 40 18, 26 24" fill="none" stroke="#c8202f" stroke-width="3" stroke-linecap="round"/><path d="M34 16 L24 25 L36 27 Z" fill="#c8202f"/></svg><em>Compteur de dons en attente</em></span>
+            </div>
+        </div>
+
+        <ol class="steps">
+            <li><strong>Page publique</strong> : les visiteurs accèdent à <code>/dons</code> pour faire un don (nom, email, montant, message, option anonyme).</li>
+            <li><strong>Admin → Dons</strong> : liste tous les dons reçus avec statut (En attente, Payé, Échoué).</li>
+            <li><strong>Compteur</strong> : le badge rouge sur l'onglet « Dons » indique le nombre de dons en attente de paiement.</li>
+            <li><strong>Changer le statut</strong> : utilisez le menu déroulant pour marquer un don comme payé après réception du paiement (Mobile Money, carte, etc.).</li>
+            <li><strong>Anonymat</strong> : les dons anonymes n'affichent ni nom ni email, seulement le montant et le message.</li>
+        </ol>
+    </section>
+
+    {{-- ============ ABONNEMENTS ============ --}}
+    <section class="guide" id="abonnements">
+        <h2><span class="material-icons">card_membership</span> Abonnements</h2>
+        <p class="g-desc">Créez des plans d'abonnement premium et gérez les abonnés.</p>
+
+        <div class="shot">
+            <div class="shot-bar"><i></i><i></i><i></i><span>/subscriptions/plans</span></div>
+            <div class="shot-body">
+                <div class="mock">
+                    <div class="row"><span class="lbl">Créer un plan</span><span class="btn-m">Créer le plan</span></div>
+                    <div class="row"><span>Nom (ex: Premium)</span><div class="inp"></div></div>
+                    <div class="row"><span>Prix mensuel (FCFA)</span><div class="inp"></div></div>
+                    <div class="row"><span>Max articles / Max pubs</span><div class="inp"></div></div>
+                </div>
+                <span class="pointer" style="top:70px;right:20px;"><svg width="80" height="48" viewBox="0 0 80 48"><path d="M6 42 C 34 42, 56 20, 72 12" fill="none" stroke="#c8202f" stroke-width="3" stroke-linecap="round"/><path d="M64 4 L73 13 L60 17 Z" fill="#c8202f"/></svg><em>Limitez les fonctionnalités</em></span>
+            </div>
+        </div>
+
+        <ol class="steps">
+            <li><strong>Admin → Plans</strong> : créez des plans d'abonnement (ex: Gratuit, Standard, Premium).</li>
+            <li><strong>Configuration du plan</strong> : nom, slug, description, prix mensuel/annuel, fonctionnalités (stockées en JSON), limites (max articles, max pubs).</li>
+            <li><strong>Activation</strong> : cochez « Actif » pour rendre le plan disponible aux utilisateurs.</li>
+            <li><strong>Admin → Abonnements</strong> : liste des utilisateurs abonnés avec leur plan, prix, période et statut.</li>
+            <li><strong>Statuts</strong> : En attente (paiement à confirmer), Actif (abonnement en cours), Annulé (annulé par l'utilisateur), Expiré (date dépassée).</li>
+            <li><strong>Page publique</strong> : les utilisateurs s'abonnent via <code>/subscriptions</code> en choisissant un plan et la période (mensuel/annuel).</li>
+        </ol>
+        <div class="tip"><strong>Objectif des abonnements</strong> — Monétisation du site avec des fonctionnalités premium : accès illimité aux articles, réduction ou suppression des publicités pour les abonnés, support prioritaire. Les limites configurées (max articles, max pubs) peuvent être appliquées dans le code selon vos besoins.</div>
+    </section>
+
     {{-- ============ UTILISATEURS ============ --}}
     <section class="guide" id="utilisateurs">
         <h2><span class="material-icons">group</span> Utilisateurs &amp; sécurité</h2>
@@ -362,11 +449,12 @@
 
     {{-- ============ PUBLICITES ============ --}}
     <section class="guide" id="publicites">
-        <h2><span class="material-icons">ad_units</span> Publicités &amp; Fil info</h2>
-        <p class="g-desc">Gérez les espaces publicitaires et le bandeau d’actualités urgentes.</p>
+        <h2><span class="material-icons">ad_units</span> Publicités natives &amp; Fil info</h2>
+        <p class="g-desc">Gérez les publicités natives (gérées par le site) et le bandeau d’actualités urgentes. Pour Google AdSense, voir la section <a href="#adsense">Google AdSense</a>.</p>
         <ol class="steps">
-            <li><strong>Publicités</strong> : créez un emplacement (position sur le site, format), puis collez le code d’une régie externe (Google AdSense, gratuit) ou une image+bannière.</li>
-            <li><strong>Diffusion</strong> : dates de début/fin optionnelles — la pub s’affiche et se retire toute seule.</li>
+            <li><strong>Publicités natives</strong> : créez une pub gérée par le site (titre, contenu, sponsor, image, position). Les positions possibles : homepage, in_article, sidebar, footer.</li>
+            <li><strong>Diffusion</strong> : dates de début/fin optionnelles — la pub s’affiche et se retire toute seule. Statut Active/Inactive pour contrôler l'affichage.</li>
+            <li><strong>Tracking</strong> : les clics sur les pubs sont automatiquement comptabilisés pour suivre les performances.</li>
             <li><strong>Fil info</strong> : le bandeau défilant en haut du site. Ajoutez plusieurs flashes avec leur ordre d’affichage ; le texte du bandeau se règle dans « Apparence ».</li>
         </ol>
     </section>
@@ -496,6 +584,22 @@
             <details>
                 <summary>Les articles ont disparu après un déploiement</summary>
                 <div class="faq-body">Assurez-vous que la base de données MariaDB a un volume persistant. <strong>Ne modifiez PAS la configuration Coolify ou les volumes Docker si vous n’êtes pas développeur.</strong> Contactez <a href="https://www.linkedin.com/in/kossi-victoire-azonoutsou/" target="_blank" rel="noopener noreferrer">SAMVICdev</a> pour cette intervention technique.</div>
+            </details>
+            <details>
+                <summary>Google AdSense ne valide pas mon site</summary>
+                <div class="faq-body">Le code AdSense doit être inséré dans le &lt;head&gt; de la page. Vérifiez que le code est bien dans le source de la page d'accueil (clic droit → Afficher le code source → cherchez ca-pub-XXXXX). Si le code est là mais AdSense refuse, utilisez la méthode ads.txt ou la balise meta (disponibles dans Intégrations). Le crawler AdSense peut prendre quelques heures à scanner le site.</div>
+            </details>
+            <details>
+                <summary>Les pubs AdSense ne s'affichent pas</summary>
+                <div class="faq-body">Vérifiez que la case « Activer les publicités AdSense » est cochée dans Intégrations, que le code global est collé, et que les codes d'unités publicitaires sont dans les bons champs. AdSense peut mettre 24-48h à commencer à diffuser des pubs après validation.</div>
+            </details>
+            <details>
+                <summary>Comment gérer les dons reçus ?</summary>
+                <div class="faq-body">Admin → Dons : liste tous les dons avec leur statut. Changez le statut de « En attente » à « Payé » après avoir reçu le paiement (Mobile Money, carte, etc.). Le compteur rouge sur l'onglet Dons indique les dons en attente.</div>
+            </details>
+            <details>
+                <summary>Comment créer des plans d'abonnement ?</summary>
+                <div class="faq-body">Admin → Plans : créez un plan avec nom, slug, description, prix mensuel/annuel, fonctionnalités et limites (max articles, max pubs). Cochez « Actif » pour le rendre disponible aux utilisateurs. Les utilisateurs s'abonnent via /subscriptions.</div>
             </details>
             <details>
                 <summary>Comment sauvegarder mes paramètres avant modification ?</summary>

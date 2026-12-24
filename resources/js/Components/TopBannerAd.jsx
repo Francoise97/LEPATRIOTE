@@ -28,6 +28,26 @@ export default function TopBannerAd({ csrfToken }) {
     const currentAd = ads[currentIndex];
     const rotationInterval = currentAd?.rotation_interval || 5000;
 
+    // Fonction pour obtenir l'URL embed des vidéos
+    const getVideoEmbedUrl = (url) => {
+        if (!url) return null;
+
+        // YouTube
+        const youtubeMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
+        if (youtubeMatch) {
+            return `https://www.youtube.com/embed/${youtubeMatch[1]}?autoplay=1&mute=1&rel=0&modestbranding=1&controls=0&showinfo=0&loop=1&playlist=${youtubeMatch[1]}`;
+        }
+
+        // Vimeo
+        const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+        if (vimeoMatch) {
+            return `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1&muted=1&loop=1&background=1`;
+        }
+
+        // Lien direct ou déjà embed
+        return url;
+    };
+
     // Rotation automatique
     useEffect(() => {
         if (ads.length <= 1 || paused) return undefined;
@@ -79,7 +99,7 @@ export default function TopBannerAd({ csrfToken }) {
     if (loading || ads.length === 0) return null;
 
     return (
-        <div 
+        <div
             className="top-banner-ad"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
@@ -87,7 +107,7 @@ export default function TopBannerAd({ csrfToken }) {
             onBlur={() => setPaused(false)}
         >
             <div className="top-banner-ad-container">
-                <span className="top-banner-ad-label">Publicité</span>
+                <span className="top-banner-ad-label">PUBLICITÉ</span>
                 <a
                     href={currentAd.target_url}
                     target="_blank"
@@ -95,13 +115,25 @@ export default function TopBannerAd({ csrfToken }) {
                     onClick={() => handleClick(currentAd)}
                     className="top-banner-ad-link"
                 >
-                    <img
-                        src={currentAd.image}
-                        alt={currentAd.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="top-banner-ad-image"
-                    />
+                    {currentAd.media_type === 'video' && currentAd.video_url ? (
+                        <div className="top-banner-ad-video">
+                            <iframe
+                                src={getVideoEmbedUrl(currentAd.video_url)}
+                                frameBorder="0"
+                                allow="autoplay; encrypted-media"
+                                allowFullScreen
+                                loading="lazy"
+                            />
+                        </div>
+                    ) : (
+                        <img
+                            src={currentAd.image}
+                            alt={currentAd.title}
+                            loading="lazy"
+                            decoding="async"
+                            className="top-banner-ad-image"
+                        />
+                    )}
                 </a>
                 {ads.length > 1 && (
                     <div className="top-banner-ad-indicators">

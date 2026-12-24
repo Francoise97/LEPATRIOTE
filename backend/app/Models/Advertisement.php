@@ -26,6 +26,8 @@ class Advertisement extends Model
     protected $fillable = [
         'title',
         'image_path',
+        'video_url',
+        'media_type',
         'target_url',
         'placement',
         'is_active',
@@ -77,5 +79,28 @@ class Advertisement extends Model
         }
 
         return round(($this->clicks_count / $this->impressions_count) * 100, 2);
+    }
+
+    /**
+     * Obtenir l'URL embed pour les vidéos YouTube/Vimeo
+     */
+    public function getVideoEmbedUrl(): ?string
+    {
+        if (!$this->video_url) {
+            return null;
+        }
+
+        // YouTube
+        if (preg_match('/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/', $this->video_url, $matches)) {
+            return 'https://www.youtube.com/embed/' . $matches[1] . '?autoplay=1&mute=1&rel=0&modestbranding=1&controls=0&showinfo=0&loop=1&playlist=' . $matches[1];
+        }
+
+        // Vimeo
+        if (preg_match('/vimeo\.com\/(\d+)/', $this->video_url, $matches)) {
+            return 'https://player.vimeo.com/video/' . $matches[1] . '?autoplay=1&muted=1&loop=1&background=1';
+        }
+
+        // Si c'est déjà un lien embed ou un fichier direct
+        return $this->video_url;
     }
 }

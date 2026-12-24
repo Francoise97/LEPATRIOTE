@@ -30,8 +30,13 @@ class AdvertisementController extends Controller
         $this->ensureAdministrator();
 
         $validated = $this->validateAdvertisement($request);
-        $validated['image_path'] = $validated['image']->store('advertisements', 'public');
+        
+        // Gérer l'upload d'image si type image
+        if ($request->hasFile('image') && $validated['media_type'] === 'image') {
+            $validated['image_path'] = $validated['image']->store('advertisements', 'public');
+        }
         unset($validated['image']);
+        
         Advertisement::create($validated);
 
         return redirect()->route('admin.advertisements.index')->with('success', 'Publicité créée.');
@@ -49,12 +54,16 @@ class AdvertisementController extends Controller
         $this->ensureAdministrator();
 
         $validated = $this->validateAdvertisement($request, false);
-        if ($request->hasFile('image')) {
+        
+        if ($request->hasFile('image') && $validated['media_type'] === 'image') {
             $oldImage = $advertisement->image_path;
             $validated['image_path'] = $validated['image']->store('advertisements', 'public');
-            Storage::disk('public')->delete($oldImage);
+            if ($oldImage) {
+                Storage::disk('public')->delete($oldImage);
+            }
         }
         unset($validated['image']);
+        
         $advertisement->update($validated);
 
         return redirect()->route('admin.advertisements.index')->with('success', 'Publicité mise à jour.');
@@ -89,7 +98,9 @@ class AdvertisementController extends Controller
             'title' => ['required', 'string', 'max:160'],
             'target_url' => ['required', 'url', 'max:2048', 'regex:/^https?:\\/\\//i'],
             'placement' => ['required', 'in:' . $placements],
-            'image' => [$requireImage ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'media_type' => ['required', 'in:image,video'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'video_url' => ['nullable', 'url', 'max:500'],
             'is_active' => ['nullable', 'boolean'],
             'starts_at' => ['nullable', 'date'],
             'ends_at' => ['nullable', 'date', 'after_or_equal:starts_at'],
@@ -99,6 +110,21 @@ class AdvertisementController extends Controller
         ];
 
         $validated = $request->validate($rules);
+        
+        // Validation conditionnelle selon le type de média
+        if ($validated['media_type'] === 'image') {
+            if ($requireImage && !$request->hasFile('image')) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'image' => 'Une image est requise pour le type média "image".',
+                ]);
+            }
+        } elseif ($validated['media_type'] === 'video') {
+            if (empty($validated['video_url'])) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'video_url' => 'Une URL vidéo est requise pour le type média "vidéo".',
+                ]);
+            }
+        }
         
         // Valeurs par défaut
         $validated['is_active'] = $request->boolean('is_active');

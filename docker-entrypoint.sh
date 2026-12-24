@@ -23,7 +23,13 @@ done
 
 # storage:link en root : www-data ne peut pas écrire dans public/
 php artisan storage:link || true
+
+# Force clear view cache as root first
+rm -rf storage/framework/views/*.php || true
 php artisan view:clear || true
+
+# Clear as www-data
+artisan_as_www "view:clear" || true
 artisan_as_www "config:cache" || true
 artisan_as_www "route:cache" || true
 artisan_as_www "view:cache" || true

@@ -15,6 +15,18 @@
         </div>
     @endif
 
+    @if(session('error'))
+        <div style="padding:12px 16px;margin-bottom:16px;background:#f8d7da;color:#721c24;border-radius:8px;">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    @if(session('info'))
+        <div style="padding:12px 16px;margin-bottom:16px;background:#d1ecf1;color:#0c5460;border-radius:8px;">
+            {{ session('info') }}
+        </div>
+    @endif
+
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
         <div style="display:flex;gap:12px;">
             <a href="{{ route('admin.slides.create') ?>" style="background:var(--green);color:#fff;border:0;padding:12px 20px;border-radius:6px;font-weight:700;cursor:pointer;text-decoration:none;">+ Créer un slide</a>

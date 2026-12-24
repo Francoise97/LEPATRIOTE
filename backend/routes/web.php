@@ -164,6 +164,54 @@ Route::get('/ads.txt', function () {
     return response($adsTxt)->header('Content-Type', 'text/plain');
 });
 
+// API pour les publicités (utilisée par React)
+Route::get('/api/advertisements/{placement}', function ($placement) {
+    $validPlacements = ['top_banner', 'in_article', 'post_article', 'home', 'sidebar', 'footer'];
+    
+    if (!in_array($placement, $validPlacements, true)) {
+        return response()->json(['ads' => [], 'ad' => null], 404);
+    }
+
+    $ads = \App\Models\Advertisement::currentlyVisible()
+        ->byPlacement($placement)
+        ->orderBy('sort_order')
+        ->latest()
+        ->get()
+        ->map(fn ($ad) => [
+            'id' => $ad->id,
+            'title' => $ad->title,
+            'image' => asset('storage/' . $ad->image_path),
+            'target_url' => $ad->target_url,
+            'placement' => $ad->placement,
+            'rotation_interval' => $ad->rotation_interval,
+            'after_paragraph' => $ad->after_paragraph,
+        ]);
+
+    // Pour in_article, retourner une seule publicité
+    if ($placement === 'in_article') {
+        return response()->json([
+            'ad' => $ads->first(),
+        ]);
+    }
+
+    // Pour les autres emplacements, retourner toutes les publicités actives
+    return response()->json([
+        'ads' => $ads->values(),
+    ]);
+});
+
+// API pour le tracking des impressions
+Route::post('/api/advertisements/{advertisement}/impression', function (\App\Models\Advertisement $advertisement) {
+    $advertisement->incrementImpressions();
+    return response()->json(['success' => true]);
+});
+
+// API pour le tracking des clics
+Route::post('/api/advertisements/{advertisement}/click', function (\App\Models\Advertisement $advertisement) {
+    $advertisement->incrementClicks();
+    return response()->json(['success' => true, 'url' => $advertisement->target_url]);
+});
+
 // API pour les publicités natives (utilisée par React)
 Route::get('/api/native-ads/{position}', function ($position) {
     $ad = \App\Models\NativeAd::active()

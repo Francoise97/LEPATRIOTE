@@ -1,0 +1,279 @@
+/* Top Banner Ad Styles */
+.top-banner-ad {
+    width: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.02), transparent);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    margin-bottom: 0;
+}
+
+.top-banner-ad-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    position: relative;
+}
+
+.top-banner-ad-label {
+    position: absolute;
+    top: 16px;
+    left: 24px;
+    padding: 4px 10px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    z-index: 2;
+}
+
+.top-banner-ad-link {
+    display: block;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.top-banner-ad-link:hover {
+    opacity: 0.95;
+}
+
+.top-banner-ad-image {
+    display: block;
+    width: 100%;
+    max-height: 120px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #f5f5f5;
+}
+
+.top-banner-ad-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.top-banner-ad-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.3);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.top-banner-ad-dot:hover {
+    background: rgba(0,0,0,0.5);
+    transform: scale(1.2);
+}
+
+.top-banner-ad-dot.active {
+    background: rgba(0,0,0,0.8);
+    width: 24px;
+    border-radius: 4px;
+}
+
+/* In-Article Ad Styles */
+.in-article-ad {
+    margin: 32px 0;
+    padding: 20px;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.in-article-ad-container {
+    position: relative;
+}
+
+.in-article-ad-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 10px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-radius: 4px;
+}
+
+.in-article-ad-link {
+    display: block;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.in-article-ad-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.in-article-ad-image {
+    display: block;
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Post-Article Ads Styles */
+.post-article-ads {
+    margin: 40px 0;
+    padding-top: 32px;
+    border-top: 2px solid rgba(0,0,0,0.08);
+}
+
+.post-article-ads-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.post-article-ad {
+    position: relative;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-article-ad:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.post-article-ad-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 10px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-radius: 4px;
+}
+
+.post-article-ad-link {
+    display: block;
+    text-decoration: none;
+}
+
+.post-article-ad-image {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.post-article-ad-link:hover .post-article-ad-image {
+    transform: scale(1.05);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .top-banner-ad-image {
+        max-height: 80px;
+    }
+
+    .in-article-ad {
+        margin: 24px 0;
+        padding: 16px;
+    }
+
+    .in-article-ad-image {
+        max-height: 250px;
+    }
+
+    .post-article-ads-container {
+        grid-template-columns: 1fr;
+    }
+
+    .post-article-ad-image {
+        height: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-banner-ad-container {
+        padding: 10px 16px;
+    }
+
+    .top-banner-ad-image {
+        max-height: 60px;
+    }
+
+    .top-banner-ad-label,
+    .in-article-ad-label,
+    .post-article-ad-label {
+        font-size: 9px;
+        padding: 3px 8px;
+    }
+
+    .in-article-ad {
+        margin: 20px 0;
+        padding: 12px;
+    }
+
+    .post-article-ads {
+        margin: 32px 0;
+        padding-top: 24px;
+    }
+
+    .post-article-ad {
+        padding: 12px;
+    }
+}
+
+/* Loading State */
+.top-banner-ad-container:empty::before,
+.in-article-ad-container:empty::before,
+.post-article-ads-container:empty::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 8px;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Accessibility */
+.top-banner-ad-dot:focus,
+.in-article-ad-link:focus,
+.post-article-ad-link:focus {
+    outline: 2px solid #0a7a3f;
+    outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+    .top-banner-ad,
+    .in-article-ad,
+    .post-article-ads {
+        display: none !important;
+    }
+}

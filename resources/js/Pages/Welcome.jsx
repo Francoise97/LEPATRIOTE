@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import NativeAd from '../Components/NativeAd';
 import AdSense from '../Components/AdSense';
+import TopBannerAd from '../Components/TopBannerAd';
 
 function SearchIcon() {
     return (
@@ -232,7 +233,7 @@ export default function Welcome({
     socialLinks = [],
     contactInfo = {},
     allCategories = [],
-    slides: [],
+    slides = [],
 }) {
     const [activeSlide, setActiveSlide] = useState(0);
     const [activeAdSlide, setActiveAdSlide] = useState(0);
@@ -419,7 +420,7 @@ export default function Welcome({
     }, []);
 
     const chooseCookieConsent = (choice) => {
-        try { localStorage.setItem('lp_cookie_consent', JSON.stringify({ choice, ts: Date.now() })); } catch {}
+        try { localStorage.setItem('lp_cookie_consent', JSON.stringify({ choice, ts: Date.now() })); } catch { }
         setCookieConsent(choice);
         setCookieBannerOpen(false);
         document.dispatchEvent(new CustomEvent('lp:consent', { detail: choice }));
@@ -589,6 +590,8 @@ export default function Welcome({
                         </form>
                     </div>
                 </header>
+
+                <TopBannerAd csrfToken={csrfToken} />
 
                 <nav aria-label="Navigation principale">
                     <div className="w">

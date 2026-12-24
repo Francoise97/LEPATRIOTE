@@ -69,18 +69,47 @@ class AdvertisementController extends Controller
         return redirect()->route('admin.advertisements.index')->with('success', 'Publicité supprimée.');
     }
 
+    public function trackImpression(Advertisement $advertisement)
+    {
+        $advertisement->incrementImpressions();
+        return response()->json(['success' => true]);
+    }
+
+    public function trackClick(Advertisement $advertisement)
+    {
+        $advertisement->incrementClicks();
+        return response()->json(['success' => true, 'url' => $advertisement->target_url]);
+    }
+
     private function validateAdvertisement(Request $request, bool $requireImage = true): array
     {
-        return $request->validate([
+        $placements = implode(',', array_keys(Advertisement::PLACEMENTS));
+        
+        $rules = [
             'title' => ['required', 'string', 'max:160'],
             'target_url' => ['required', 'url', 'max:2048', 'regex:/^https?:\\/\\//i'],
-            'placement' => ['required', 'in:home,sidebar,footer'],
-            'image' => [$requireImage ? 'required' : 'nullable', 'image', 'max:4096'],
+            'placement' => ['required', 'in:' . $placements],
+            'image' => [$requireImage ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'is_active' => ['nullable', 'boolean'],
             'starts_at' => ['nullable', 'date'],
             'ends_at' => ['nullable', 'date', 'after_or_equal:starts_at'],
             'sort_order' => ['required', 'integer', 'min:0', 'max:10000'],
-        ]) + ['is_active' => $request->boolean('is_active')];
+            'rotation_interval' => ['nullable', 'integer', 'min:1000', 'max:60000'],
+            'after_paragraph' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ];
+
+        $validated = $request->validate($rules);
+        
+        // Valeurs par défaut
+        $validated['is_active'] = $request->boolean('is_active');
+        $validated['rotation_interval'] = $validated['rotation_interval'] ?? 5000;
+        
+        // Nettoyer after_paragraph pour les emplacements qui n'en ont pas besoin
+        if (($validated['placement'] ?? '') !== Advertisement::PLACEMENT_IN_ARTICLE) {
+            $validated['after_paragraph'] = null;
+        }
+
+        return $validated;
     }
 
     private function ensureAdministrator(): void

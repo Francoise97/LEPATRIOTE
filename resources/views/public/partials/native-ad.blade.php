@@ -17,7 +17,7 @@
             <h3>{{ $nativeAd->title }}</h3>
             <p>{{ $nativeAd->content }}</p>
             <p class="native-ad-sponsor">Sponsorisé par {{ $nativeAd->sponsor_name }}</p>
-            <a href="{{ route('admin.native-ads.click', $nativeAd) }}" target="_blank" rel="noopener noreferrer" class="native-ad-cta">En savoir plus →</a>
+            <a href="{{ route('native-ads.public-click', $nativeAd) }}" target="_blank" rel="noopener noreferrer" class="native-ad-cta">En savoir plus →</a>
         </div>
     </div>
 

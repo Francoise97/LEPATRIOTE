@@ -408,6 +408,9 @@
             </section>
         @endif
 
+        {{-- Publicité native position "article" --}}
+        @include('public.partials.native-ad', ['position' => 'article'])
+
         <section class="comments-section" aria-labelledby="comments-heading">
             <div class="section-heading"><h2 id="comments-heading">Commentaires ({{ $article->comments()->approved()->count() }})</h2></div>
 

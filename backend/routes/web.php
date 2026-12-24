@@ -222,6 +222,13 @@ Route::get('/api/native-ads/{position}', function ($position) {
     return response()->json($ad);
 });
 
+// Route publique pour tracker les clics et rediriger (sans authentification)
+Route::get('/pub/native-ads/{id}/click', function ($id) {
+    $ad = \App\Models\NativeAd::findOrFail($id);
+    $ad->incrementClicks();
+    return redirect($ad->link);
+})->name('native-ads.public-click');
+
 // API pour AdSense (utilisée par React)
 Route::get('/api/adsense/{position}', function ($position) {
     $enabled = \App\Models\Setting::get('adsense_enabled', '0') === '1';

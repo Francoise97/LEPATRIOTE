@@ -41,7 +41,7 @@ export default function NativeAd({ position = 'sidebar' }) {
                 {ad.content && <p>{ad.content}</p>}
                 {ad.sponsor_name && <p className="native-ad-sponsor">Sponsorisé par {ad.sponsor_name}</p>}
                 {ad.link && (
-                    <a href={`/admin/native-ads/${ad.id}/click`} target="_blank" rel="noopener noreferrer" className="native-ad-cta">
+                    <a href={`/pub/native-ads/${ad.id}/click`} target="_blank" rel="noopener noreferrer" className="native-ad-cta">
                         En savoir plus →
                     </a>
                 )}

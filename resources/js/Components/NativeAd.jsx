@@ -10,7 +10,10 @@ export default function NativeAd({ position = 'sidebar' }) {
                 const response = await fetch(`/api/native-ads/${position}`);
                 if (response.ok) {
                     const data = await response.json();
-                    setAd(data);
+                    // Ne définir l'ad que si les données sont valides
+                    if (data && data.id && data.title) {
+                        setAd(data);
+                    }
                 }
             } catch (error) {
                 console.error('Failed to fetch native ad:', error);
@@ -22,6 +25,7 @@ export default function NativeAd({ position = 'sidebar' }) {
         fetchAd();
     }, [position]);
 
+    // Ne rien afficher si en chargement ou pas de pub
     if (loading || !ad) return null;
 
     return (
@@ -34,11 +38,13 @@ export default function NativeAd({ position = 'sidebar' }) {
             )}
             <div className="native-ad-content">
                 <h3>{ad.title}</h3>
-                <p>{ad.content}</p>
-                <p className="native-ad-sponsor">Sponsorisé par {ad.sponsor_name}</p>
-                <a href={`/admin/native-ads/${ad.id}/click`} target="_blank" rel="noopener noreferrer" className="native-ad-cta">
-                    En savoir plus →
-                </a>
+                {ad.content && <p>{ad.content}</p>}
+                {ad.sponsor_name && <p className="native-ad-sponsor">Sponsorisé par {ad.sponsor_name}</p>}
+                {ad.link && (
+                    <a href={`/admin/native-ads/${ad.id}/click`} target="_blank" rel="noopener noreferrer" className="native-ad-cta">
+                        En savoir plus →
+                    </a>
+                )}
             </div>
         </div>
     );

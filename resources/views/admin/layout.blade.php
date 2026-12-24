@@ -194,9 +194,10 @@
                     <a href="{{ route('admin.advertisements.index') }}" @class(['active' => request()->routeIs('admin.advertisements.*')])">
                         <span class="material-icons" aria-hidden="true">ad_units</span> Publicités
                     </a>
-                    <a href="{{ route('admin.slides.index') }}" @class(['active' => request()->routeIs('admin.slides.*')])">
+                    {{-- Slides temporarily disabled --}}
+                    {{-- <a href="{{ route('admin.slides.index') }}" @class(['active' => request()->routeIs('admin.slides.*')])">
                         <span class="material-icons" aria-hidden="true">slideshow</span> Slides
-                    </a>
+                    </a> --}}
                     <a href="{{ route('admin.breaking-news.index') }}" @class(['active' => request()->routeIs('admin.breaking-news.*')])>
                         <span class="material-icons" aria-hidden="true">dynamic_feed</span> Fil info
                     </a>

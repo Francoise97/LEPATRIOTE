@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import NativeAd from '../Components/NativeAd';
 import AdSense from '../Components/AdSense';
-import SlideCarousel from '../Components/SlideCarousel';
+// import SlideCarousel from '../Components/SlideCarousel'; // Temporarily disabled
 
 function SearchIcon() {
     return (
@@ -233,7 +233,7 @@ export default function Welcome({
     socialLinks = [],
     contactInfo = {},
     allCategories = [],
-    slides = [],
+    // slides = [], // Temporarily disabled
 }) {
     const [activeSlide, setActiveSlide] = useState(0);
     const [activeAdSlide, setActiveAdSlide] = useState(0);
@@ -680,11 +680,12 @@ export default function Welcome({
                     </section>
                 )}
 
-                {slides && slides.length > 0 && (
+                {/* Slides temporarily disabled */}
+                {/* {slides && slides.length > 0 && (
                     <div className="w" style={{ paddingTop: '24px' }}>
                         <SlideCarousel slides={slides} />
                     </div>
-                )}
+                )} */}
 
                 <div className="w hero">
                     {hero ? (

@@ -40,6 +40,7 @@ class NativeAdController extends Controller
             'position' => $validated['position'],
             'starts_at' => $validated['starts_at'] ?? now(),
             'ends_at' => $validated['ends_at'] ?? now()->addMonth(),
+            'is_active' => true, // Activer par défaut
         ]);
 
         if ($request->hasFile('image')) {

@@ -12,7 +12,12 @@ class SlideController extends Controller
     {
         abort_unless(auth()->user()?->isAdmin(), 403);
 
-        $slides = Slide::orderBy('order')->orderBy('published_at', 'desc')->get();
+        try {
+            $slides = Slide::orderBy('order')->orderBy('published_at', 'desc')->get();
+        } catch (\Exception $e) {
+            // Si la table slides n'existe pas encore
+            $slides = collect();
+        }
 
         return view('admin.slides.index', compact('slides'));
     }

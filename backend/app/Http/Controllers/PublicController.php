@@ -228,14 +228,20 @@ class PublicController extends Controller
             ];
         }
 
-        $slides = Slide::active()->get()->map(fn (Slide $slide) => [
-            'id' => $slide->id,
-            'title' => $slide->title,
-            'description' => $slide->description,
-            'image' => $slide->image_path ? asset('storage/' . $slide->image_path) : null,
-            'link' => $slide->link,
-            'linkText' => $slide->link_text,
-        ]);
+        $slides = [];
+        try {
+            $slides = Slide::active()->get()->map(fn (Slide $slide) => [
+                'id' => $slide->id,
+                'title' => $slide->title,
+                'description' => $slide->description,
+                'image' => $slide->image_path ? asset('storage/' . $slide->image_path) : null,
+                'link' => $slide->link,
+                'linkText' => $slide->link_text,
+            ]);
+        } catch (\Exception $e) {
+            // Si la table slides n'existe pas encore, on continue sans slides
+            $slides = [];
+        }
 
         return Inertia::render('Welcome', [
             'heroArticles' => $heroArticles->map(fn (Article $article) => $this->articleForFrontend($article, $likedArticleIds)),

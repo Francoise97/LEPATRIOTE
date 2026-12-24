@@ -12,15 +12,18 @@ class SlideController extends Controller
     {
         abort_unless(auth()->user()?->isAdmin(), 403);
 
-        try {
-            $slides = Slide::orderBy('order')->orderBy('published_at', 'desc')->get();
-        } catch (\Exception $e) {
-            // Si la table slides n'existe pas encore (migration pas encore exécutée)
+        if (!\Illuminate\Support\Facades\Schema::hasTable('slides')) {
             return view('admin.slides.index', ['slides' => collect()])
                 ->with('info', 'La table slides sera créée automatiquement après le prochain déploiement.');
         }
 
-        return view('admin.slides.index', compact('slides'));
+        try {
+            $slides = Slide::orderBy('order')->orderBy('published_at', 'desc')->get();
+            return view('admin.slides.index', compact('slides'));
+        } catch (\Exception $e) {
+            return view('admin.slides.index', ['slides' => collect()])
+                ->with('error', 'Erreur: ' . $e->getMessage());
+        }
     }
 
     public function create()

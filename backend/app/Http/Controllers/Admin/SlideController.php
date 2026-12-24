@@ -12,12 +12,11 @@ class SlideController extends Controller
     {
         abort_unless(auth()->user()?->isAdmin(), 403);
 
-        try {
-            $slides = Slide::orderBy('order')->orderBy('published_at', 'desc')->get();
-        } catch (\Exception $e) {
-            // Si la table slides n'existe pas encore
-            $slides = collect();
+        if (!\Illuminate\Support\Facades\Schema::hasTable('slides')) {
+            return view('admin.slides.index', ['slides' => collect()]);
         }
+
+        $slides = Slide::orderBy('order')->orderBy('published_at', 'desc')->get();
 
         return view('admin.slides.index', compact('slides'));
     }
@@ -32,6 +31,11 @@ class SlideController extends Controller
     public function store(Request $request)
     {
         abort_unless(auth()->user()?->isAdmin(), 403);
+
+        if (!\Illuminate\Support\Facades\Schema::hasTable('slides')) {
+            return redirect()->route('admin.slides.index')
+                ->with('error', 'La table slides n\'existe pas encore. Veuillez redéployer.');
+        }
 
         $validated = $request->validate([
             'title' => 'required|string|max:200',
@@ -70,12 +74,22 @@ class SlideController extends Controller
     {
         abort_unless(auth()->user()?->isAdmin(), 403);
 
+        if (!\Illuminate\Support\Facades\Schema::hasTable('slides')) {
+            return redirect()->route('admin.slides.index')
+                ->with('error', 'La table slides n\'existe pas encore. Veuillez redéployer.');
+        }
+
         return view('admin.slides.edit', compact('slide'));
     }
 
     public function update(Request $request, Slide $slide)
     {
         abort_unless(auth()->user()?->isAdmin(), 403);
+
+        if (!\Illuminate\Support\Facades\Schema::hasTable('slides')) {
+            return redirect()->route('admin.slides.index')
+                ->with('error', 'La table slides n\'existe pas encore. Veuillez redéployer.');
+        }
 
         $validated = $request->validate([
             'title' => 'required|string|max:200',
@@ -120,6 +134,11 @@ class SlideController extends Controller
     public function destroy(Slide $slide)
     {
         abort_unless(auth()->user()?->isAdmin(), 403);
+
+        if (!\Illuminate\Support\Facades\Schema::hasTable('slides')) {
+            return redirect()->route('admin.slides.index')
+                ->with('error', 'La table slides n\'existe pas encore. Veuillez redéployer.');
+        }
 
         // Delete image
         if ($slide->image_path) {

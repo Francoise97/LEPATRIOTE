@@ -15,7 +15,6 @@ use App\Models\JobOffer;
 use App\Models\Media;
 use App\Models\Pronostic;
 use App\Models\Setting;
-use App\Models\Slide;
 use App\Services\SportsScoreService;
 use App\Support\ModerationNotifier;
 use Illuminate\Http\Request;
@@ -229,8 +228,8 @@ class PublicController extends Controller
         }
 
         $slides = [];
-        try {
-            $slides = Slide::active()->get()->map(fn (Slide $slide) => [
+        if (\Illuminate\Support\Facades\Schema::hasTable('slides')) {
+            $slides = \App\Models\Slide::active()->get()->map(fn (\App\Models\Slide $slide) => [
                 'id' => $slide->id,
                 'title' => $slide->title,
                 'description' => $slide->description,
@@ -238,9 +237,6 @@ class PublicController extends Controller
                 'link' => $slide->link,
                 'linkText' => $slide->link_text,
             ]);
-        } catch (\Exception $e) {
-            // Si la table slides n'existe pas encore, on continue sans slides
-            $slides = [];
         }
 
         return Inertia::render('Welcome', [

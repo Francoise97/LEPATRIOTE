@@ -13,6 +13,8 @@ class NativeAd extends Model
         'title',
         'content',
         'image',
+        'video_url',
+        'media_type',
         'link',
         'sponsor_name',
         'position',
@@ -52,5 +54,28 @@ class NativeAd extends Model
     public function incrementImpressions()
     {
         $this->increment('impressions');
+    }
+
+    /**
+     * Obtenir l'URL embed pour les vidéos YouTube/Vimeo
+     */
+    public function getVideoEmbedUrl(): ?string
+    {
+        if (!$this->video_url) {
+            return null;
+        }
+
+        // YouTube
+        if (preg_match('/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/', $this->video_url, $matches)) {
+            return 'https://www.youtube.com/embed/' . $matches[1] . '?rel=0&modestbranding=1';
+        }
+
+        // Vimeo
+        if (preg_match('/vimeo\.com\/(\d+)/', $this->video_url, $matches)) {
+            return 'https://player.vimeo.com/video/' . $matches[1];
+        }
+
+        // Si c'est déjà un lien embed ou un fichier direct
+        return $this->video_url;
     }
 }

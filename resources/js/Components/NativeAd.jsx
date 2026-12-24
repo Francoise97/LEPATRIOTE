@@ -28,14 +28,46 @@ export default function NativeAd({ position = 'sidebar' }) {
     // Ne rien afficher si en chargement ou pas de pub
     if (loading || !ad) return null;
 
+    // Fonction pour obtenir l'URL embed des vidéos
+    const getVideoEmbedUrl = (url) => {
+        if (!url) return null;
+
+        // YouTube
+        const youtubeMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
+        if (youtubeMatch) {
+            return `https://www.youtube.com/embed/${youtubeMatch[1]}?rel=0&modestbranding=1`;
+        }
+
+        // Vimeo
+        const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+        if (vimeoMatch) {
+            return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+        }
+
+        // Lien direct ou déjà embed
+        return url;
+    };
+
     return (
         <div className={`native-ad native-ad-${position}`}>
             <div className="native-ad-label">Publicité</div>
-            {ad.image && (
+
+            {ad.media_type === 'video' && ad.video_url ? (
+                <div className="native-ad-video">
+                    <iframe
+                        src={getVideoEmbedUrl(ad.video_url)}
+                        frameBorder="0"
+                        allow="autoplay; encrypted-media"
+                        allowFullScreen
+                        loading="lazy"
+                    />
+                </div>
+            ) : ad.image ? (
                 <div className="native-ad-image">
                     <img src={`/storage/${ad.image}`} alt={ad.title} loading="lazy" />
                 </div>
-            )}
+            ) : null}
+
             <div className="native-ad-content">
                 <h3>{ad.title}</h3>
                 {ad.content && <p>{ad.content}</p>}

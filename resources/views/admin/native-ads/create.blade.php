@@ -46,9 +46,26 @@
         </div>
 
         <div class="form-group">
+            <label for="media_type">Type de média *</label>
+            <select id="media_type" name="media_type" required onchange="toggleMediaFields(this.value)">
+                <option value="image" {{ old('media_type', 'image') === 'image' ? 'selected' : '' }}>Image</option>
+                <option value="video" {{ old('media_type') === 'video' ? 'selected' : '' }}>Vidéo</option>
+            </select>
+            @error('media_type') <span class="error">{{ $message }}</span> @enderror
+        </div>
+
+        <div class="form-group" id="image-field">
             <label for="image">Image</label>
             <input type="file" id="image" name="image" accept="image/*">
+            <small>Formats acceptés: JPG, PNG, GIF (max 5 MB)</small>
             @error('image') <span class="error">{{ $message }}</span> @enderror
+        </div>
+
+        <div class="form-group" id="video-field" style="display: none;">
+            <label for="video_url">URL de la vidéo</label>
+            <input type="url" id="video_url" name="video_url" maxlength="500" value="{{ old('video_url') }}" placeholder="https://www.youtube.com/watch?v=... ou https://vimeo.com/...">
+            <small>Formats acceptés: YouTube, Vimeo, ou lien direct vers vidéo</small>
+            @error('video_url') <span class="error">{{ $message }}</span> @enderror
         </div>
 
         <div class="form-group">
@@ -77,6 +94,32 @@
 .form-group { margin-bottom: 20px; }
 .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
 .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 6px; }
-.error { color: var(--red); font-size: 12px; margin-top: 4px; }
+.form-group small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+.error { color: var(--red); font-size: 12px; margin-top: 4px; display: block; }
 </style>
+
+<script>
+function toggleMediaFields(mediaType) {
+    const imageField = document.getElementById('image-field');
+    const videoField = document.getElementById('video-field');
+    
+    if (mediaType === 'video') {
+        imageField.style.display = 'none';
+        videoField.style.display = 'block';
+        document.getElementById('image').required = false;
+        document.getElementById('video_url').required = true;
+    } else {
+        imageField.style.display = 'block';
+        videoField.style.display = 'none';
+        document.getElementById('image').required = false;
+        document.getElementById('video_url').required = false;
+    }
+}
+
+// Initialiser l'affichage au chargement de la page
+document.addEventListener('DOMContentLoaded', function() {
+    const mediaType = document.getElementById('media_type').value;
+    toggleMediaFields(mediaType);
+});
+</script>
 @endsection

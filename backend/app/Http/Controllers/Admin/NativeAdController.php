@@ -27,10 +27,20 @@ class NativeAdController extends Controller
             'link' => 'required|url|max:500',
             'sponsor_name' => 'required|string|max:100',
             'position' => 'required|in:homepage,article,sidebar,in_article',
+            'media_type' => 'required|in:image,video',
             'image' => 'nullable|image|max:5120',
+            'video_url' => 'nullable|url|max:500',
             'starts_at' => 'nullable|date',
             'ends_at' => 'nullable|date|after:starts_at',
         ]);
+
+        // Validation conditionnelle
+        if ($validated['media_type'] === 'image' && !$request->hasFile('image')) {
+            return back()->withErrors(['image' => 'Une image est requise pour le type média "image".'])->withInput();
+        }
+        if ($validated['media_type'] === 'video' && empty($validated['video_url'])) {
+            return back()->withErrors(['video_url' => 'Une URL vidéo est requise pour le type média "vidéo".'])->withInput();
+        }
 
         $ad = NativeAd::create([
             'title' => $validated['title'],
@@ -38,12 +48,14 @@ class NativeAdController extends Controller
             'link' => $validated['link'],
             'sponsor_name' => $validated['sponsor_name'],
             'position' => $validated['position'],
+            'media_type' => $validated['media_type'],
+            'video_url' => $validated['video_url'] ?? null,
             'starts_at' => $validated['starts_at'] ?? now(),
             'ends_at' => $validated['ends_at'] ?? now()->addMonth(),
             'is_active' => true, // Activer par défaut
         ]);
 
-        if ($request->hasFile('image')) {
+        if ($request->hasFile('image') && $validated['media_type'] === 'image') {
             $path = $request->file('image')->store('native-ads', 'public');
             $ad->image = $path;
             $ad->save();
@@ -66,7 +78,9 @@ class NativeAdController extends Controller
             'link' => 'required|url|max:500',
             'sponsor_name' => 'required|string|max:100',
             'position' => 'required|in:homepage,article,sidebar,in_article',
+            'media_type' => 'required|in:image,video',
             'image' => 'nullable|image|max:5120',
+            'video_url' => 'nullable|url|max:500',
             'starts_at' => 'nullable|date',
             'ends_at' => 'nullable|date|after:starts_at',
             'is_active' => 'boolean',
@@ -78,12 +92,14 @@ class NativeAdController extends Controller
             'link' => $validated['link'],
             'sponsor_name' => $validated['sponsor_name'],
             'position' => $validated['position'],
+            'media_type' => $validated['media_type'],
+            'video_url' => $validated['video_url'] ?? null,
             'starts_at' => $validated['starts_at'],
             'ends_at' => $validated['ends_at'],
             'is_active' => $validated['is_active'] ?? false,
         ]);
 
-        if ($request->hasFile('image')) {
+        if ($request->hasFile('image') && $validated['media_type'] === 'image') {
             $path = $request->file('image')->store('native-ads', 'public');
             $nativeAd->image = $path;
             $nativeAd->save();

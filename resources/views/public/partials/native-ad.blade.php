@@ -8,11 +8,25 @@
 @if($nativeAd)
     <div class="native-ad native-ad-{{ $position ?? 'sidebar' }}">
         <div class="native-ad-label">Publicité</div>
-        @if($nativeAd->image)
+        
+        @if($nativeAd->media_type === 'video' && $nativeAd->video_url)
+            <div class="native-ad-video">
+                @if($nativeAd->getVideoEmbedUrl())
+                    <iframe 
+                        src="{{ $nativeAd->getVideoEmbedUrl() }}" 
+                        frameborder="0" 
+                        allow="autoplay; encrypted-media" 
+                        allowfullscreen
+                        loading="lazy"
+                    ></iframe>
+                @endif
+            </div>
+        @elseif($nativeAd->image)
             <div class="native-ad-image">
                 <img src="{{ asset('storage/' . $nativeAd->image) }}" alt="{{ $nativeAd->title }}" loading="lazy">
             </div>
         @endif
+        
         <div class="native-ad-content">
             <h3>{{ $nativeAd->title }}</h3>
             <p>{{ $nativeAd->content }}</p>
@@ -40,7 +54,7 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
-        .native-ad-image {
+        .native-ad-image, .native-ad-video {
             margin-bottom: 16px;
             border-radius: 8px;
             overflow: hidden;
@@ -49,6 +63,19 @@
             width: 100%;
             height: auto;
             display: block;
+        }
+        .native-ad-video {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+        .native-ad-video iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
         }
         .native-ad-content h3 {
             margin: 0 0 8px 0;

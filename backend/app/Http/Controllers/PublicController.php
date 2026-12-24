@@ -227,17 +227,8 @@ class PublicController extends Controller
             ];
         }
 
+        // Slides disabled - causing 500 errors
         $slides = [];
-        if (\Illuminate\Support\Facades\Schema::hasTable('slides')) {
-            $slides = \App\Models\Slide::active()->get()->map(fn (\App\Models\Slide $slide) => [
-                'id' => $slide->id,
-                'title' => $slide->title,
-                'description' => $slide->description,
-                'image' => $slide->image_path ? asset('storage/' . $slide->image_path) : null,
-                'link' => $slide->link,
-                'linkText' => $slide->link_text,
-            ]);
-        }
 
         return Inertia::render('Welcome', [
             'heroArticles' => $heroArticles->map(fn (Article $article) => $this->articleForFrontend($article, $likedArticleIds)),

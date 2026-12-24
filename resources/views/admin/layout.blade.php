@@ -183,6 +183,7 @@
                 <a href="{{ route('admin.native-ads.index') }}" @class(['active' => request()->routeIs('admin.native-ads.*')])>
                     <span class="material-icons" aria-hidden="true">campaign</span> Publicités natives
                 </a>
+
                 <a href="{{ route('admin.help') }}" @class(['active' => request()->routeIs('admin.help')])>
                     <span class="material-icons" aria-hidden="true">help_outline</span> Centre d’aide
                 </a>
@@ -190,8 +191,14 @@
                     <a href="{{ route('admin.sources.index') }}" @class(['active' => request()->routeIs('admin.sources.*')])>
                         <span class="material-icons" aria-hidden="true">rss_feed</span> Sources fiables
                     </a>
-                    <a href="{{ route('admin.advertisements.index') }}" @class(['active' => request()->routeIs('admin.advertisements.*')])>
+                    <a href="{{ route('admin.advertisements.index') }}" @class(['active' => request()->routeIs('admin.advertisements.*')])">
                         <span class="material-icons" aria-hidden="true">ad_units</span> Publicités
+                    </a>
+                    <a href="{{ route('admin.slides.index') }}" @class(['active' => request()->routeIs('admin.slides.*')])">
+                        <span class="material-icons" aria-hidden="true">slideshow</span> Slides
+                    </a>
+                    <a href="{{ route('admin.slides.index') }}" @class(['active' => request()->routeIs('admin.slides.*')])">
+                        <span class="material-icons" aria-hidden="true">slideshow</span> Slides
                     </a>
                     <a href="{{ route('admin.breaking-news.index') }}" @class(['active' => request()->routeIs('admin.breaking-news.*')])>
                         <span class="material-icons" aria-hidden="true">dynamic_feed</span> Fil info

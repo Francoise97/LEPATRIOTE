@@ -15,6 +15,7 @@ use App\Models\JobOffer;
 use App\Models\Media;
 use App\Models\Pronostic;
 use App\Models\Setting;
+use App\Models\Slide;
 use App\Services\SportsScoreService;
 use App\Support\ModerationNotifier;
 use Illuminate\Http\Request;
@@ -227,6 +228,15 @@ class PublicController extends Controller
             ];
         }
 
+        $slides = Slide::active()->get()->map(fn (Slide $slide) => [
+            'id' => $slide->id,
+            'title' => $slide->title,
+            'description' => $slide->description,
+            'image' => $slide->image_path ? asset('storage/' . $slide->image_path) : null,
+            'link' => $slide->link,
+            'linkText' => $slide->link_text,
+        ]);
+
         return Inertia::render('Welcome', [
             'heroArticles' => $heroArticles->map(fn (Article $article) => $this->articleForFrontend($article, $likedArticleIds)),
             'relatedArticles' => $relatedArticles->map(fn (Article $article) => $this->articleForFrontend($article, $likedArticleIds)),
@@ -271,6 +281,7 @@ class PublicController extends Controller
             ]),
             'selectedCountry' => $countryId ? (int) $countryId : null,
             'selectedCategory' => $categoryId ? (int) $categoryId : null,
+            'slides' => $slides,
             'advertisements' => $advertisements,
             'search' => $search,
             'adsense' => [

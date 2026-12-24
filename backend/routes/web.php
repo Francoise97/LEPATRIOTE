@@ -135,14 +135,8 @@ Route::prefix($adminPath)->name('admin.')->middleware(['auth', 'two-factor'])->g
         Route::post('/{donation}/status', [DonationController::class, 'adminUpdateStatus'])->name('status');
     });
 
-    Route::prefix('slides')->name('slides.')->group(function () {
-        Route::get('/', [\App\Http\Controllers\Admin\SlideController::class, 'index'])->name('index');
-        Route::get('/create', [\App\Http\Controllers\Admin\SlideController::class, 'create'])->name('create');
-        Route::post('/', [\App\Http\Controllers\Admin\SlideController::class, 'store'])->name('store');
-        Route::get('/{slide}/edit', [\App\Http\Controllers\Admin\SlideController::class, 'edit'])->name('edit');
-        Route::put('/{slide}', [\App\Http\Controllers\Admin\SlideController::class, 'update'])->name('update');
-        Route::delete('/{slide}', [\App\Http\Controllers\Admin\SlideController::class, 'destroy'])->name('destroy');
-    });
+    // Slides feature disabled - causing persistent 500 errors
+    // To be implemented later with proper testing
 
     Route::resource('native-ads', NativeAdController::class)->except(['show']);
     Route::get('/native-ads/{nativeAd}/click', [NativeAdController::class, 'trackClick'])->name('native-ads.click');

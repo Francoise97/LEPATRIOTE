@@ -14,9 +14,35 @@
         <tbody>
         @forelse($advertisements as $advertisement)
             <tr style="border-top:1px solid #e4e8e5;">
-                <td style="padding:12px;"><img src="{{ asset('storage/'.$advertisement->image_path) }}" alt="" style="width:100px;height:60px;object-fit:cover;"></td>
-                <td style="padding:12px;"><strong>{{ $advertisement->title }}</strong><br><span style="color:#6b756f;font-size:12px;">{{ $advertisement->is_active ? 'Active' : 'Désactivée' }}</span></td>
-                <td style="padding:12px;">{{ ['home' => 'Accueil', 'sidebar' => 'Colonne latérale', 'footer' => 'Pied de page'][$advertisement->placement] ?? $advertisement->placement }}</td>
+                <td style="padding:12px;">
+                    @if($advertisement->media_type === 'video' && $advertisement->video_url)
+                        <div style="width:100px;height:60px;background:#000;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;">
+                            🎥 Vidéo
+                        </div>
+                    @elseif($advertisement->image_path)
+                        <img src="{{ asset('storage/'.$advertisement->image_path) }}" alt="" style="width:100px;height:60px;object-fit:cover;">
+                    @endif
+                </td>
+                <td style="padding:12px;">
+                    <strong>{{ $advertisement->title }}</strong><br>
+                    <span style="color:#6b756f;font-size:12px;">
+                        {{ $advertisement->is_active ? '✓ Active' : '✗ Désactivée' }}
+                        @if($advertisement->media_type === 'video') • 🎥 Vidéo @endif
+                    </span>
+                </td>
+                <td style="padding:12px;">
+                    @php
+                        $placements = [
+                            'home' => 'Accueil',
+                            'sidebar' => 'Colonne latérale',
+                            'footer' => 'Pied de page',
+                            'top_banner' => 'Bandeau supérieur',
+                            'in_article' => 'Dans l\'article',
+                            'post_article' => 'Après l\'article'
+                        ];
+                    @endphp
+                    {{ $placements[$advertisement->placement] ?? $advertisement->placement }}
+                </td>
                 <td style="padding:12px;color:#6b756f;">{{ $advertisement->starts_at?->format('d/m/Y') ?? 'Dès maintenant' }} – {{ $advertisement->ends_at?->format('d/m/Y') ?? 'Sans échéance' }}</td>
                 <td style="padding:12px;white-space:nowrap;"><a href="{{ route('admin.advertisements.edit', $advertisement) }}" style="color:#c8202f;">Modifier</a><form method="POST" action="{{ route('admin.advertisements.destroy', $advertisement) }}" style="display:inline;margin-left:10px;" onsubmit="return confirm('Supprimer cette publicité ?')">@csrf @method('DELETE')<button type="submit" style="border:0;background:none;color:#c8202f;cursor:pointer;">Supprimer</button></form></td>
             </tr>

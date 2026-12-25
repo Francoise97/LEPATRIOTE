@@ -14,21 +14,53 @@ class NewsletterController extends Controller
     public function subscribe(Request $request)
     {
         $validated = $request->validate([
-            'email' => 'required|email|unique:newsletters,email',
+            'email' => 'required|email',
             'categories' => 'array',
             'categories.*' => 'exists:categories,id',
         ]);
 
-        $subscriber = Newsletter::create([
-            'email' => $validated['email'],
-            'status' => 'active',
-            'token' => Str::random(48),
-            'subscribed_at' => now(),
-        ]);
+        // Vérifier si l'email existe déjà
+        $existingSubscriber = Newsletter::where('email', $validated['email'])->first();
 
-        // Attach selected categories
-        if (!empty($validated['categories'])) {
-            $subscriber->categories()->attach($validated['categories']);
+        if ($existingSubscriber) {
+            // Si déjà actif et confirmé
+            if ($existingSubscriber->status === 'active' && $existingSubscriber->confirmed_at) {
+                return redirect()->back()->with('error', 'Cet email est déjà inscrit à la newsletter.');
+            }
+
+            // Si désinscrit → réinscrire
+            if ($existingSubscriber->status === 'unsubscribed') {
+                $existingSubscriber->update([
+                    'status' => 'active',
+                    'confirmed_at' => null, // Redemander confirmation
+                    'subscribed_at' => now(),
+                    'unsubscribed_at' => null,
+                    'token' => Str::random(48), // Nouveau token
+                ]);
+
+                // Mettre à jour les catégories si fournies
+                if (!empty($validated['categories'])) {
+                    $existingSubscriber->categories()->sync($validated['categories']);
+                }
+
+                $subscriber = $existingSubscriber;
+            } else {
+                // Si en attente de confirmation → renvoyer l'email
+                $subscriber = $existingSubscriber;
+            }
+        } else {
+            // Nouvelle inscription
+            $subscriber = Newsletter::create([
+                'email' => $validated['email'],
+                'status' => 'active',
+                'token' => Str::random(48),
+                'subscribed_at' => now(),
+            ]);
+
+            // Attach selected categories
+            if (!empty($validated['categories'])) {
+                $subscriber->categories()->attach($validated['categories']);
+            }
         }
 
         try {
@@ -36,7 +68,7 @@ class NewsletterController extends Controller
                 heading: 'Confirmez votre inscription à la newsletter',
                 lines: [
                     'Merci pour votre inscription à la newsletter de '.config('site.name').'.',
-                    'Pour recevoir l’essentiel de l’actualité chaque matin, confirmez votre adresse en cliquant sur le bouton ci-dessous.',
+                    'Pour recevoir l\'essentiel de l\'actualité chaque matin, confirmez votre adresse en cliquant sur le bouton ci-dessous.',
                 ],
                 actionUrl: route('newsletter.confirm', $subscriber->token),
                 actionText: 'Confirmer mon inscription',
@@ -62,7 +94,7 @@ class NewsletterController extends Controller
             Mail::to($subscriber->email)->send(new TransactionalMail(
                 heading: 'Bienvenue à la newsletter '.config('site.name'),
                 lines: [
-                    'Votre inscription est confirmée. Vous recevrez désormais l’essentiel de l’actualité chaque matin.',
+                    'Votre inscription est confirmée. Vous recevrez désormais l\'essentiel de l\'actualité chaque matin.',
                     'Vous pouvez vous désinscrire à tout moment via le lien présent dans chaque newsletter.',
                 ],
                 actionUrl: route('home'),

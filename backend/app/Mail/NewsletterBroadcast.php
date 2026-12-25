@@ -26,6 +26,7 @@ class NewsletterBroadcast extends Mailable
     public function content(): Content
     {
         return new Content(view: 'emails.newsletter', with: [
+            'bodyHtml' => $this->bodyHtml,
             'unsubscribeUrl' => $this->unsubscribeUrl,
         ]);
     }

@@ -107,8 +107,10 @@ class NewsletterController extends Controller
                         $subscriber->token ? route('newsletter.unsubscribe', $subscriber->token) : null,
                     ));
                     $count++;
-                } catch (\Throwable) {
-                    // On continue même si un envoi échoue.
+                } catch (\Throwable $e) {
+                    // Logger l'erreur pour déboguer
+                    \Illuminate\Support\Facades\Log::error('Newsletter error for ' . $subscriber->email . ': ' . $e->getMessage());
+                    throw $e; // Afficher l'erreur au lieu de la masquer
                 }
             }
         });

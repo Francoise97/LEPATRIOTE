@@ -40,7 +40,7 @@
             <label for="video_url" style="display:block;margin-bottom:6px;font-weight:700;">URL de la vidéo</label>
             <input id="video_url" name="video_url" type="url" value="{{ old('video_url', $advertisement->video_url) }}" placeholder="https://www.youtube.com/watch?v=... ou https://vimeo.com/..." style="width:100%;padding:11px;border:1px solid #d5ddd8;border-radius:6px;">
             @if($advertisement->media_type === 'video' && $advertisement->video_url)
-                <small style="display:block;margin-top:4px;color:#0a7a3f;font-weight:600;">✓ Vidéo actuelle: {{ Str::limit($advertisement->video_url, 50) }}</small>
+                <small style="display:block;margin-top:4px;color:#0a7a3f;font-weight:600;">✓ Vidéo actuelle: {{ \Illuminate\Support\Str::limit($advertisement->video_url, 50) }}</small>
             @endif
             <small style="display:block;margin-top:4px;color:#6b756f;">Formats supportés: YouTube, Vimeo (la vidéo sera en autoplay mute loop)</small>
         </div>

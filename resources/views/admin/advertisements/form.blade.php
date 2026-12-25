@@ -29,7 +29,7 @@
         
         <div id="image-field">
             <label for="image" style="display:block;margin-bottom:6px;font-weight:700;">Visuel {{ $advertisement->exists ? '(facultatif pour conserver l'actuel)' : '' }}</label>
-            @if($advertisement->image_path)
+            @if(isset($advertisement->image_path) && $advertisement->image_path)
                 <img src="{{ asset('storage/'.$advertisement->image_path) }}" alt="" style="display:block;max-width:300px;max-height:120px;object-fit:contain;margin-bottom:10px;border-radius:6px;">
             @endif
             <input id="image" type="file" name="image" accept="image/*">
@@ -38,8 +38,8 @@
         
         <div id="video-field" style="display:none;">
             <label for="video_url" style="display:block;margin-bottom:6px;font-weight:700;">URL de la vidéo</label>
-            <input id="video_url" name="video_url" type="url" value="{{ old('video_url', $advertisement->video_url) }}" placeholder="https://www.youtube.com/watch?v=... ou https://vimeo.com/..." style="width:100%;padding:11px;border:1px solid #d5ddd8;border-radius:6px;">
-            @if($advertisement->media_type === 'video' && $advertisement->video_url)
+            <input id="video_url" name="video_url" type="url" value="{{ old('video_url', $advertisement->video_url ?? '') }}" placeholder="https://www.youtube.com/watch?v=... ou https://vimeo.com/..." style="width:100%;padding:11px;border:1px solid #d5ddd8;border-radius:6px;">
+            @if(isset($advertisement->media_type) && $advertisement->media_type === 'video' && $advertisement->video_url)
                 <small style="display:block;margin-top:4px;color:#0a7a3f;font-weight:600;">✓ Vidéo actuelle: {{ \Illuminate\Support\Str::limit($advertisement->video_url, 50) }}</small>
             @endif
             <small style="display:block;margin-top:4px;color:#6b756f;">Formats supportés: YouTube, Vimeo (la vidéo sera en autoplay mute loop)</small>

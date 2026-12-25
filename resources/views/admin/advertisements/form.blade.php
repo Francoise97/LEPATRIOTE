@@ -28,7 +28,7 @@
         </div>
         
         <div id="image-field">
-            <label for="image" style="display:block;margin-bottom:6px;font-weight:700;">Visuel {{ $advertisement->exists ? '(facultatif pour conserver l'actuel)' : '' }}</label>
+            <label for="image" style="display:block;margin-bottom:6px;font-weight:700;">Visuel {{ $advertisement->exists ? '(facultatif pour conserver l\'actuel)' : '' }}</label>
             @if(isset($advertisement->image_path) && $advertisement->image_path)
                 <img src="{{ asset('storage/'.$advertisement->image_path) }}" alt="" style="display:block;max-width:300px;max-height:120px;object-fit:contain;margin-bottom:10px;border-radius:6px;">
             @endif

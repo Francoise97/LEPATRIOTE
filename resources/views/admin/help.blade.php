@@ -1,4 +1,4 @@
-@extends('admin.layout')
+﻿@extends('admin.layout')
 
 @section('title', 'Centre d’aide')
 
@@ -449,14 +449,91 @@
 
     {{-- ============ PUBLICITES ============ --}}
     <section class="guide" id="publicites">
-        <h2><span class="material-icons">ad_units</span> Publicités natives &amp; Fil info</h2>
-        <p class="g-desc">Gérez les publicités natives (gérées par le site) et le bandeau d’actualités urgentes. Pour Google AdSense, voir la section <a href="#adsense">Google AdSense</a>.</p>
+        <h2><span class="material-icons">ad_units</span> Publicités &amp; Publicités natives</h2>
+        <p class="g-desc">Système complet de publicités avec support vidéo (YouTube/Vimeo) : bannières en défilement automatique style Grand Reporter, publicités natives intégrées au contenu. Pour Google AdSense, voir la section <a href="#adsense">Google AdSense</a>.</p>
+        
+        <div class="tip"><strong>Différence clé</strong> — <strong>Publicités</strong> (menu Publicités) = bannières autonomes avec rotation automatique et 6 emplacements dont le bandeau supérieur en défilement. <strong>Publicités natives</strong> (menu séparé) = contenus sponsorisés intégrés dans le flux éditorial (homepage, articles, sidebar).</div>
+
+        <div class="sub">🎬 Publicités (bannières avec rotation vidéo)</div>
         <ol class="steps">
-            <li><strong>Publicités natives</strong> : créez une pub gérée par le site (titre, contenu, sponsor, image, position). Les positions possibles : homepage, in_article, sidebar, footer.</li>
-            <li><strong>Diffusion</strong> : dates de début/fin optionnelles — la pub s’affiche et se retire toute seule. Statut Active/Inactive pour contrôler l'affichage.</li>
-            <li><strong>Tracking</strong> : les clics sur les pubs sont automatiquement comptabilisés pour suivre les performances.</li>
-            <li><strong>Fil info</strong> : le bandeau défilant en haut du site. Ajoutez plusieurs flashes avec leur ordre d’affichage ; le texte du bandeau se règle dans « Apparence ».</li>
+            <li><strong>Menu « Publicités » → « Ajouter publicité »</strong> : système principal pour bannières image <strong>ou vidéo</strong> (YouTube/Vimeo).</li>
+            <li><strong>Type de média</strong> : choisissez « Image » ou « Vidéo » — le formulaire s'adapte automatiquement.
+                <ul style="margin:8px 0 0 20px; font-size:12.5px; color:#6b756f;">
+                    <li><strong>Image</strong> : uploadez JPG/PNG/WebP (facultatif pour conserver l'actuel lors d'une modification)</li>
+                    <li><strong>Vidéo</strong> : collez l'URL YouTube ou Vimeo (ex: https://www.youtube.com/watch?v=xxxxx ou https://vimeo.com/xxxxx) — la vidéo s'affiche en autoplay silencieux en boucle</li>
+                </ul>
+            </li>
+            <li><strong>6 emplacements disponibles</strong> :
+                <ul style="margin:8px 0 0 20px; font-size:12.5px; color:#6b756f;">
+                    <li>🏠 <strong>Page d'accueil</strong> : bloc central sous le slider</li>
+                    <li>🎬 <strong>Bandeau supérieur (défilement)</strong> : carrousel de publicités en haut de page, au niveau de la navbar — comme Grand Reporter. Configurez l'<strong>intervalle de rotation</strong> (ex: 5 secondes) pour faire défiler plusieurs pubs vidéo ou image automatiquement.</li>
+                    <li>📌 <strong>Barre latérale</strong> : colonne droite (desktop)</li>
+                    <li>🔽 <strong>Pied de page</strong> : bas de toutes les pages</li>
+                    <li>📰 <strong>Dans l'article (après X paragraphes)</strong> : publicité insérée après le paragraphe spécifié (ex: 2 = après le 2ème §)</li>
+                    <li>📄 <strong>Fin d'article</strong> : bannière post-contenu</li>
+                </ul>
+            </li>
+            <li><strong>Rotation automatique (bandeau supérieur uniquement)</strong> : si vous créez 3 publicités avec emplacement « Bandeau supérieur », elles défilent automatiquement toutes les X secondes (intervalle configurable). Parfait pour 3 vidéos YouTube qui se succèdent comme sur Grand Reporter.</li>
+            <li><strong>URL cible</strong> : lien de redirection au clic (facultatif pour vidéos informatives sans CTA).</li>
+            <li><strong>Période d'affichage</strong> : dates début/fin optionnelles — la pub apparaît et disparaît automatiquement.</li>
+            <li><strong>Ordre &amp; rotation</strong> : si plusieurs pubs actives pour un même emplacement (sauf top_banner qui a sa propre rotation), elles s'affichent aléatoirement à chaque visite.</li>
+            <li><strong>Tracking</strong> : impressions (affichages) et clics comptabilisés automatiquement dans la liste.</li>
         </ol>
+
+        <div class="shot">
+            <div class="shot-bar"><i></i><i></i><i></i><span>/advertisements/create</span></div>
+            <div class="shot-body">
+                <div class="mock">
+                    <div class="row"><span class="lbl">Type de média</span><span class="badge g">Image</span> <span class="badge o">Vidéo</span></div>
+                    <div class="row"><span>Emplacement</span><div class="inp" style="width:220px;"></div></div>
+                    <div class="row"><span>Intervalle rotation (top_banner)</span><div class="inp" style="width:120px;"></div></div>
+                    <div class="row"><span>URL vidéo YouTube/Vimeo</span><div class="inp"></div></div>
+                </div>
+                <span class="pointer" style="top:30px;right:18px;"><svg width="80" height="42" viewBox="0 0 80 42"><path d="M6 36 C 30 36, 52 14, 70 10" fill="none" stroke="#c8202f" stroke-width="3" stroke-linecap="round"/><path d="M62 2 L71 11 L58 15 Z" fill="#c8202f"/></svg><em>L'intervalle apparaît pour top_banner</em></span>
+            </div>
+        </div>
+
+        <div class="tip"><strong>Exemple d'utilisation — Style Grand Reporter</strong> : créez 3 publicités avec emplacement « 🎬 Bandeau supérieur », type « Vidéo », collez 3 URLs YouTube différentes, et réglez l'intervalle à 5 secondes. Les 3 vidéos défilent automatiquement en haut de page en autoplay silencieux (respecte les politiques navigateurs).</div>
+
+        <div class="sub">📰 Publicités natives (contenus sponsorisés)</div>
+        <ol class="steps">
+            <li><strong>Menu « Publicités natives » → « Créer »</strong> : contenus sponsorisés intégrés naturellement dans le flux éditorial (look &amp; feel article).</li>
+            <li><strong>Type de média</strong> : Image <strong>ou Vidéo</strong> (YouTube/Vimeo) — même principe que les publicités classiques.</li>
+            <li><strong>4 positions disponibles</strong> :
+                <ul style="margin:8px 0 0 20px; font-size:12.5px; color:#6b756f;">
+                    <li><strong>Homepage</strong> : mélangé dans la grille d'articles de l'accueil</li>
+                    <li><strong>Article</strong> : encart sponsorisé dans la page article (au-dessus des commentaires)</li>
+                    <li><strong>Sidebar</strong> : barre latérale contextuelle</li>
+                    <li><strong>In-article</strong> : intégré dans le flux de lecture</li>
+                </ul>
+            </li>
+            <li><strong>Contenu</strong> : titre, texte d'accroche, nom du sponsor (badge « Sponsorisé par [nom] »).</li>
+            <li><strong>Lien de redirection</strong> : cliquer sur la native ad incrémente automatiquement le compteur de clics et redirige vers l'URL configurée (route publique <code>/pub/native-ads/{id}/click</code>).</li>
+            <li><strong>Période &amp; activation</strong> : dates optionnelles + statut actif/inactif — même logique que les publicités classiques.</li>
+            <li><strong>Rotation intelligente</strong> : si plusieurs native ads actives pour une position, elles s'affichent aléatoirement à chaque visite.</li>
+        </ol>
+
+        <div class="sub">⚙️ Bonnes pratiques publicités vidéo</div>
+        <ol class="steps">
+            <li><strong>Format vidéo</strong> : privilégiez YouTube/Vimeo plutôt qu'upload serveur — plus léger, pas de stockage, bande passante illimitée.</li>
+            <li><strong>Autoplay navigateurs</strong> : les vidéos démarrent automatiquement <strong>en mode silencieux</strong> (mute=1) pour respecter les politiques Chrome/Firefox/Safari. L'utilisateur peut activer le son manuellement.</li>
+            <li><strong>Ratio 16:9 conseillé</strong> : pour le bandeau supérieur, utilisez des vidéos au format paysage (1920x1080, 1280x720) — le responsive s'adapte automatiquement.</li>
+            <li><strong>Durée idéale</strong> : 10-30 secondes pour les pubs en rotation — au-delà, l'utilisateur risque de scroller avant la fin.</li>
+            <li><strong>Testez toujours</strong> : après création, vérifiez sur le site public (« Retour au site ») que la vidéo s'affiche et démarre correctement.</li>
+            <li><strong>Désactivation rapide</strong> : statut inactif masque immédiatement la pub sans supprimer les stats (impressions/clics conservées).</li>
+        </ol>
+
+        <div class="tip warn"><strong>⚠️ Rotation bandeau supérieur</strong> — L'intervalle de rotation (en secondes) ne s'applique <strong>qu'au placement « Bandeau supérieur »</strong>. Pour les autres emplacements, si plusieurs pubs sont actives, le système en choisit une aléatoirement à chaque chargement de page (pas de rotation temporelle).</div>
+
+        <div class="sub">🔗 Liens de redirection &amp; tracking</div>
+        <ol class="steps">
+            <li><strong>Publicités classiques</strong> : l'URL cible redirige directement (compteur clics incrémenté côté backend).</li>
+            <li><strong>Publicités natives</strong> : route publique <code>/pub/native-ads/{id}/click</code> (sans authentification requise) — incrémente le compteur puis redirige vers l'URL configurée.</li>
+            <li><strong>Vérifiez les URLs</strong> : testez toujours le lien de redirection après création — une URL invalide génère une erreur 404 ou page d'authentification (si route protégée par erreur).</li>
+            <li><strong>Stats en temps réel</strong> : impressions (affichages) et clics visibles dans la liste admin — exportez en CSV pour reporting.</li>
+        </ol>
+
+        <div class="tip"><strong>Fil info (breaking news)</strong> — Le bandeau d'actualités urgentes en défilement se gère dans <strong>Menu « Fil info »</strong> (ou marquez un article « Actualité urgente » dans l'éditeur). Le texte du bandeau fil info se configure dans <strong>Menu « Apparence »</strong>.</div>
     </section>
 
     {{-- ============ LIENS FOOTER ============ --}}

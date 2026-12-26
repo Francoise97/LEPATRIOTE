@@ -36,7 +36,7 @@
             <a href="{{ route('home') }}#newsletter">{{ $ui['nav.newsletter'] ?? 'Newsletter' }}</a>
             <a href="{{ route('donations.index') }}">Faire un don</a>
             <a href="{{ route('contact') }}">{{ $ui['nav.contact'] ?? 'Contact' }}</a>
-            <a href="{{ route('contact') }}?type=bug_report" style="color:var(--red,#c8202f);font-weight:700;">🐛 Signaler un bug ou un problème</a>
+            <a href="{{ route('contact') }}?type=bug_report" style="color:var(--red,#c8202f);font-weight:700;"><span class="material-icons" aria-hidden="true" style="font-size:16px;vertical-align:-3px;margin-right:4px;">bug_report</span>Signaler un bug ou un problème</a>
         </div>
         @if($footerLinks->isNotEmpty())
         <div>
